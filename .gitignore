@@ -1,0 +1,57 @@
+# --- raw and derived market data: never committed ---------------------------
+data/raw/
+data/processed/
+data/audit/*
+!data/audit/.gitkeep
+
+# Large data artefacts anywhere in the tree.
+*.zip
+*.gz
+*.tar
+*.7z
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.db
+*.sqlite
+
+# Bulk CSVs are ignored, but the small committed reference calendar is kept.
+*.csv
+!data/reference/*.csv
+
+# --- python -----------------------------------------------------------------
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# --- credentials / secrets --------------------------------------------------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials/
+secrets/
+kaggle.json
+.kaggle/
+
+# --- caches / editors / os --------------------------------------------------
+.cache/
+.vscode/
+.idea/
+*.swp
+.DS_Store

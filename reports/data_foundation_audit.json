@@ -1,0 +1,805 @@
+{
+  "generated_at_utc": "2026-08-22T20:09:26+00:00",
+  "phase": "1 - data foundation",
+  "archives": {
+    "rahul_zip": "data/raw/rahul/nifty-options-weekly-1min-2025-01-01-to-2026-07-25.zip",
+    "rahul_zip_bytes": 339906867,
+    "senthil_zip": "data/raw/senthil/historical-nifty-options-2024-all-expiries.zip",
+    "senthil_zip_bytes": 426217253
+  },
+  "rahul_raw_scan": {
+    "rows_scanned": 15504535,
+    "scan_truncated": false,
+    "header_matches_expected": true,
+    "min_timestamp_utc": "2025-01-01T03:45:00+00:00",
+    "max_timestamp_utc": "2026-07-24T09:59:00+00:00",
+    "expiry_code_counts": {
+      "1": 6083791,
+      "2": 5142131,
+      "3": 4278613
+    },
+    "option_type_counts": {
+      "CE": 7746493,
+      "PE": 7758042
+    },
+    "distinct_strike_relative_labels": 21,
+    "strike_relative_labels": [
+      "ATM",
+      "ATM+1",
+      "ATM+10",
+      "ATM+2",
+      "ATM+3",
+      "ATM+4",
+      "ATM+5",
+      "ATM+6",
+      "ATM+7",
+      "ATM+8",
+      "ATM+9",
+      "ATM-1",
+      "ATM-10",
+      "ATM-2",
+      "ATM-3",
+      "ATM-4",
+      "ATM-5",
+      "ATM-6",
+      "ATM-7",
+      "ATM-8",
+      "ATM-9"
+    ],
+    "zero_volume_rows": 2136362,
+    "zero_volume_pct": 13.7789,
+    "nonpositive_iv_rows": 485015,
+    "nonpositive_iv_pct": 3.1282,
+    "invalid_ohlc_rows": 0,
+    "min_strike": 10800.0,
+    "max_strike": 67100.0,
+    "distinct_trade_dates_ist": 387,
+    "first_trade_date_ist": "2025-01-01",
+    "last_trade_date_ist": "2026-07-24",
+    "strike_relative_labels_mapping_to_multiple_strikes": {
+      "ATM": 108,
+      "ATM+1": 107,
+      "ATM+10": 180,
+      "ATM+2": 124,
+      "ATM+3": 135,
+      "ATM+4": 145,
+      "ATM+5": 152,
+      "ATM+6": 167,
+      "ATM+7": 169,
+      "ATM+8": 169,
+      "ATM+9": 180,
+      "ATM-1": 116,
+      "ATM-10": 188,
+      "ATM-2": 126,
+      "ATM-3": 140,
+      "ATM-4": 146,
+      "ATM-5": 159,
+      "ATM-6": 167,
+      "ATM-7": 168,
+      "ATM-8": 181,
+      "ATM-9": 177
+    },
+    "atm_straddle_probe": {
+      "2025-01-02": {
+        "09:15": {
+          "code1_CE": 108.6,
+          "code1_PE": 110.65,
+          "code2_CE": 235.85,
+          "code2_PE": 214.55,
+          "code3_CE": 309.25,
+          "code3_PE": 263.85,
+          "code1_straddle": 219.25,
+          "code2_straddle": 450.4,
+          "code3_straddle": 573.1
+        },
+        "15:29": {
+          "code1_CE": 38.6,
+          "code1_PE": 0.05,
+          "code2_CE": 202.0,
+          "code2_PE": 167.0,
+          "code3_CE": 291.2,
+          "code3_PE": 224.55,
+          "code1_straddle": 38.65,
+          "code2_straddle": 369.0,
+          "code3_straddle": 515.75
+        }
+      },
+      "2025-08-28": {
+        "09:15": {
+          "code1_CE": 57.55,
+          "code1_PE": 56.45,
+          "code2_CE": 145.0,
+          "code2_PE": 105.6,
+          "code3_CE": 232.9,
+          "code3_PE": 159.5,
+          "code1_straddle": 114.0,
+          "code2_straddle": 250.6,
+          "code3_straddle": 392.4
+        },
+        "15:29": {
+          "code1_CE": 0.05,
+          "code1_PE": 49.0,
+          "code2_CE": 116.4,
+          "code2_PE": 109.6,
+          "code3_CE": 206.0,
+          "code3_PE": 167.1,
+          "code1_straddle": 49.05,
+          "code2_straddle": 226.0,
+          "code3_straddle": 373.1
+        }
+      },
+      "2025-09-09": {
+        "09:15": {
+          "code1_CE": 55.9,
+          "code1_PE": 42.4,
+          "code2_CE": 160.0,
+          "code2_PE": 106.0,
+          "code3_CE": 230.0,
+          "code3_PE": 151.1,
+          "code1_straddle": 98.3,
+          "code2_straddle": 266.0,
+          "code3_straddle": 381.1
+        },
+        "15:29": {
+          "code1_CE": 0.05,
+          "code1_PE": 31.35,
+          "code2_CE": 127.4,
+          "code2_PE": 121.25,
+          "code3_CE": 199.5,
+          "code3_PE": 163.15,
+          "code1_straddle": 31.4,
+          "code2_straddle": 248.65,
+          "code3_straddle": 362.65
+        }
+      },
+      "2026-01-06": {
+        "09:15": {
+          "code1_CE": 45.6,
+          "code1_PE": 38.5,
+          "code2_CE": 152.05,
+          "code2_PE": 101.85,
+          "code3_CE": 231.35,
+          "code3_PE": 137.2,
+          "code1_straddle": 84.1,
+          "code2_straddle": 253.9,
+          "code3_straddle": 368.55
+        },
+        "15:29": {
+          "code1_CE": 28.65,
+          "code1_PE": 0.05,
+          "code2_CE": 140.45,
+          "code2_PE": 84.7,
+          "code3_CE": 225.25,
+          "code3_PE": 125.0,
+          "code1_straddle": 28.7,
+          "code2_straddle": 225.15,
+          "code3_straddle": 350.25
+        }
+      }
+    }
+  },
+  "rahul_canonical_probe": {
+    "reader_stats": {
+      "rows_read": 138475,
+      "bars_emitted": 50000,
+      "rows_skipped_unresolved_expiry": 88475,
+      "rows_skipped_malformed": 0,
+      "unresolved_trade_dates": [
+        "2025-01-31",
+        "2025-02-01",
+        "2025-02-03",
+        "2025-02-04",
+        "2025-02-05",
+        "2025-02-06",
+        "2025-02-07",
+        "2025-02-10",
+        "2025-02-11",
+        "2025-02-12",
+        "2025-02-13",
+        "2025-02-14",
+        "2025-02-17",
+        "2025-02-18",
+        "2025-02-19",
+        "2025-02-20",
+        "2025-02-21",
+        "2025-02-24",
+        "2025-02-25",
+        "2025-02-27",
+        "2025-02-28",
+        "2025-03-03",
+        "2025-03-04",
+        "2025-03-05",
+        "2025-03-06",
+        "2025-03-07",
+        "2025-03-10",
+        "2025-03-11",
+        "2025-03-12",
+        "2025-03-13",
+        "2025-03-17",
+        "2025-03-18",
+        "2025-03-19",
+        "2025-03-20",
+        "2025-03-21",
+        "2025-03-24",
+        "2025-03-25",
+        "2025-03-26",
+        "2025-03-27",
+        "2025-03-28",
+        "2025-04-01",
+        "2025-04-02",
+        "2025-04-03",
+        "2025-04-04",
+        "2025-04-07",
+        "2025-04-08",
+        "2025-04-09",
+        "2025-04-11",
+        "2025-04-15",
+        "2025-04-16",
+        "2025-04-17",
+        "2025-04-21",
+        "2025-04-22",
+        "2025-04-23",
+        "2025-04-24",
+        "2025-04-25",
+        "2025-04-28",
+        "2025-04-29",
+        "2025-04-30",
+        "2025-05-02",
+        "2025-05-05",
+        "2025-05-06",
+        "2025-05-07",
+        "2025-05-08",
+        "2025-05-09",
+        "2025-05-12",
+        "2025-05-13",
+        "2025-05-14",
+        "2025-05-15",
+        "2025-05-16",
+        "2025-05-19",
+        "2025-05-20",
+        "2025-05-21",
+        "2025-05-22",
+        "2025-05-23",
+        "2025-05-26",
+        "2025-05-27",
+        "2025-05-28",
+        "2025-05-29",
+        "2025-05-30",
+        "2025-06-02",
+        "2025-06-03",
+        "2025-06-04",
+        "2025-06-05",
+        "2025-06-06",
+        "2025-06-09",
+        "2025-06-10",
+        "2025-06-11",
+        "2025-06-12",
+        "2025-06-13",
+        "2025-06-16",
+        "2025-06-17",
+        "2025-06-18",
+        "2025-06-19",
+        "2025-06-20",
+        "2025-06-23",
+        "2025-06-24",
+        "2025-06-25",
+        "2025-06-26",
+        "2025-06-27",
+        "2025-06-30",
+        "2025-07-01",
+        "2025-07-02",
+        "2025-07-03",
+        "2025-07-04",
+        "2025-07-07",
+        "2025-07-08",
+        "2025-07-09",
+        "2025-07-10",
+        "2025-07-11",
+        "2025-07-14",
+        "2025-07-15",
+        "2025-07-16",
+        "2025-07-17",
+        "2025-07-18",
+        "2025-07-21",
+        "2025-07-22",
+        "2025-07-23"
+      ]
+    },
+    "validation": {
+      "bars": 50000,
+      "tradeable": 41673,
+      "zero_volume": 8327,
+      "zero_volume_pct": 16.654,
+      "zero_open_interest": 0,
+      "zero_open_interest_pct": 0.0,
+      "null_open_interest": 0,
+      "invalid_ohlc": 0,
+      "duplicate_bar_keys": 0,
+      "duplicate_tracking_truncated": false,
+      "distinct_contracts": 306,
+      "distinct_trade_dates": 69,
+      "distinct_expiry_dates": 17,
+      "min_timestamp_utc": "2025-01-01T03:45:00+00:00",
+      "max_timestamp_utc": "2025-09-30T09:59:00+00:00",
+      "min_strike": 22300.0,
+      "max_strike": 24950.0,
+      "option_types": [
+        "CE",
+        "PE"
+      ],
+      "sources": [
+        "rahul"
+      ]
+    },
+    "sample_bars": [
+      {
+        "timestamp_utc": "2025-01-01T03:45:00+00:00",
+        "timestamp_ist": "2025-01-01T09:15:00+05:30",
+        "trade_date": "2025-01-01",
+        "expiry_date": "2025-01-02",
+        "dte": 1,
+        "strike": 23150.0,
+        "option_type": "CE",
+        "open": 528.8,
+        "high": 533.7,
+        "low": 526.45,
+        "close": 526.45,
+        "volume": 3450,
+        "open_interest": 11250,
+        "spot": 23649.55,
+        "source": "rahul",
+        "tradeable": true,
+        "meta_strike_relative": "ATM-10",
+        "meta_source_iv": 28.873017,
+        "meta_expiry_code": 1,
+        "meta_source_file": "dhan_historical_options_1min_20260725.csv"
+      },
+      {
+        "timestamp_utc": "2025-01-01T03:46:00+00:00",
+        "timestamp_ist": "2025-01-01T09:16:00+05:30",
+        "trade_date": "2025-01-01",
+        "expiry_date": "2025-01-02",
+        "dte": 1,
+        "strike": 23150.0,
+        "option_type": "CE",
+        "open": 526.45,
+        "high": 526.45,
+        "low": 504.1,
+        "close": 507.85,
+        "volume": 450,
+        "open_interest": 11250,
+        "spot": 23644.1,
+        "source": "rahul",
+        "tradeable": true,
+        "meta_strike_relative": "ATM-10",
+        "meta_source_iv": 21.765625,
+        "meta_expiry_code": 1,
+        "meta_source_file": "dhan_historical_options_1min_20260725.csv"
+      },
+      {
+        "timestamp_utc": "2025-01-01T03:47:00+00:00",
+        "timestamp_ist": "2025-01-01T09:17:00+05:30",
+        "trade_date": "2025-01-01",
+        "expiry_date": "2025-01-02",
+        "dte": 1,
+        "strike": 23150.0,
+        "option_type": "CE",
+        "open": 507.85,
+        "high": 507.85,
+        "low": 507.85,
+        "close": 507.85,
+        "volume": 0,
+        "open_interest": 11250,
+        "spot": 23655.9,
+        "source": "rahul",
+        "tradeable": false,
+        "meta_strike_relative": "ATM-10",
+        "meta_source_iv": 21.765625,
+        "meta_expiry_code": 1,
+        "meta_source_file": "dhan_historical_options_1min_20260725.csv"
+      }
+    ]
+  },
+  "senthil": {
+    "option_members": 1402,
+    "index_members": 12,
+    "filename_parse_errors": [],
+    "distinct_expiries_from_filenames": 60,
+    "first_expiry": "2024-01-04",
+    "last_expiry": "2025-12-24",
+    "distinct_trade_dates": 245,
+    "first_trade_date": "2024-01-01",
+    "last_trade_date": "2024-12-31",
+    "dataset_expiry_csv_entries": 60,
+    "filename_expiries_not_in_dataset_expiry_csv": [],
+    "dataset_expiry_csv_not_in_filenames": [],
+    "reference_member_check": {
+      "member": "2024/2024APR/NIFTY-02MAY24-30APR24.csv",
+      "present": true,
+      "measured": {
+        "rows": 60601,
+        "distinct_minutes": 375,
+        "ce_strikes": 86,
+        "pe_strikes": 86,
+        "min_strike": 20250.0,
+        "max_strike": 24500.0,
+        "zero_volume_pct": 36.07,
+        "zero_open_interest_pct": 12.3
+      },
+      "supplied": {
+        "rows": 60601,
+        "distinct_minutes": 375,
+        "ce_strikes": 86,
+        "pe_strikes": 86,
+        "min_strike": 20250.0,
+        "max_strike": 24500.0,
+        "zero_volume_pct": 36.07,
+        "zero_open_interest_pct": 12.3
+      },
+      "matches_supplied": true,
+      "strike_spacings": [
+        50.0
+      ],
+      "duplicate_bar_keys": 0,
+      "invalid_ohlc": 0,
+      "all_strikes_present_as_both_ce_and_pe": true
+    },
+    "files_sampled": 12,
+    "sampled_files": [
+      {
+        "member": "2024/2024APR/NIFTY-02MAY24-01APR24.csv",
+        "bars": 13274,
+        "distinct_contracts": 52,
+        "duplicate_bar_keys": 0,
+        "invalid_ohlc": 0,
+        "zero_volume_pct": 96.1579,
+        "zero_open_interest_pct": 45.9846,
+        "min_strike": 21000.0,
+        "max_strike": 24100.0
+      },
+      {
+        "member": "2024/2024APR/NIFTY-27JUN24-25APR24.csv",
+        "bars": 41022,
+        "distinct_contracts": 169,
+        "duplicate_bar_keys": 0,
+        "invalid_ohlc": 0,
+        "zero_volume_pct": 73.8628,
+        "zero_open_interest_pct": 25.0817,
+        "min_strike": 20000.0,
+        "max_strike": 25000.0
+      },
+      {
+        "member": "2024/2024AUG/NIFTY-29AUG24-16AUG24.csv",
+        "bars": 73075,
+        "distinct_contracts": 204,
+        "duplicate_bar_keys": 0,
+        "invalid_ohlc": 0,
+        "zero_volume_pct": 47.506,
+        "zero_open_interest_pct": 18.8532,
+        "min_strike": 20500.0,
+        "max_strike": 26750.0
+      },
+      {
+        "member": "2024/2024DEC/NIFTY-27MAR25-03DEC24.csv",
+        "bars": 3157,
+        "distinct_contracts": 22,
+        "duplicate_bar_keys": 0,
+        "invalid_ohlc": 0,
+        "zero_volume_pct": 0.0,
+        "zero_open_interest_pct": 0.0,
+        "min_strike": 18000.0,
+        "max_strike": 31000.0
+      },
+      {
+        "member": "2024/2024FEB/NIFTY-29FEB24-23FEB24.csv",
+        "bars": 64175,
+        "distinct_contracts": 175,
+        "duplicate_bar_keys": 0,
+        "invalid_ohlc": 0,
+        "zero_volume_pct": 38.4402,
+        "zero_open_interest_pct": 14.6848,
+        "min_strike": 19000.0,
+        "max_strike": 23950.0
+      },
+      {
+        "member": "2024/2024JAN/NIFTY-28MAR24-16JAN24.csv",
+        "bars": 35712,
+        "distinct_contracts": 132,
+        "duplicate_bar_keys": 0,
+        "invalid_ohlc": 0,
+        "zero_volume_pct": 80.9084,
+        "zero_open_interest_pct": 19.1728,
+        "min_strike": 19750.0,
+        "max_strike": 24000.0
+      },
+      {
+        "member": "2024/2024JUL/NIFTY-25JUL24-24JUL24.csv",
+        "bars": 68432,
+        "distinct_contracts": 184,
+        "duplicate_bar_keys": 0,
+        "invalid_ohlc": 0,
+        "zero_volume_pct": 32.3051,
+        "zero_open_interest_pct": 7.609,
+        "min_strike": 20500.0,
+        "max_strike": 26550.0
+      },
+      {
+        "member": "2024/2024JUN/NIFTY-27JUN24-03JUN24.csv",
+        "bars": 61887,
+        "distinct_contracts": 184,
+        "duplicate_bar_keys": 0,
+        "invalid_ohlc": 0,
+        "zero_volume_pct": 44.5602,
+        "zero_open_interest_pct": 13.9367,
+        "min_strike": 16000.0,
+        "max_strike": 27000.0
+      },
+      {
+        "member": "2024/2024MAY/NIFTY-06JUN24-22MAY24.csv",
+        "bars": 33800,
+        "distinct_contracts": 135,
+        "duplicate_bar_keys": 0,
+        "invalid_ohlc": 0,
+        "zero_volume_pct": 65.5118,
+        "zero_open_interest_pct": 15.9852,
+        "min_strike": 20200.0,
+        "max_strike": 24400.0
+      },
+      {
+        "member": "2024/2024MAY/NIFTY-30MAY24-30MAY24.csv",
+        "bars": 44717,
+        "distinct_contracts": 185,
+        "duplicate_bar_keys": 0,
+        "invalid_ohlc": 0,
+        "zero_volume_pct": 5.4811,
+        "zero_open_interest_pct": 5.4834,
+        "min_strike": 20050.0,
+        "max_strike": 24700.0
+      },
+      {
+        "member": "2024/2024OCT/NIFTY-07NOV24-09OCT24.csv",
+        "bars": 9708,
+        "distinct_contracts": 69,
+        "duplicate_bar_keys": 0,
+        "invalid_ohlc": 0,
+        "zero_volume_pct": 87.9996,
+        "zero_open_interest_pct": 31.6028,
+        "min_strike": 23500.0,
+        "max_strike": 27000.0
+      },
+      {
+        "member": "2024/2024OCT/NIFTY-31OCT24-18OCT24.csv",
+        "bars": 74218,
+        "distinct_contracts": 207,
+        "duplicate_bar_keys": 0,
+        "invalid_ohlc": 0,
+        "zero_volume_pct": 48.6728,
+        "zero_open_interest_pct": 16.3949,
+        "min_strike": 22250.0,
+        "max_strike": 27500.0
+      }
+    ],
+    "sample_totals": {
+      "bars": 523177,
+      "tradeable": 272890,
+      "zero_volume": 250287,
+      "zero_volume_pct": 47.8398,
+      "zero_open_interest": 83364,
+      "zero_open_interest_pct": 15.9342,
+      "null_open_interest": 0,
+      "invalid_ohlc": 0,
+      "duplicate_bar_keys": 0,
+      "duplicate_tracking_truncated": false,
+      "distinct_contracts": 1555,
+      "distinct_trade_dates": 12,
+      "distinct_expiry_dates": 11,
+      "min_timestamp_utc": "2024-01-16T03:45:00+00:00",
+      "max_timestamp_utc": "2024-12-03T09:59:00+00:00",
+      "min_strike": 16000.0,
+      "max_strike": 31000.0,
+      "option_types": [
+        "CE",
+        "PE"
+      ],
+      "sources": [
+        "senthil"
+      ]
+    }
+  },
+  "calendar": {
+    "verified_expiries": [
+      "2025-01-02",
+      "2025-01-09",
+      "2025-01-16",
+      "2025-01-23",
+      "2025-01-30",
+      "2025-07-24",
+      "2025-07-31",
+      "2025-08-07",
+      "2025-08-14",
+      "2025-08-21",
+      "2025-08-28",
+      "2025-09-02",
+      "2025-09-09",
+      "2025-09-16",
+      "2025-09-23",
+      "2025-09-25",
+      "2025-09-30",
+      "2025-10-07",
+      "2025-10-14",
+      "2025-10-20"
+    ],
+    "verified_expiry_count": 20,
+    "coverage_windows": [
+      {
+        "start": "2025-01-01",
+        "end": "2025-01-30",
+        "basis": "nse_manual_check_2025"
+      },
+      {
+        "start": "2025-07-24",
+        "end": "2025-10-20",
+        "basis": "nse_manual_check_2025"
+      }
+    ],
+    "rahul_trade_dates_total": 387,
+    "rahul_trade_dates_resolvable_code1": 82,
+    "rahul_trade_dates_resolvable_codes_1_2_3": 63,
+    "rahul_trade_dates_resolvable_pct": 16.2791,
+    "september_2025_transition_expiries": [
+      "2025-09-02",
+      "2025-09-09",
+      "2025-09-16",
+      "2025-09-23",
+      "2025-09-25",
+      "2025-09-30"
+    ],
+    "overlapping_september_pair_present": true
+  },
+  "findings": [
+    {
+      "level": "CONFIRMED",
+      "topic": "rahul/schema",
+      "statement": "The Rahul CSV header matches the documented 15-column schema exactly.",
+      "evidence": "header_matches_expected=True"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "rahul/volume",
+      "statement": "15,504,535 rows scanned; 2,136,362 (13.7789%) have volume == 0 and are marked tradeable=False.",
+      "evidence": "measured by data.audit.scan_rahul_raw"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "rahul/timestamps",
+      "statement": "Timestamps run 2025-01-01T03:45:00+00:00 .. 2026-07-24T09:59:00+00:00 (UTC), i.e. IST trade dates 2025-01-01 .. 2026-07-24 across 387 trading days.",
+      "evidence": "all timestamps carried an explicit +00:00 offset; parsing is timezone-aware"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "rahul/expiry_code",
+      "statement": "expiry_code takes only the values ['1', '2', '3'].",
+      "evidence": "{\"1\": 6083791, \"2\": 5142131, \"3\": 4278613}"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "rahul/iv",
+      "statement": "485,015 rows (3.1282%) carry a non-positive supplied IV, so the column cannot be canonical IV; it is retained only as meta.source_iv.",
+      "evidence": "measured: iv <= 0"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "rahul/strike_relative",
+      "statement": "21 of 21 strike_relative labels map to more than one physical strike, so the label cannot be contract identity.",
+      "evidence": "measured: distinct strike_price values per strike_relative label"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "rahul/ohlc",
+      "statement": "0 rows violate OHLC ordering (high >= max(open, close), low <= min(open, close), high >= low, all >= 0).",
+      "evidence": "measured by data.schema.validate_ohlc"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "senthil/filenames",
+      "statement": "All 1,402 option members parse as NIFTY-<expiry>-<tradedate>.csv with expiry >= trade date.",
+      "evidence": "filename_parse_errors=0"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "senthil/integrity",
+      "statement": "Across 12 sampled members (523,177 canonical bars): 0 duplicate canonical bar keys, 0 OHLC violations, 47.8398% zero-volume, 15.9342% zero-OI.",
+      "evidence": "measured by data.validation.StreamValidator"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "calendar/september_transition",
+      "statement": "The verified calendar contains both 2025-09-25 and 2025-09-30, so the September 2025 transition really does carry overlapping expiries.",
+      "evidence": "september expiries: ['2025-09-02', '2025-09-09', '2025-09-16', '2025-09-23', '2025-09-25', '2025-09-30']"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "calendar/coverage",
+      "statement": "Only 63 of 387 Rahul trading days (16.2791%) can have all three expiry codes resolved against the verified calendar; the rest fail closed.",
+      "evidence": "coverage windows: [{'start': '2025-01-01', 'end': '2025-01-30', 'basis': 'nse_manual_check_2025'}, {'start': '2025-07-24', 'end': '2025-10-20', 'basis': 'nse_manual_check_2025'}]"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "rahul/expiry_code_ordering",
+      "statement": "Re-measured ATM straddle levels rise monotonically with expiry_code on 8/8 probes (4 trade dates x session open 09:15 and close 15:29 IST), consistent with 1/2/3 = 1st/2nd/3rd upcoming expiry.",
+      "evidence": "{\"2025-01-02\": {\"09:15\": {\"code1_CE\": 108.6, \"code1_PE\": 110.65, \"code2_CE\": 235.85, \"code2_PE\": 214.55, \"code3_CE\": 309.25, \"code3_PE\": 263.85, \"code1_straddle\": 219.25, \"code2_straddle\": 450.4, \"code3_straddle\": 573.1}, \"15:29\": {\"code1_CE\": 38.6, \"code1_PE\": 0.05, \"code2_CE\": 202.0, \"code2_PE\": 167.0, \"code3_CE\": 291.2, \"code3_PE\": 224.55, \"code1_straddle\": 38.65, \"code2_straddle\": 369.0, \"code3_straddle\": 515.75}}, \"2025-08-28\": {\"09:15\": {\"code1_CE\": 57.55, \"code1_PE\": 56.45, \"code2_CE\": 145.0, \"code2_PE\": 105.6, \"code3_CE\": 232.9, \"code3_PE\": 159.5, \"code1_straddle\": 114.0, \"code2_straddle\": 250.6, \"code3_straddle\": 392.4}, \"15:29\": {\"code1_CE\": 0.05, \"code1_PE\": 49.0, \"code2_CE\": 116.4, \"code2_PE\": 109.6, \"code3_CE\": 206.0, \"code3_PE\": 167.1, \"code1_straddle\": 49.05, \"code2_straddle\": 226.0, \"code3_straddle\": 373.1}}, \"2025-09-09\": {\"09:15\": {\"code1_CE\": 55.9, \"code1_PE\": 42.4, \"code2_CE\": 160.0, \"code2_PE\": 106.0, \"code3_CE\": 230.0, \"code3_PE\": 151.1, \"code1_straddle\": 98.3, \"code2_straddle\": 266.0, \"code3_straddle\": 381.1}, \"15:29\": {\"code1_CE\": 0.05, \"code1_PE\": 31.35, \"code2_CE\": 127.4, \"code2_PE\": 121.25, \"code3_CE\": 199.5, \"code3_PE\": 163.15, \"code1_straddle\": 31.4, \"code2_straddle\": 248.65, \"code3_straddle\": 362.65}}, \"2026-01-06\": {\"09:15\": {\"code1_CE\": 45.6, \"code1_PE\": 38.5, \"code2_CE\": 152.05, \"code2_PE\": 101.85, \"code3_CE\": 231.35, \"code3_PE\": 137.2, \"code1_straddle\": 84.1, \"code2_straddle\": 253.9, \"code3_straddle\": 368.55}, \"15:29\": {\"code1_CE\": 28.65, \"code1_PE\": 0.05, \"code2_CE\": 140.45, \"code2_PE\": 84.7, \"code3_CE\": 225.25, \"code3_PE\": 125.0, \"code1_straddle\": 28.7, \"code2_straddle\": 225.15, \"code3_straddle\": 350.25}}}"
+    },
+    {
+      "level": "INFERRED",
+      "topic": "rahul/expiry_code_semantics",
+      "statement": "expiry_code 1/2/3 means nearest/second/third upcoming expiry for THIS download. The evidence is monotonic time-value ordering plus the supplied empirical straddle checks, not a vendor guarantee.",
+      "evidence": "premium ordering is necessary but not sufficient to pin exact expiry dates"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "rahul/supplied_straddle_evidence",
+      "statement": "12/12 of the supplied ATM-straddle evidence values reproduce to within 0.25 when measured at the 15:29 IST close of the ATM straddle, which pins the convention behind that evidence.",
+      "evidence": "reproduced: ['2025-01-02/code1', '2025-01-02/code2', '2025-01-02/code3', '2025-08-28/code1', '2025-08-28/code2', '2025-08-28/code3', '2025-09-09/code1', '2025-09-09/code2', '2025-09-09/code3', '2026-01-06/code1', '2026-01-06/code2', '2026-01-06/code3']"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "rahul/timestamp_range_discrepancy",
+      "statement": "The archive's last timestamp is 2026-07-24T09:59:00+00:00, not the 2026-07-14T09:59:00+00:00 given in the pre-existing audit notes; the extra days are real rows, so downstream code must not hard-code the earlier end date.",
+      "evidence": "measured over a full 15,504,535-row pass"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "senthil/reference_member",
+      "statement": "Independently audited member reproduces exactly: 60,601 rows, 375 minutes, 86 CE / 86 PE strikes over 20250-24500 at [50.0]-point spacing, 36.07% zero-volume, 12.3% zero-OI, 0 duplicates, 0 OHLC violations.",
+      "evidence": "member=2024/2024APR/NIFTY-02MAY24-30APR24.csv"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "senthil/internal_consistency",
+      "statement": "The 60 expiry dates implied by option filenames match the archive's own expiry.csv exactly, in both directions.",
+      "evidence": "set difference empty both ways"
+    },
+    {
+      "level": "INFERRED",
+      "topic": "rahul/zero_volume_bars",
+      "statement": "Zero-volume bars repeat the prior close and represent quote staleness, not executable trades; they are kept but flagged tradeable=False.",
+      "evidence": "observed repeated OHLC values across consecutive zero-volume rows in the archive head"
+    },
+    {
+      "level": "INFERRED",
+      "topic": "senthil/spot",
+      "statement": "Senthil option files carry no spot column; the bundled 12 NIFTY index minute files could supply it in a later phase. Canonical bars from this source have spot = None.",
+      "evidence": "2024/2024Nifty/Nifty-<MONTH>.csv holds datetime,open,high,low,close,volume"
+    },
+    {
+      "level": "INFERRED",
+      "topic": "calendar/completeness_assertion",
+      "statement": "The coverage windows assert that the manual NSE listing was read contiguously over those ranges. That assertion is operator-supplied, not machine-verified; if the manual listing skipped a date, resolution inside a window could be wrong.",
+      "evidence": "windows: [{'start': '2025-01-01', 'end': '2025-01-30', 'basis': 'nse_manual_check_2025'}, {'start': '2025-07-24', 'end': '2025-10-20', 'basis': 'nse_manual_check_2025'}]"
+    },
+    {
+      "level": "UNRESOLVED",
+      "topic": "calendar/authoritative_source",
+      "statement": "A complete authoritative NSE expiry calendar for 2024-2026 has not been acquired. Until it is, expiry-code resolution is limited to the verified coverage windows.",
+      "evidence": "20 verified expiries, all in 2025"
+    },
+    {
+      "level": "UNRESOLVED",
+      "topic": "senthil/expiry_cross_check",
+      "statement": "The archive ships its own expiry.csv (60 dates). It is dataset-supplied, not NSE-verified, so it was deliberately NOT seeded into data/reference/nifty_expiries.csv.",
+      "evidence": "filename expiries not in expiry.csv: []"
+    },
+    {
+      "level": "UNRESOLVED",
+      "topic": "cross_source/consistency",
+      "statement": "The two sources have not been reconciled against each other; their date ranges do not overlap (Senthil 2024, Rahul 2025-2026), so no direct bar-level cross-validation is possible.",
+      "evidence": "requires an independent 2024 or 2025 reference source"
+    },
+    {
+      "level": "UNRESOLVED",
+      "topic": "rahul/full_chain_coverage",
+      "statement": "Because expiry codes resolve only inside the coverage windows, the majority of the 15.5M-row archive cannot yet be promoted to canonical bars.",
+      "evidence": "resolvable trading days: 63/387"
+    }
+  ]
+}

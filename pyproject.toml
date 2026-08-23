@@ -1,0 +1,15 @@
+[project]
+name = "nifty-options-hedging"
+version = "0.1.0"
+description = "NIFTY options pricing, implied volatility and dynamic delta hedging research stack (Phase 1: data foundation)"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
