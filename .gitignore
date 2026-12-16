@@ -21,6 +21,10 @@ data/audit/*
 # Official NSE download cache: regenerable from the URLs + SHA256 in
 # data/reference/nse_udiff_provenance.csv, so it is never committed.
 data/reference/nse_udiff_cache/
+# Raw RBI/BIS pages behind the committed rate CSVs (iv.rate_sources).
+data/reference/rate_cache/
+# Derived historical implied-volatility partitions (iv.build).
+data/derived/
 
 # Bulk CSVs are ignored, but the small committed reference calendar is kept.
 *.csv

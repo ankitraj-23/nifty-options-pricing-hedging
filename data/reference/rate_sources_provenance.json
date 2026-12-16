@@ -1,0 +1,2217 @@
+{
+ "retrieved_utc": "2026-12-16T15:17:00+00:00",
+ "range": [
+  "2023-11-01",
+  "2026-07-31"
+ ],
+ "rbi_tbill": {
+  "archive_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
+  "months_scanned": {
+   "2023-11": {
+    "full_result": 5,
+    "cutoff": 0,
+    "cancellation": 0
+   },
+   "2023-12": {
+    "full_result": 4,
+    "cutoff": 0,
+    "cancellation": 0
+   },
+   "2024-01": {
+    "full_result": 5,
+    "cutoff": 0,
+    "cancellation": 0
+   },
+   "2024-02": {
+    "full_result": 4,
+    "cutoff": 0,
+    "cancellation": 0
+   },
+   "2024-03": {
+    "full_result": 4,
+    "cutoff": 0,
+    "cancellation": 0
+   },
+   "2024-04": {
+    "full_result": 4,
+    "cutoff": 0,
+    "cancellation": 0
+   },
+   "2024-05": {
+    "full_result": 5,
+    "cutoff": 2,
+    "cancellation": 0
+   },
+   "2024-06": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2024-07": {
+    "full_result": 5,
+    "cutoff": 5,
+    "cancellation": 0
+   },
+   "2024-08": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2024-09": {
+    "full_result": 2,
+    "cutoff": 2,
+    "cancellation": 1
+   },
+   "2024-10": {
+    "full_result": 5,
+    "cutoff": 5,
+    "cancellation": 0
+   },
+   "2024-11": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2024-12": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2025-01": {
+    "full_result": 5,
+    "cutoff": 5,
+    "cancellation": 0
+   },
+   "2025-02": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2025-03": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2025-04": {
+    "full_result": 5,
+    "cutoff": 5,
+    "cancellation": 0
+   },
+   "2025-05": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2025-06": {
+    "full_result": 3,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2025-07": {
+    "full_result": 5,
+    "cutoff": 5,
+    "cancellation": 0
+   },
+   "2025-08": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2025-09": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2025-10": {
+    "full_result": 5,
+    "cutoff": 5,
+    "cancellation": 0
+   },
+   "2025-11": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2025-12": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2026-01": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2026-02": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2026-03": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2026-04": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2026-05": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2026-06": {
+    "full_result": 4,
+    "cutoff": 4,
+    "cancellation": 0
+   },
+   "2026-07": {
+    "full_result": 5,
+    "cutoff": 5,
+    "cancellation": 0
+   }
+  },
+  "releases": 250,
+  "documents": [
+   {
+    "prid": 56665,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=56665",
+    "release_date": "2023-11-01",
+    "text_sha256": "8ac558424d714c12972ec8b0bc1a191372ac0747e06c586a7f89207933d58288",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 56714,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=56714",
+    "release_date": "2023-11-08",
+    "text_sha256": "116a3d966c088ef7d376d94f61ea1d16588123c848483b9646e96fc94a44f928",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 56742,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=56742",
+    "release_date": "2023-11-15",
+    "text_sha256": "b7676639839decc7c2111f642c12f1973771c67201119eeb73bdb5d70143f67e",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 56784,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=56784",
+    "release_date": "2023-11-22",
+    "text_sha256": "62af003ab75686065f5b1d7e0451867765bc353ddc6e3ff871fba5aa585be241",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 56817,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=56817",
+    "release_date": "2023-11-29",
+    "text_sha256": "e3a382da7cc50459df195cdaf8e6c179f0c9fe342086d28580d6416522647e02",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 56868,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=56868",
+    "release_date": "2023-12-06",
+    "text_sha256": "5a139bb1f99fbaca2f3bfd245dfd1937d61f2b48fbf5bec7aa6e7dd80749b004",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 56921,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=56921",
+    "release_date": "2023-12-13",
+    "text_sha256": "04e6f5f74777ee77f3fa898af55920e48e1064ad738e3f8f3b7ae7109fb25034",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 56964,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=56964",
+    "release_date": "2023-12-20",
+    "text_sha256": "82a921ffcba63dda5febe82fb13cf6c64aa99031cdabc81fd93f3da5f87d274d",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 56999,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=56999",
+    "release_date": "2023-12-27",
+    "text_sha256": "882331b6817643fccae1ddd70ad47188053d6b8b4dbf18fb0ee15aad16e39383",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57056,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57056",
+    "release_date": "2024-01-03",
+    "text_sha256": "231eb4296e1a5620657ec7c89200409126b99f6acc0307e9e18bae520bc127ea",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57094,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57094",
+    "release_date": "2024-01-10",
+    "text_sha256": "b9988fc2afbe80df9fc4c91950723ddd333baa759a6fc198198ec8a0717de8ef",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57139,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57139",
+    "release_date": "2024-01-17",
+    "text_sha256": "e07f58137f4cccdf4954844df58daf570f96c18c9e81129a5058628251cc2f34",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57183,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57183",
+    "release_date": "2024-01-24",
+    "text_sha256": "2c8ef360d4134f3faf5747713e30297c6b04f6ed9a521e40e9ec896ddcfbd1db",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57222,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57222",
+    "release_date": "2024-01-31",
+    "text_sha256": "37b63e3dd8290459ed915e6f65cfb827051d2cba15c37a5d6a372a81b50195b5",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57271,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57271",
+    "release_date": "2024-02-07",
+    "text_sha256": "f2367244fae74577151c5aab1576a7477df1f9ea3ca100c221fa0755835cc673",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57327,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57327",
+    "release_date": "2024-02-14",
+    "text_sha256": "1ec88af17534c7a0720602649aae85e4836f017a59bb5d23b7fc5df07407bfdc",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57360,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57360",
+    "release_date": "2024-02-21",
+    "text_sha256": "faddb228c8d90881d881f26965a0341421da5de386577fdc793a422bf0d0fda2",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57405,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57405",
+    "release_date": "2024-02-28",
+    "text_sha256": "8b9f41fc5edcf86fd6c91e567eeca808d05e6b9b71825b1ab770c0d5a344c930",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57462,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57462",
+    "release_date": "2024-03-06",
+    "text_sha256": "6db44d9f416c26bdd5286a5a2ac69584ac4dcaa94444d56adfd2fe50ce501eb7",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57493,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57493",
+    "release_date": "2024-03-13",
+    "text_sha256": "e2cca18183c107bebc4415bb87f718f817905a471e79789a1855c6168c475954",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57527,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57527",
+    "release_date": "2024-03-20",
+    "text_sha256": "fea02d1fbf83fc2714beb3c86b8454136ab6df3da5aaa49f411ace28df2faf64",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57577,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57577",
+    "release_date": "2024-03-27",
+    "text_sha256": "ed05dbd6f68df75a46c1cf97dd12ea2265abec236eadfed81c90f33f6791f115",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57620,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57620",
+    "release_date": "2024-04-03",
+    "text_sha256": "abaae275c5b584bdd8c76937fdf73734bb2baf7c4397d559e0abad8824aaae20",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57675,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57675",
+    "release_date": "2024-04-10",
+    "text_sha256": "b75e6098e8fece81c70fd012c722021b6dcfb5e1254f823232cf016734d32b55",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57721,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57721",
+    "release_date": "2024-04-18",
+    "text_sha256": "b7fa4510c4fb7f5d44e8141ee37536fe43a7b92cc1788caae7a8d4f4ee46c460",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57768,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57768",
+    "release_date": "2024-04-24",
+    "text_sha256": "d632e05a1b33a7e41b5a4ddb78e763b09dccc0f710cdd4efe1d8083991836365",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57825,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57825",
+    "release_date": "2024-05-02",
+    "text_sha256": "9ba23c931a04f5855cb6d8a41ecf46f2412cbc8e9def697ddb1b01bcf5ed8b69",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57863,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57863",
+    "release_date": "2024-05-08",
+    "text_sha256": "157116f0167bf4d4b8ea7100bea4b8f6f4c577d5b1539f5cd4c3796c720461e6",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57902,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57902",
+    "release_date": "2024-05-15",
+    "text_sha256": "039e9180a95c88061609957e0348af8fc697db6b6bdad3ae2a5823e2de77ef4b",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57948,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57948",
+    "release_date": "2024-05-22",
+    "text_sha256": "01d0d94ad1bd2e3fc596b0e1055a7316d6c2b24df67d603dee0cdf46c8e17b67",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57950,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57950",
+    "release_date": "2024-05-22",
+    "text_sha256": "7661de9cd53b8e02b33fb4490fc021682ee7aeb2dfba5268e9c75fe28c8f7292",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57992,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57992",
+    "release_date": "2024-05-29",
+    "text_sha256": "331a5216669e056ef8b5804d8eab65c7a95d29e348e6f1d8c1b42acadfe0f083",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 57993,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57993",
+    "release_date": "2024-05-29",
+    "text_sha256": "811493c0734f085d60560020718bbef45c92d32279bc684389de39e666ae84e2",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58039,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58039",
+    "release_date": "2024-06-05",
+    "text_sha256": "db801bb32dc410fec065aee57d56150defef3bf256a368ccc8da1d8b111761c3",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58040,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58040",
+    "release_date": "2024-06-05",
+    "text_sha256": "192808f67e24b2974d3bcf50b593c014be8bd4702ea7b00bc4d8a855459a3675",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58078,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58078",
+    "release_date": "2024-06-12",
+    "text_sha256": "784d22bad9407c97c7c526ab7d0e1a6e9c8cee6d7066de34ed793799fb016971",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58080,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58080",
+    "release_date": "2024-06-12",
+    "text_sha256": "9cfc3c77cfe22066e4262bfde49534d9fc95be6380f504cae4816c0e7506ee89",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58119,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58119",
+    "release_date": "2024-06-19",
+    "text_sha256": "c85084d37481da45d800c0c6d019e6e1baa170a8e8519720ae81fdc2442d081c",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58120,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58120",
+    "release_date": "2024-06-19",
+    "text_sha256": "b0978a8df83fa6a64dd193cbfc87e2aa1e95f8f7d6817073698044438b840ba4",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58164,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58164",
+    "release_date": "2024-06-26",
+    "text_sha256": "77f98449db0946f80aa1ffece43a2df4b4015fa298a8c3bcb49a32751ed6659e",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58165,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58165",
+    "release_date": "2024-06-26",
+    "text_sha256": "83e2fe1a098e33a61d8243f1e3f35236f5d140305dbf941cd1b5449a622a49ad",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58217,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58217",
+    "release_date": "2024-07-03",
+    "text_sha256": "dff21ee2dd19998a2436713e6ca261d7c57cf3ec1cfef3b113b80953213ce1ae",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58219,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58219",
+    "release_date": "2024-07-03",
+    "text_sha256": "89b2cad7194932205a6008c9ce874129f0939eb3ec248d5ca0e2b97c07b2d909",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58264,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58264",
+    "release_date": "2024-07-10",
+    "text_sha256": "deb65a97ca35fd4a960538b977cfc293f9af7cba619186fe37325289d7d7b288",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58265,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58265",
+    "release_date": "2024-07-10",
+    "text_sha256": "76dc30e476c767e7e93854d938fd2365550c44fb9114590ce0e8f905329b4c50",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58316,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58316",
+    "release_date": "2024-07-18",
+    "text_sha256": "c31459598a27984d72ef450d53e6fccb201db5c08a0d4bc3b2e76cfb482cb8ab",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58318,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58318",
+    "release_date": "2024-07-18",
+    "text_sha256": "b27c2bd3791de2346c5384884799cc4ded72691abeadc795f3c659ec5a71b0e7",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58356,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58356",
+    "release_date": "2024-07-24",
+    "text_sha256": "e9a4bcc09086cb3ff2e719c347a58e4f785ce481c0b68cdf070b9a52cd301a4c",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58357,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58357",
+    "release_date": "2024-07-24",
+    "text_sha256": "769003906e2b3b8e886b96687926bd4fbab55f5feaa109069aa3c5ee08f80517",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58398,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58398",
+    "release_date": "2024-07-31",
+    "text_sha256": "f393a74a39f070bfa35a01fab5541fcaaee9add476fb643495ab5c36410da621",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58399,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58399",
+    "release_date": "2024-07-31",
+    "text_sha256": "d75f8de502180a18b98449191cbb62ed3915499e0aea4f1f59e4fed81871cd19",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58443,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58443",
+    "release_date": "2024-08-07",
+    "text_sha256": "834fb6311b80a69c036a8a565e2adac10ed8f1435d9a36b6f6cdf2b8321ab208",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58444,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58444",
+    "release_date": "2024-08-07",
+    "text_sha256": "82ebe6a33e175d2064c9e2385683d885544bdc3c04de08781410d22efd5c0d02",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58498,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58498",
+    "release_date": "2024-08-14",
+    "text_sha256": "8af66e7c2d547c815f2bf270196ca45df82a51929767e338208f6dd521c98bfa",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58500,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58500",
+    "release_date": "2024-08-14",
+    "text_sha256": "ee7a70892d438c66b7a6efbe1f65c57184e0c339a3241f4e2d8c31524ddd1d67",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58537,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58537",
+    "release_date": "2024-08-21",
+    "text_sha256": "d59d66b6caa798bb51868d5f28ff0117efc4072ab1d1e0647d325196104ef582",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58538,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58538",
+    "release_date": "2024-08-21",
+    "text_sha256": "78e473f3cd8831966a01f45e50b52a4b7d10af5f827372c3ee54b488a47081e7",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58583,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58583",
+    "release_date": "2024-08-28",
+    "text_sha256": "9fab1d99088c1b5c0bd20cdeee7814f7bf6e8ddeb4232f9f557eeb5d75512937",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58584,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58584",
+    "release_date": "2024-08-28",
+    "text_sha256": "4f02d3398cd8b70d74d1569639089021ed50381d117ef8929948d5e40e95ba7a",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58633,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58633",
+    "release_date": "2024-09-04",
+    "text_sha256": "121e9a3db49c88a7c3c4e9bbcd09156519eddeb6466e9bf1bd7334a646c079ce",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58634,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58634",
+    "release_date": "2024-09-04",
+    "text_sha256": "4e7d97379d17dd7f85d71e69be9238be49e110c7e72db4f1a1615c7a682773f9",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58679,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58679",
+    "release_date": "2024-09-11",
+    "text_sha256": "fc0d1ded17e8528539e271d6b6b210011d9182e29102736ebdfa09b3802fadfb",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58680,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58680",
+    "release_date": "2024-09-11",
+    "text_sha256": "610b843e487c4578899849c40b4916ff72efc594c357768679821a05b88ff19a",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58807,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58807",
+    "release_date": "2024-10-03",
+    "text_sha256": "291227873027af7ab9ba765ad4113735d639dea93cc3a5b0eee8c73505619a4c",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58808,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58808",
+    "release_date": "2024-10-03",
+    "text_sha256": "332b55f11dd7c7bdb9ca63b7b4fb7892b1a6a6539a01d04b82d51e1536678bdf",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58853,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58853",
+    "release_date": "2024-10-09",
+    "text_sha256": "4c2edcfe2554d453c1af5317d9970ca4ca71114e09d0f5c5b5a0e1f176b3932e",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58855,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58855",
+    "release_date": "2024-10-09",
+    "text_sha256": "bde96f496721516e80a0f447ff0f2593b3265bc605c4b175d51bab0de87abafb",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58902,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58902",
+    "release_date": "2024-10-16",
+    "text_sha256": "5d14399debbcd0802e998024a9fdd640db6e0b27f7d1762eef661f7bfd692848",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58903,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58903",
+    "release_date": "2024-10-16",
+    "text_sha256": "70d9505c840476ef17066e62023319906911ca1803c39e50b69b31c9453ff7f3",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58955,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58955",
+    "release_date": "2024-10-23",
+    "text_sha256": "19e35f5baba3da40108da19c02806a6e48d202124d1efbf06e9302dd1432da38",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58956,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58956",
+    "release_date": "2024-10-23",
+    "text_sha256": "2f1d4aca7de67bb1083659b1d10f0a815127cc3b578ed46475b4c355d5c1860e",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58998,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58998",
+    "release_date": "2024-10-30",
+    "text_sha256": "914f318307a1e5d135b328cbe010a4621148670cb09b217da9d38a3e316aed31",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 58999,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58999",
+    "release_date": "2024-10-30",
+    "text_sha256": "fba378a63ed1b2d1a012d31ba817ac6e25e1d2ae0a90ed27ab138c541933a762",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59035,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59035",
+    "release_date": "2024-11-06",
+    "text_sha256": "0be9e255ff41b4304e02177bd5b126e7e8a36abe8806dbe3e1fe758f78c9c04d",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59036,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59036",
+    "release_date": "2024-11-06",
+    "text_sha256": "f6ef7e9ae86a16d295c99a3d6ec72f790b87ae244aeae3af886111487fb0a4bd",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59092,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59092",
+    "release_date": "2024-11-13",
+    "text_sha256": "b156f037ceaf53224dcec4ea85929b100e52a6437fdc6b925432059754db2658",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59094,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59094",
+    "release_date": "2024-11-13",
+    "text_sha256": "753def2444739fdfd2cb85c9259ac7fe6742ae76f78398df686e2304bf411f73",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59143,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59143",
+    "release_date": "2024-11-21",
+    "text_sha256": "4b2f4543168045a946a4b449be0d0f6c28930c249a8ea4588c4580d5578b4d3c",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59146,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59146",
+    "release_date": "2024-11-21",
+    "text_sha256": "1e3b18acb78ba600b1a0f2e6db30c4c70d16c77beb40c4d769b71ea47a7a2f9a",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59191,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59191",
+    "release_date": "2024-11-27",
+    "text_sha256": "162f5106fa573f722e76dfe9f803e5eff84ee4cab7703868b2afab3cc0ba7ba8",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59193,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59193",
+    "release_date": "2024-11-27",
+    "text_sha256": "82ef77172d0aa853159b16bbc52d4e19b868af13e93ba58b9c607fa8e560a399",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59234,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59234",
+    "release_date": "2024-12-04",
+    "text_sha256": "366fe1c37afef8c4ae4b9d964bae8c34ddda4edd82ebc4b4723131ab2c2cf81b",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59235,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59235",
+    "release_date": "2024-12-04",
+    "text_sha256": "84ef932cd6cbe754d8174c1a919c47a119d12eddf21336542b3172ae755a74f8",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59278,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59278",
+    "release_date": "2024-12-11",
+    "text_sha256": "20e654257340c1abc4879180e088040dd682b2393915e23eb0276cb1e16a5e5d",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59279,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59279",
+    "release_date": "2024-12-11",
+    "text_sha256": "e41d5fe0b6b956e340d05428d2ad907a9d228f7ec1a0df810d691576fc606e9b",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59324,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59324",
+    "release_date": "2024-12-18",
+    "text_sha256": "59d1e96bf7587c1afd95cfeffcff8dc69e44e9a81d6bcff619a95718e798af90",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59325,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59325",
+    "release_date": "2024-12-18",
+    "text_sha256": "294e50cfd393c3f52aa77d11b0934cdec7e622dc8b90b4003965d1816885f282",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59376,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59376",
+    "release_date": "2024-12-26",
+    "text_sha256": "35f49f6aecd9a8b380a867584db020385de5a42cc6fd39cf3f56baf89cc58313",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59378,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59378",
+    "release_date": "2024-12-26",
+    "text_sha256": "bcbd033254c05ccfba1da3f8a76de3c6b809018db19a44888192434e7cfbc596",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59432,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59432",
+    "release_date": "2025-01-01",
+    "text_sha256": "8d4f2b4b1cf84fb0323f1c803ade3626c3d9247617a57ca3b57eaa28efe7e7d2",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59434,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59434",
+    "release_date": "2025-01-01",
+    "text_sha256": "79a8996768aa9312ce56c017646c9063115684b5240084c77e42b874a0bd2a1a",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59471,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59471",
+    "release_date": "2025-01-08",
+    "text_sha256": "683adcefd421daad3454ad398b17ea0f7ef2b03cb92c5e7e52f6a9aa7a07f86a",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59472,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59472",
+    "release_date": "2025-01-08",
+    "text_sha256": "f19ede9182fb947e8e0192951b9be9b377e13deb562f522018d4d16278683c3c",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59527,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59527",
+    "release_date": "2025-01-15",
+    "text_sha256": "3dbc35755154d2c05e1b4040f89bb642848ac44f5a24b5e5aab498a42beb7d5d",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59528,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59528",
+    "release_date": "2025-01-15",
+    "text_sha256": "c59548803396cf90ef370c6ffca0440e1fa657a6dd5fb6e41ea8314316f89a6c",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59572,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59572",
+    "release_date": "2025-01-22",
+    "text_sha256": "0c86c7e96154bc8293c18737d455f05a0bf999b3777458627763aea50f3e7ad8",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59573,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59573",
+    "release_date": "2025-01-22",
+    "text_sha256": "bc9d400d30bc50e8b4c68dc8462facfe2ef47b427b979e5cf5fc2b2135bd58ef",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59626,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59626",
+    "release_date": "2025-01-29",
+    "text_sha256": "8efde14a758f90258c7ffcd3bbf6975ee01f62bbd292a33ca2b8663790436273",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59627,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59627",
+    "release_date": "2025-01-29",
+    "text_sha256": "1fc8c7275f5fe082ba8247e20c87b54765d083a4107ee15ae1655ed19e4df487",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59676,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59676",
+    "release_date": "2025-02-05",
+    "text_sha256": "ed3bc1a76b0bf4ed8056ec07a32c69f65cc389e71eb19763692e66690ea5a909",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59677,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59677",
+    "release_date": "2025-02-05",
+    "text_sha256": "49d2393969e765875bef50ede706bee9640752a6dcd07189ff2c88d4fc3eea1b",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59731,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59731",
+    "release_date": "2025-02-12",
+    "text_sha256": "ce8e3f37e0a4cd46f95558814ea3eb85e39a81c65059fd31dc60810f6e4a3ec5",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59732,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59732",
+    "release_date": "2025-02-12",
+    "text_sha256": "2c87ef6d9058cb9a9b1245e4d02468e46abbeb07310eb75eaa27535cabedf8b9",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59799,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59799",
+    "release_date": "2025-02-20",
+    "text_sha256": "58499d4605901ec2b3bbed1f0a9f49b3859cb5cb1a194f940c6aebc1d9725e44",
+    "tenors_without_cutoff": [
+     91,
+     182
+    ]
+   },
+   {
+    "prid": 59801,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59801",
+    "release_date": "2025-02-20",
+    "text_sha256": "181a4a10352118e346b12fd1b7ef8aa6686399321ea4fc88b67dfd796583f149",
+    "tenors_without_cutoff": [
+     91,
+     182
+    ]
+   },
+   {
+    "prid": 59855,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59855",
+    "release_date": "2025-02-27",
+    "text_sha256": "0babcd5dc098946342269d39e537831de9910bb53975ee32a2e433b302c12530",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59857,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59857",
+    "release_date": "2025-02-27",
+    "text_sha256": "44c9e674b477deffc9bdf4f8e8c7746a4f5ede863ef071dd0850c06f1bc5dc41",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59898,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59898",
+    "release_date": "2025-03-05",
+    "text_sha256": "be5acd3e68d87e114f91ef93b3d67860eb35eede3a344a7f75ee58fe5e2a26ee",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59899,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59899",
+    "release_date": "2025-03-05",
+    "text_sha256": "3e0dfd8a97d0f95df8c9cca3c1d71defae74642cc429dabdfd86fe1b101ecc5e",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59957,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59957",
+    "release_date": "2025-03-12",
+    "text_sha256": "e3bc5278dff013924013c42bc35491871d1bfdfcd3e91d05f83e6565a0bbf877",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 59958,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59958",
+    "release_date": "2025-03-12",
+    "text_sha256": "5788c9f51ff7cda4807601ee1dcc143a66ed367837b8f6879eaf1f22aa6e5ad9",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60011,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60011",
+    "release_date": "2025-03-19",
+    "text_sha256": "42a1a20bbeaff698912ef2c8e9e7e52bd71d8460f76d440cbe7b900b54f788e8",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60012,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60012",
+    "release_date": "2025-03-19",
+    "text_sha256": "d98faa2c6b7d97ff63e4d40b08d57ff70d69384ecb9c7c3521a78e15a0cfcb34",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60060,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60060",
+    "release_date": "2025-03-26",
+    "text_sha256": "2bcfe78174d9321913d49a9081f22c493b91cdcec9044017786ad562ae0dfa6e",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60061,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60061",
+    "release_date": "2025-03-26",
+    "text_sha256": "bce362784c8929892cf96f89a441737762f7031bf855cad7eacc7cd8b48910e9",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60129,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60129",
+    "release_date": "2025-04-02",
+    "text_sha256": "e71575c2506e33dfd3c5c2d89a162fb434401628469e46dc1e82e77e542db3cf",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60130,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60130",
+    "release_date": "2025-04-02",
+    "text_sha256": "bdaa8f93e4fd94232e99673b414a4d64c93ee0a730485188b9a7c8b559a200e3",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60182,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60182",
+    "release_date": "2025-04-09",
+    "text_sha256": "16bcdb7f2abd9a5296f1c04174faecd72d75bdff83cd3597e5ff05dc82cdcd23",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60183,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60183",
+    "release_date": "2025-04-09",
+    "text_sha256": "f62c6ebf955e3ffafdc81745022e2c8a689d9bd26be2f6084f3e09fd790f22f4",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60228,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60228",
+    "release_date": "2025-04-16",
+    "text_sha256": "5ef4d7d1829a9bcae663f21ec84cea1fa00196d9c37f8d24e947db012231869f",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60229,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60229",
+    "release_date": "2025-04-16",
+    "text_sha256": "bc55f1b308c8609d03ace61b90cdc8b0a623926ee38661bcc6f67242d67a9242",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60276,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60276",
+    "release_date": "2025-04-23",
+    "text_sha256": "b917ab16a8b32272dbf9b8c09f2f9bb13b072ba2da5d77cda8928942f59e7b5b",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60277,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60277",
+    "release_date": "2025-04-23",
+    "text_sha256": "24d86c2efb8a7490b0ad445aa337d2c5294d1fb6ef64c61c3994df118928ff78",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60330,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60330",
+    "release_date": "2025-04-30",
+    "text_sha256": "b6335d307512ff0e2692f270356521743fb8f17a5cf3e1a6b5d1a76fed63a0c0",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60331,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60331",
+    "release_date": "2025-04-30",
+    "text_sha256": "5ad4b2730a521696dba9d4f3f91ca913695da40846a66148f8999c467eba835f",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60387,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60387",
+    "release_date": "2025-05-07",
+    "text_sha256": "631614bbfb872571e698151197256d0a5a73f21352ae59e26b35ab9776f70421",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60388,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60388",
+    "release_date": "2025-05-07",
+    "text_sha256": "a9ac256597c8aa452790e58415d58fb2bdd06ce2c0cb7bf81797d1ab26f3635d",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60435,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60435",
+    "release_date": "2025-05-14",
+    "text_sha256": "b9b971cb5f9bd563bba68d17d7aa50017fc9c56b520bd83756df2dc0baf3e4fb",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60436,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60436",
+    "release_date": "2025-05-14",
+    "text_sha256": "8c3f41b52cfc467cadeb8c3cb01ea14d2e32dfbbfd8b9694d4d73728f04070a2",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60494,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60494",
+    "release_date": "2025-05-21",
+    "text_sha256": "f64056d2af286e84597c6d13a2ea58fca4976830924b5d35402c76f93a67b391",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60495,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60495",
+    "release_date": "2025-05-21",
+    "text_sha256": "410b4bc4896bf95c5631a6a00f07cf736a07c91921b86fcb4175e44332152e7c",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60536,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60536",
+    "release_date": "2025-05-28",
+    "text_sha256": "a5b3ee2236e4b4fa3826d99b8812919a40220bf19dac6c93cb9a073ee917d9c0",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60537,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60537",
+    "release_date": "2025-05-28",
+    "text_sha256": "3d9cf180ce51d4b055701cd79bdf9abd652aeec29ef135f1f090f0b5c78cd93c",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60589,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60589",
+    "release_date": "2025-06-04",
+    "text_sha256": "3a21a299f65c7fb120ae2144ec5f2097d64fc8267eff75efbd64e9d75c44410d",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60590,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60590",
+    "release_date": "2025-06-04",
+    "text_sha256": "53055a58aa366098aea30a4ed239964836da907e4aeb7392fb1701832cd7ac33",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60638,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60638",
+    "release_date": "2025-06-11",
+    "text_sha256": "7543660bf2fa5a53ff5c0da027972cda5c65facbd7166b4d3c040284804ea997",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60639,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60639",
+    "release_date": "2025-06-11",
+    "text_sha256": "750d74ca7d009113923fa4e86c0523d8b050b6b7c5b1c2ba4608fd95ecea8aca",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60673,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60673",
+    "release_date": "2025-06-18",
+    "text_sha256": "5091d40b49ae21f5884dd41416e50a7f74884d91120a5d8271e758a19cccc48a",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60702,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60702",
+    "release_date": "2025-06-25",
+    "text_sha256": "8b67fecf00d86cee1eef85e2b4b301e082d685af80006dc241bdde6caba052ad",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60703,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60703",
+    "release_date": "2025-06-25",
+    "text_sha256": "1238c3a0e60296aed5dc3244be406e870f0beb98c4cdc3ad49d37bb4bb7111e5",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60756,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60756",
+    "release_date": "2025-07-02",
+    "text_sha256": "09b6c2ba4e674d6d628a3f8d38cb692bfb3dce48a2aa3038f3f8d12be3c8f5bb",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60757,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60757",
+    "release_date": "2025-07-02",
+    "text_sha256": "10f44b683832cf83c88bc369f5830c9fda3985aa39e5f2fda3a2d1c4bab64640",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60796,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60796",
+    "release_date": "2025-07-09",
+    "text_sha256": "c7923dd585a2469a62c2f1cc3f8fdc5a0fce9bf9f83bbdaa29d216ce2b38f142",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60797,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60797",
+    "release_date": "2025-07-09",
+    "text_sha256": "1a0f206ddced40b04ef344ebd8e6bf26a2640564e00b317404ca3f37d548226c",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60838,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60838",
+    "release_date": "2025-07-16",
+    "text_sha256": "c5458a9f1ae0086f2f294cfbee4812a4b42169f0104228074578dc22a7f38105",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60839,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60839",
+    "release_date": "2025-07-16",
+    "text_sha256": "14480869b5918ace1f7d630cac22368834d7fa81d27f7066d3482028dbe34f77",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60882,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60882",
+    "release_date": "2025-07-23",
+    "text_sha256": "ecf79a144e26e4e0fbee2cc928ac9bf6d57a4b31461bd2183aada4d0f28e497f",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60883,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60883",
+    "release_date": "2025-07-23",
+    "text_sha256": "1c2451344131bb55b87584d7f1db9aca65bddeaf70f850d8d86471cacf6a3464",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60920,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60920",
+    "release_date": "2025-07-30",
+    "text_sha256": "30aea589607c49079925ed5f84675446dbb3d2f6321abf651b16d48f6393a07e",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60921,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60921",
+    "release_date": "2025-07-30",
+    "text_sha256": "ab49f6e03c131669c0eac2ac331205ad982169d5b307d59fdd08bfe7c686b81d",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60962,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60962",
+    "release_date": "2025-08-06",
+    "text_sha256": "f982e0f0be535d9d7a083274a8ac73175fab9e29f65c30ce4de15a1f51d54200",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 60964,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60964",
+    "release_date": "2025-08-06",
+    "text_sha256": "a6eea26717e94c6ef6e22e312a0bc6ff3f7ba53ebbaf1468e04ec58c79cdf6c3",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61010,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61010",
+    "release_date": "2025-08-13",
+    "text_sha256": "b606b47a955a0d116eb1f449877d69e873f8a2bec8b13af5d7de543b78266b4a",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61013,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61013",
+    "release_date": "2025-08-13",
+    "text_sha256": "1ce0d7184a3aeac86355b112931096c886a7eca2ba3f4c46186c7eb77678307d",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61054,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61054",
+    "release_date": "2025-08-20",
+    "text_sha256": "5e6da8e04fd365a6ee4804127e59bc42a7f40755d3883f5053a51bb4a162a064",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61055,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61055",
+    "release_date": "2025-08-20",
+    "text_sha256": "530cb51525ba0cf35b1578043d1212d975c9609bb43f2ef29ad87205748fc17d",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61100,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61100",
+    "release_date": "2025-08-28",
+    "text_sha256": "609df237daad0ba3ef30aa93aed4a7c2cfb68c51fea899b616b9170d943bd91e",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61101,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61101",
+    "release_date": "2025-08-28",
+    "text_sha256": "ee67898af2ecf060205c4f6cea48b71ab1d7913fae5115118c2b60be9fb98197",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61143,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61143",
+    "release_date": "2025-09-03",
+    "text_sha256": "b2ee3d5ded8e2b026eca0d73aa36a6502dbccd3fa07604c47356da1aca1e21b0",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61144,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61144",
+    "release_date": "2025-09-03",
+    "text_sha256": "132a7b91260d4a07855053864a9e8bd5009624ac5d51a9b63371e3780dd1dbc9",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61186,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61186",
+    "release_date": "2025-09-10",
+    "text_sha256": "7817b087fc0e47191f69462e87ea62ecd6a4fdda69228f369d7a0f4092254fd2",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61188,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61188",
+    "release_date": "2025-09-10",
+    "text_sha256": "c199b2687dbe612757390a35bd80fbb8ba0d0b91cc6b6e8cf38e3b89caacf3a2",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61225,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61225",
+    "release_date": "2025-09-17",
+    "text_sha256": "56a69fb11bf31880e9f636f941978769caeff409bd614b353d6effd219a9f3ad",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61226,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61226",
+    "release_date": "2025-09-17",
+    "text_sha256": "dd2645a39202706f7156acc2b5179f3b476af81a4280934fa4f136db510f4430",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61273,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61273",
+    "release_date": "2025-09-24",
+    "text_sha256": "309206969dc75e618a57cbb92217c7a0ec844d5643a6e716c4a5a1de2e2a977a",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61274,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61274",
+    "release_date": "2025-09-24",
+    "text_sha256": "b2bfc0687a126a0ee3b3dd6522575f260851d03737ae5278025ed22b34010976",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61337,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61337",
+    "release_date": "2025-10-01",
+    "text_sha256": "06f43c3ec523c39b022f273cfc090fc3b9a250774ee3025b90ff852c034d734a",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61338,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61338",
+    "release_date": "2025-10-01",
+    "text_sha256": "a21d74217eb330c90b046ea60d4d6deffedd14f860fbfc7136e657a8af1bea04",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61388,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61388",
+    "release_date": "2025-10-08",
+    "text_sha256": "c3ec1ffb5833cf50d267ca98230446081b7f2a3c35a1b76f69a2615b7228f3ef",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61389,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61389",
+    "release_date": "2025-10-08",
+    "text_sha256": "357e18a7fff50fa842ba823178c92e2080909657fc16c80e8d5dbcdab636daa7",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61431,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61431",
+    "release_date": "2025-10-15",
+    "text_sha256": "ed699bec203c157534b1c2eed51ebaf0b676a034e0051248ebd51bf1179b76ab",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61432,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61432",
+    "release_date": "2025-10-15",
+    "text_sha256": "dd9eb7222ca712e3d73ab6caf59ce87c70234180940cede995e5d002f7ed746e",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61480,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61480",
+    "release_date": "2025-10-23",
+    "text_sha256": "e403c1fd7affbabbcc09a6a0942e683d15d0b9d9a37ed6ef7e80be34819e8e75",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61482,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61482",
+    "release_date": "2025-10-23",
+    "text_sha256": "20ad56ad70100e6c959c859f6520c48ab282499981536a78b8d7d3c711ae3647",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61521,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61521",
+    "release_date": "2025-10-29",
+    "text_sha256": "b7dcaa7f8f264595e7c7d7053c45ced488ebc99e1bd1d61afbef83e9dca1fcc3",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61522,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61522",
+    "release_date": "2025-10-29",
+    "text_sha256": "031a7b0df21f456c2c99502bb4d6441ed5f35382b97059bacc33b3bc0459fb25",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61571,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61571",
+    "release_date": "2025-11-06",
+    "text_sha256": "deeb00e833ba01df2b0089d34270c7559fdfcac8b79f42c413890ecdbdb95b78",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61572,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61572",
+    "release_date": "2025-11-06",
+    "text_sha256": "5c759dde2bcd8dd6cdbb0cac3a8367fd38da54fe3a74e907c7688218cb61f0b7",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61605,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61605",
+    "release_date": "2025-11-12",
+    "text_sha256": "4e54ba34484822eecc395ed5709343cbcea02b543b3cd65919ab9c64a9f74c73",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61606,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61606",
+    "release_date": "2025-11-12",
+    "text_sha256": "30fa89dcb3285466aed50256adc5bcd1da92a3c1c996cc45511303d05c85266c",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61644,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61644",
+    "release_date": "2025-11-19",
+    "text_sha256": "665f8075679bff1f9c3f5aa860f881ef8482b3b43fc22a711a5ee82fbef763f4",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61645,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61645",
+    "release_date": "2025-11-19",
+    "text_sha256": "34b10ab60b436c1c7ea9c5da19235259b55691e56c28cf630603f68031fbb82f",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61682,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61682",
+    "release_date": "2025-11-26",
+    "text_sha256": "682295d6268cdb439d3e22240036ed26ab8a3192fc12ea695d5b941af752212d",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61683,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61683",
+    "release_date": "2025-11-26",
+    "text_sha256": "446016a566b486ba2cac9980fb3194f4c4c0c82a23340c97fcac227968494edc",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61733,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61733",
+    "release_date": "2025-12-03",
+    "text_sha256": "bc8cec80fe1b3ebf1789e68050874ef65b729ff2eb2d1c34c2b2e8ab78a27c52",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61734,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61734",
+    "release_date": "2025-12-03",
+    "text_sha256": "6109e61779e6863cbb6b37aaed5778e81a1c4c8abfa0613f373bd2bf0b7a9631",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61787,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61787",
+    "release_date": "2025-12-10",
+    "text_sha256": "ef71773fad2d597b640d3c639d07f937a5878b052389a5325686f2141444e422",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61788,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61788",
+    "release_date": "2025-12-10",
+    "text_sha256": "dd03e179ced62971b07d643ba652b7fb7f9683d02c1de495a2d6c6eec3d07c63",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61835,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61835",
+    "release_date": "2025-12-17",
+    "text_sha256": "9cc5ea0a2bb0f1450442cdf279f2d520d4d79d4ddd3abd1b242d94e1aff7d8ab",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61836,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61836",
+    "release_date": "2025-12-17",
+    "text_sha256": "ea921f0b0b29a269c2613ba001518a9d450d5fabf58c0a329e0925ab01ca5f77",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61881,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61881",
+    "release_date": "2025-12-24",
+    "text_sha256": "326fe55274b539559cd4ea5159e4f2f1a962fca28bb416539588799ed41cf1fd",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61882,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61882",
+    "release_date": "2025-12-24",
+    "text_sha256": "de47df23efed165db508e1d14d53847196d009cfaa5b7e300cf37d8a8b50875f",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61986,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61986",
+    "release_date": "2026-01-07",
+    "text_sha256": "3f16d9596c3cd9ddc1a5f396b0a0f63a361222049e7ba8b9fddeb7e6462c41fd",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 61987,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61987",
+    "release_date": "2026-01-07",
+    "text_sha256": "a4adaae1286219be7f1ea94549669fd389f62b97c0120ff26b7d0a24ce59b5d3",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62035,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62035",
+    "release_date": "2026-01-14",
+    "text_sha256": "12c57d7cb86c65fb8372237739a8d3c08498fb0da408f358e70b78d1ef492b1e",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62036,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62036",
+    "release_date": "2026-01-14",
+    "text_sha256": "aecfaaeb7b511968ddcfe61cd47162338ef4290b347f9c11e5105704a1b031c9",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62074,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62074",
+    "release_date": "2026-01-21",
+    "text_sha256": "32e7dd38c9ee7a0ef1823e8dd6445fcaa11fb19b3e28d3e113fb56808bea4caa",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62076,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62076",
+    "release_date": "2026-01-21",
+    "text_sha256": "0cc8651224e7c74b4b0c7f194cfd7068ed816ee02152bf11763427c749331a72",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62120,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62120",
+    "release_date": "2026-01-28",
+    "text_sha256": "f95eb6d7980b5972a6d136b646426de329029dc43a5333b5fc304018c9135645",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62121,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62121",
+    "release_date": "2026-01-28",
+    "text_sha256": "4d10a826113163e991df70d0d175c345ef6f1abdc085768a4c1daf6e90bc77d1",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62155,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62155",
+    "release_date": "2026-02-04",
+    "text_sha256": "39d2deecab8ceaad5b337651f1e4c2980593faf35173f9bd6437a77e5ec3f1ce",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62157,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62157",
+    "release_date": "2026-02-04",
+    "text_sha256": "c7a521613fe2cd12e4545f3b2c0465338e411e002f132dd88ebf5e82ae575159",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62204,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62204",
+    "release_date": "2026-02-11",
+    "text_sha256": "471eca51a69fa2de7799cf000de85d2eaedb43f76b68e9bdd73599847d957a7a",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62205,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62205",
+    "release_date": "2026-02-11",
+    "text_sha256": "e7e1501367769f2ae7743382e29d66ea896b6a496340db0c82eaa865cb1c3af0",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62251,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62251",
+    "release_date": "2026-02-18",
+    "text_sha256": "71dafc0c00b01a9a7ea71bab33a60ccd33316e55ee622da425fc444c9f039721",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62252,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62252",
+    "release_date": "2026-02-18",
+    "text_sha256": "62b3c060e1425c1c1ac544f7f7c9132eef3ddb62e6875b2ddcb834cf9be37498",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62280,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62280",
+    "release_date": "2026-02-25",
+    "text_sha256": "d8403cd92501696379cbafd4e8698f30be2f7fde0acbb0ea9865f69c07ddd89a",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62281,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62281",
+    "release_date": "2026-02-25",
+    "text_sha256": "bd556d021082b73c27ad555fd1eadeaada7487f59bd76089983e47903aca03fd",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62324,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62324",
+    "release_date": "2026-03-04",
+    "text_sha256": "83477067b87aa89018ce97951edff7ec1a09bba0bdff99cfa0f1195874921bbe",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62325,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62325",
+    "release_date": "2026-03-04",
+    "text_sha256": "1c87875c411649ef0aa53cb1197d8dc6f33c6f866482d001bade1e165032b01e",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62362,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62362",
+    "release_date": "2026-03-11",
+    "text_sha256": "a43846947f630a4d8475f422959b603b4d7d71d6929ffa426c437d0a6ff5ffd5",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62363,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62363",
+    "release_date": "2026-03-11",
+    "text_sha256": "7a1e58d7d7efaf4367a24625a8040c90a33c7c9e9dd5a20f0387593db15eacc0",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62401,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62401",
+    "release_date": "2026-03-18",
+    "text_sha256": "be8b474aa574a240e578ebcb1d875389b1f30ae53c58a59defeda71a7fdc0d19",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62402,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62402",
+    "release_date": "2026-03-18",
+    "text_sha256": "dddd94f2aa0f7442641855874300fd60d164f861ee3bfea10dd06dd6b102d3a8",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62439,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62439",
+    "release_date": "2026-03-25",
+    "text_sha256": "d0e7ccf1cf623d2b182e32daf66a5f0c1ed5a3cc82a68e1c0c2fcc15cdc115fe",
+    "tenors_without_cutoff": [
+     91,
+     182,
+     364
+    ]
+   },
+   {
+    "prid": 62440,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62440",
+    "release_date": "2026-03-25",
+    "text_sha256": "3e4766537172edd80f79580d0487fcfad6b70f5ef64cd78b449d6d94ce25d61e",
+    "tenors_without_cutoff": [
+     91,
+     182,
+     364
+    ]
+   },
+   {
+    "prid": 62517,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62517",
+    "release_date": "2026-04-08",
+    "text_sha256": "21926eb5bb6ed4e490d7d254ed12d10af8d6ae6ff91dec9fd88e1ad23966c28b",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62520,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62520",
+    "release_date": "2026-04-08",
+    "text_sha256": "fb84af878875cc64d75b84cf94b485272f71cf33392f048ba33e128c57bd572a",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62563,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62563",
+    "release_date": "2026-04-15",
+    "text_sha256": "6e75f318c8618e5bab22867130be8dc34c427cafa61d1f5e4905931412ef9f3c",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62564,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62564",
+    "release_date": "2026-04-15",
+    "text_sha256": "b6e0db0d26c255aa3824323f386a9ae3f4fd3ca5ae1c03ba36c979e326aed348",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62596,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62596",
+    "release_date": "2026-04-22",
+    "text_sha256": "97357976ee9afe45e86c070e4d15f487eb1a28d44f28bbd0345c287b61498ee3",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62598,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62598",
+    "release_date": "2026-04-22",
+    "text_sha256": "53915e58c90038adfd817b76d08480952587b3f4e464e9a1a091c933530b6e60",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62643,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62643",
+    "release_date": "2026-04-29",
+    "text_sha256": "795752f64b2b022ce487b53ab5b8346d9fddd86efffcf883b6295074bab13f6f",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62644,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62644",
+    "release_date": "2026-04-29",
+    "text_sha256": "eae62b54f5f05a66fe56c745267bb58cb3a2c93e9fef03b29f5c1bc9fd99f261",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62688,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62688",
+    "release_date": "2026-05-06",
+    "text_sha256": "32c2105ed3688e97bb8627d59ac918128b94964f62820f454d120ee4ba7f1c81",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62689,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62689",
+    "release_date": "2026-05-06",
+    "text_sha256": "15bc8e82cd1df5edef6352325a49553f1f637d49b59e3ea30aaf18542a84a1f5",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62728,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62728",
+    "release_date": "2026-05-13",
+    "text_sha256": "81f60d487a16a168ed4890473175f60b1cd5b2a1724062925728eb61f97a3281",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62729,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62729",
+    "release_date": "2026-05-13",
+    "text_sha256": "f1a4312ab65271fc483774b16a6f58f2bc7a46a36cb7a2594e50bf2cf6480d53",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62772,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62772",
+    "release_date": "2026-05-20",
+    "text_sha256": "3aa2c9b18d9ecc04764af49f1aa43e017294c310cb2eee0f78da9029ce83d990",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62773,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62773",
+    "release_date": "2026-05-20",
+    "text_sha256": "0cc657bd5d389ad729c0d06acd0a1f4b2e32c62f98c6097d6377569ec97219ea",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62812,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62812",
+    "release_date": "2026-05-27",
+    "text_sha256": "d5f0f76d8219dcae871fb84760c651dc7b0448e3d2e5da61bdf73a974ca14d45",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62813,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62813",
+    "release_date": "2026-05-27",
+    "text_sha256": "4bb21be54c407c4265967147d3d3d5aacfedccf5e9aa47c5d591640136271969",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62855,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62855",
+    "release_date": "2026-06-03",
+    "text_sha256": "6f71e6d619c205df0683446c5965235301c1a453f0fccc5e3e7fb48a20e93072",
+    "tenors_without_cutoff": [
+     182,
+     364
+    ]
+   },
+   {
+    "prid": 62856,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62856",
+    "release_date": "2026-06-03",
+    "text_sha256": "af506cc130945f33bc237a2ac994ca272fa60f58a453a59a909a8fa8026ed5ca",
+    "tenors_without_cutoff": [
+     182,
+     364
+    ]
+   },
+   {
+    "prid": 62901,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62901",
+    "release_date": "2026-06-10",
+    "text_sha256": "e81c531ab8df0f7474074997ac353afe45833f423e73f628eb7eb4a8b1a07fcf",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62902,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62902",
+    "release_date": "2026-06-10",
+    "text_sha256": "c7abecfd1bab80f5ad67bd0a6b74a1e6e22c10405d5657eec95ce9c94f5a571d",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62952,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62952",
+    "release_date": "2026-06-17",
+    "text_sha256": "8da4010c5e8ccccc7220d5fe024c55cc638cab11a7e52cbe0a2b4f6e6f837ab4",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 62953,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62953",
+    "release_date": "2026-06-17",
+    "text_sha256": "71b2f8977c5a02629bea0eb51f6db734c9fa5c9b5acf908fbda7e84810d3a169",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 63004,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63004",
+    "release_date": "2026-06-24",
+    "text_sha256": "71c44f6441a3950951e9e1686db97dcde7abf0a65b9e5b2783688cd338494e3e",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 63005,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63005",
+    "release_date": "2026-06-24",
+    "text_sha256": "002fd1b7cc51c30e5e9a423799809bf096a0cbd7cddf08861072427c2690fb4e",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 63061,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63061",
+    "release_date": "2026-07-01",
+    "text_sha256": "b5b475fbc7ec5e7e79a1a2995c419d8b6a7cc2f1921763d145e5c4a4f472bee2",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 63062,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63062",
+    "release_date": "2026-07-01",
+    "text_sha256": "7f856e4e78aea15400da776596d944b0c97bfd7fef2f41fce8712961ba50c647",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 63106,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63106",
+    "release_date": "2026-07-08",
+    "text_sha256": "5c7f0159470fb93e616c8e40eb5476f0662a9ce1387252fcf52d2aa5428a2633",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 63107,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63107",
+    "release_date": "2026-07-08",
+    "text_sha256": "465e3094baaabb3926d3f3dc0cfdd00bce5fc305590681e5a5e3e199717db438",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 63149,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63149",
+    "release_date": "2026-07-15",
+    "text_sha256": "f66f24cd96c6bf0ce2489a40e13ccabc6d7aaeb1264c9928c6490ae6e3315985",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 63150,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63150",
+    "release_date": "2026-07-15",
+    "text_sha256": "2d845167f6688f04fe2c310a64478f0475e1eabe8b82ef2622a0107ae83eee53",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 63210,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63210",
+    "release_date": "2026-07-22",
+    "text_sha256": "2cea109b05fa1e0d9ca30a2334213171c5abe45700487736b8f72e9cf3a97dfd",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 63211,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63211",
+    "release_date": "2026-07-22",
+    "text_sha256": "a48ed4311bd54e97196d06de4853ab6231dc3b6d931753da0385979c0149d5c1",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 63254,
+    "doc_type": "cutoff",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63254",
+    "release_date": "2026-07-29",
+    "text_sha256": "cdd01beb476e2d9f49c6a4e49496801493a5fecdac1c611756fd4d58d4888e95",
+    "tenors_without_cutoff": []
+   },
+   {
+    "prid": 63255,
+    "doc_type": "full_result",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63255",
+    "release_date": "2026-07-29",
+    "text_sha256": "d89857c69a8502c8ffe7113ce648d5b4589d9a089b312485618df16daf5a1c2f",
+    "tenors_without_cutoff": []
+   }
+  ],
+  "cancellations": [
+   {
+    "prid": 58686,
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=58686",
+    "release_date": "2024-09-12",
+    "text": "As per the Calendar for Auction of Government of India Treasury Bills for the Quarter ending September 2024 issued on June 28, 2024, the next two auctions are scheduled to be held on September 18, 2024 and September 25, 2024. On a review, it has been decided, in consultation with the Government of India, to cancel the auctions of Treasury Bills scheduled on September 18, 2024 and September 25, 2024.",
+    "text_sha256": "d2f52f8f14eeb917d4418d2a3bf5e6ec596fd13ad22d74022f1673f4ade26ab4"
+   }
+  ],
+  "parser_version": "rbi-tbill-v2"
+ },
+ "bis_policy_rate": {
+  "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.IN?startPeriod=2023-11-01&endPeriod=2026-07-31&format=csv",
+  "raw_sha256": "4c28f786879ea74b3ede5c487777a1e4f04eca346320fac023187f32ea5d686c",
+  "rows": 716,
+  "series": "BIS WS_CBPOL D.IN (RBI repo rate from 3 Apr 2001), percent per annum",
+  "missing_or_nan_dates_skipped": "BIS publishes NaN on non-observation days"
+ }
+}

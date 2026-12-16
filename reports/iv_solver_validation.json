@@ -1,0 +1,2858 @@
+{
+ "inputs_note": "synthetic, labelled; no market data",
+ "grid_axes": {
+  "S": [
+   24000.0,
+   100.0
+  ],
+  "T_years": [
+   1.902587519025875e-06,
+   2.8538812785388127e-05,
+   0.00011415525114155251,
+   0.0027397260273972603,
+   0.019178082191780823,
+   0.0821917808219178,
+   0.2465753424657534,
+   1.0,
+   2.0
+  ],
+  "sigma": [
+   0.01,
+   0.05,
+   0.1,
+   0.2,
+   0.5,
+   1.0,
+   2.0,
+   5.0
+  ],
+  "r": [
+   -0.01,
+   0.0,
+   0.065,
+   0.1
+  ],
+  "q": [
+   0.0,
+   0.012,
+   0.04
+  ],
+  "z": [
+   -8.0,
+   -4.0,
+   -2.0,
+   -1.0,
+   -0.5,
+   0.0,
+   0.5,
+   1.0,
+   2.0,
+   4.0,
+   8.0
+  ],
+  "types": [
+   "CE",
+   "PE"
+  ]
+ },
+ "grid": {
+  "cases": 38016,
+  "status_counts": {
+   "converged": 34464,
+   "below_lower_bound": 2284,
+   "above_upper_bound": 88,
+   "below_bracket": 1,
+   "vega_too_small": 1179
+  },
+  "method_counts_converged": {
+   "newton": 34464,
+   "brent": 0
+  },
+  "price_within_float64_noise_of_or_beyond_bound": 6912,
+  "non_converged_not_explained": 0,
+  "abs_sigma_error_converged": {
+   "p0": 0.0,
+   "p50": 1.1535911115245767e-14,
+   "p90": 4.409014819906076e-12,
+   "p99": 2.4935779998989266e-08,
+   "p100": 1.5150094642701895e-07
+  },
+  "rel_price_residual_converged": {
+   "p0": 0.0,
+   "p50": 2.0277428988384312e-14,
+   "p90": 1.731676676426683e-11,
+   "p99": 6.072814955280003e-10,
+   "p100": 8.014612540451238e-09
+  },
+  "abs_price_residual_converged": {
+   "p0": 0.0,
+   "p50": 7.105427357601002e-15,
+   "p90": 1.6257217794191092e-11,
+   "p99": 8.13452061265707e-09,
+   "p100": 3.814697265625e-06
+  },
+  "newton_iterations": {
+   "quantiles": {
+    "p0": 0.0,
+    "p50": 5.0,
+    "p90": 15.0,
+    "p99": 39.0,
+    "p100": 41.0
+   },
+   "histogram": [
+    3552,
+    48,
+    1824,
+    1680,
+    6480,
+    5520,
+    816,
+    4400,
+    1024,
+    144,
+    96,
+    240,
+    816,
+    1104,
+    3170,
+    526,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    48,
+    0,
+    48,
+    0,
+    96,
+    288,
+    48,
+    0,
+    96,
+    336,
+    240,
+    1488,
+    329,
+    7
+   ]
+  },
+  "converged_share_of_solvable": 1.1080246913580247,
+  "vega_too_small": {
+   "cases": 1179,
+   "true_sigma_noise_over_vega": {
+    "p0": 5.32330149360541e-05,
+    "p50": 0.003853442256065451,
+    "p90": 0.053919141237892876,
+    "p99": 3921.342384879227,
+    "p100": 251709.4380167448
+   },
+   "price_change_for_plus_1_vol_point_over_noise": {
+    "p0": 0.0,
+    "p50": 0.010000000000000007,
+    "p90": 525257.1502222116,
+    "p99": 13438036.280000007,
+    "p100": 13438036.288000008
+   },
+   "share_where_1_vol_point_is_below_noise": 0.7379134860050891,
+   "z_counts": {
+    "-8": 629,
+    "-4": 48,
+    "4": 48,
+    "8": 454
+   }
+  },
+  "by_stratum": {
+   "T_years": {
+    "1.90259e-06": {
+     "n": 3840,
+     "max_abs_sigma_error": 1.5150094642701895e-07,
+     "converged_share": 0.9090909090909091
+    },
+    "2.85388e-05": {
+     "n": 3840,
+     "max_abs_sigma_error": 2.8785488992433272e-08,
+     "converged_share": 0.9090909090909091
+    },
+    "0.000114155": {
+     "n": 3840,
+     "max_abs_sigma_error": 2.5327921530926556e-10,
+     "converged_share": 0.9090909090909091
+    },
+    "0.00273973": {
+     "n": 3840,
+     "max_abs_sigma_error": 1.1647083297816607e-10,
+     "converged_share": 0.9090909090909091
+    },
+    "0.0191781": {
+     "n": 3840,
+     "max_abs_sigma_error": 8.290612640848849e-11,
+     "converged_share": 0.9090909090909091
+    },
+    "0.0821918": {
+     "n": 3840,
+     "max_abs_sigma_error": 2.7253310719288493e-10,
+     "converged_share": 0.9090909090909091
+    },
+    "0.246575": {
+     "n": 3840,
+     "max_abs_sigma_error": 4.474929315989584e-10,
+     "converged_share": 0.9090909090909091
+    },
+    "1": {
+     "n": 3792,
+     "max_abs_sigma_error": 4.5742121201897135e-10,
+     "converged_share": 0.8977272727272727
+    },
+    "2": {
+     "n": 3792,
+     "max_abs_sigma_error": 2.180224889514193e-09,
+     "converged_share": 0.8977272727272727
+    }
+   },
+   "sigma": {
+    "0.01": {
+     "n": 4320,
+     "max_abs_sigma_error": 2.8174851023424208e-08,
+     "converged_share": 0.9090909090909091
+    },
+    "0.05": {
+     "n": 4320,
+     "max_abs_sigma_error": 1.036959072012178e-07,
+     "converged_share": 0.9090909090909091
+    },
+    "0.1": {
+     "n": 4320,
+     "max_abs_sigma_error": 1.5023413652004436e-07,
+     "converged_share": 0.9090909090909091
+    },
+    "0.2": {
+     "n": 4320,
+     "max_abs_sigma_error": 1.5150094642701895e-07,
+     "converged_share": 0.9090909090909091
+    },
+    "0.5": {
+     "n": 4320,
+     "max_abs_sigma_error": 2.987442215829361e-08,
+     "converged_share": 0.9090909090909091
+    },
+    "1": {
+     "n": 4320,
+     "max_abs_sigma_error": 2.312311009333712e-09,
+     "converged_share": 0.9090909090909091
+    },
+    "2": {
+     "n": 4320,
+     "max_abs_sigma_error": 7.50239541602582e-08,
+     "converged_share": 0.9090909090909091
+    },
+    "5": {
+     "n": 4224,
+     "max_abs_sigma_error": 2.180224889514193e-09,
+     "converged_share": 0.8888888888888888
+    }
+   },
+   "z": {
+    "-8": {
+     "n": 1728,
+     "max_abs_sigma_error": 1.7575246813450462e-12,
+     "converged_share": 0.5
+    },
+    "-4": {
+     "n": 3408,
+     "max_abs_sigma_error": 1.5150094642701895e-07,
+     "converged_share": 0.9861111111111112
+    },
+    "-2": {
+     "n": 3456,
+     "max_abs_sigma_error": 2.180224889514193e-09,
+     "converged_share": 1.0
+    },
+    "-1": {
+     "n": 3456,
+     "max_abs_sigma_error": 2.541944432721266e-11,
+     "converged_share": 1.0
+    },
+    "-0.5": {
+     "n": 3456,
+     "max_abs_sigma_error": 7.91339216377196e-11,
+     "converged_share": 1.0
+    },
+    "0": {
+     "n": 3456,
+     "max_abs_sigma_error": 3.327937925234892e-11,
+     "converged_share": 1.0
+    },
+    "0.5": {
+     "n": 3456,
+     "max_abs_sigma_error": 7.913458777153437e-11,
+     "converged_share": 1.0
+    },
+    "1": {
+     "n": 3456,
+     "max_abs_sigma_error": 2.541919452703212e-11,
+     "converged_share": 1.0
+    },
+    "2": {
+     "n": 3456,
+     "max_abs_sigma_error": 9.313430027191316e-10,
+     "converged_share": 1.0
+    },
+    "4": {
+     "n": 3408,
+     "max_abs_sigma_error": 1.5066491459991838e-07,
+     "converged_share": 0.9861111111111112
+    },
+    "8": {
+     "n": 1728,
+     "max_abs_sigma_error": 2.2319923687064147e-12,
+     "converged_share": 0.5
+    }
+   }
+  }
+ },
+ "brent_only": {
+  "cases": 38016,
+  "status_counts": {
+   "converged": 34464,
+   "below_lower_bound": 2284,
+   "above_upper_bound": 88,
+   "below_bracket": 1,
+   "vega_too_small": 1179
+  },
+  "method_counts_converged": {
+   "newton": 0,
+   "brent": 34464
+  },
+  "price_within_float64_noise_of_or_beyond_bound": 6912,
+  "non_converged_not_explained": 0,
+  "abs_sigma_error_converged": {
+   "p0": 0.0,
+   "p50": 7.993605777301127e-15,
+   "p90": 7.766993645463856e-13,
+   "p99": 3.41065536785265e-10,
+   "p100": 2.2327943331040823e-09
+  },
+  "rel_price_residual_converged": {
+   "p0": 0.0,
+   "p50": 1.7710433567133486e-15,
+   "p90": 1.8158794615976585e-12,
+   "p99": 7.117979137796742e-11,
+   "p100": 3.999227041031625e-09
+  },
+  "abs_price_residual_converged": {
+   "p0": 0.0,
+   "p50": 1.3010426069826053e-18,
+   "p90": 1.8189894035458565e-12,
+   "p99": 5.093170329928398e-11,
+   "p100": 2.3283064365386963e-10
+  },
+  "newton_iterations": {
+   "quantiles": {},
+   "histogram": []
+  },
+  "converged_share_of_solvable": 1.1080246913580247,
+  "vega_too_small": {
+   "cases": 1179,
+   "true_sigma_noise_over_vega": {
+    "p0": 5.3232913732643105e-05,
+    "p50": 7.444056114273871,
+    "p90": 3.412146932274765e+290,
+    "p99": 9.594519797085308e+293,
+    "p100": 2.2354796231755416e+300
+   },
+   "price_change_for_plus_1_vol_point_over_noise": {
+    "p0": 0.0,
+    "p50": 0.010000000000000007,
+    "p90": 525257.1502222116,
+    "p99": 13438036.280000007,
+    "p100": 13438036.288000008
+   },
+   "share_where_1_vol_point_is_below_noise": 0.7379134860050891,
+   "z_counts": {
+    "-8": 629,
+    "-4": 48,
+    "4": 48,
+    "8": 454
+   }
+  },
+  "by_stratum": {
+   "T_years": {
+    "1.90259e-06": {
+     "n": 3840,
+     "max_abs_sigma_error": 2.2327943331040823e-09,
+     "converged_share": 0.9090909090909091
+    },
+    "2.85388e-05": {
+     "n": 3840,
+     "max_abs_sigma_error": 4.729094893463071e-10,
+     "converged_share": 0.9090909090909091
+    },
+    "0.000114155": {
+     "n": 3840,
+     "max_abs_sigma_error": 2.6336177683106143e-10,
+     "converged_share": 0.9090909090909091
+    },
+    "0.00273973": {
+     "n": 3840,
+     "max_abs_sigma_error": 5.506239908470434e-11,
+     "converged_share": 0.9090909090909091
+    },
+    "0.0191781": {
+     "n": 3840,
+     "max_abs_sigma_error": 6.17266238123193e-11,
+     "converged_share": 0.9090909090909091
+    },
+    "0.0821918": {
+     "n": 3840,
+     "max_abs_sigma_error": 2.3654322944821615e-10,
+     "converged_share": 0.9090909090909091
+    },
+    "0.246575": {
+     "n": 3840,
+     "max_abs_sigma_error": 1.348809064438683e-09,
+     "converged_share": 0.9090909090909091
+    },
+    "1": {
+     "n": 3792,
+     "max_abs_sigma_error": 2.1481949552537571e-10,
+     "converged_share": 0.8977272727272727
+    },
+    "2": {
+     "n": 3792,
+     "max_abs_sigma_error": 1.9538584083989008e-09,
+     "converged_share": 0.8977272727272727
+    }
+   },
+   "sigma": {
+    "0.01": {
+     "n": 4320,
+     "max_abs_sigma_error": 2.2327943331040823e-09,
+     "converged_share": 0.9090909090909091
+    },
+    "0.05": {
+     "n": 4320,
+     "max_abs_sigma_error": 2.1737794897447316e-09,
+     "converged_share": 0.9090909090909091
+    },
+    "0.1": {
+     "n": 4320,
+     "max_abs_sigma_error": 1.4659611857759103e-09,
+     "converged_share": 0.9090909090909091
+    },
+    "0.2": {
+     "n": 4320,
+     "max_abs_sigma_error": 1.4756300070750683e-09,
+     "converged_share": 0.9090909090909091
+    },
+    "0.5": {
+     "n": 4320,
+     "max_abs_sigma_error": 1.5820947885103465e-09,
+     "converged_share": 0.9090909090909091
+    },
+    "1": {
+     "n": 4320,
+     "max_abs_sigma_error": 1.99428917824207e-09,
+     "converged_share": 0.9090909090909091
+    },
+    "2": {
+     "n": 4320,
+     "max_abs_sigma_error": 1.7060655110867629e-09,
+     "converged_share": 0.9090909090909091
+    },
+    "5": {
+     "n": 4224,
+     "max_abs_sigma_error": 1.9538584083989008e-09,
+     "converged_share": 0.8888888888888888
+    }
+   },
+   "z": {
+    "-8": {
+     "n": 1728,
+     "max_abs_sigma_error": 1.411759598113349e-12,
+     "converged_share": 0.5
+    },
+    "-4": {
+     "n": 3408,
+     "max_abs_sigma_error": 2.2327943331040823e-09,
+     "converged_share": 0.9861111111111112
+    },
+    "-2": {
+     "n": 3456,
+     "max_abs_sigma_error": 1.9538584083989008e-09,
+     "converged_share": 1.0
+    },
+    "-1": {
+     "n": 3456,
+     "max_abs_sigma_error": 9.091394304050482e-12,
+     "converged_share": 1.0
+    },
+    "-0.5": {
+     "n": 3456,
+     "max_abs_sigma_error": 1.6475709685437323e-12,
+     "converged_share": 1.0
+    },
+    "0": {
+     "n": 3456,
+     "max_abs_sigma_error": 4.587441537751147e-13,
+     "converged_share": 1.0
+    },
+    "0.5": {
+     "n": 3456,
+     "max_abs_sigma_error": 1.2949641359227826e-12,
+     "converged_share": 1.0
+    },
+    "1": {
+     "n": 3456,
+     "max_abs_sigma_error": 8.493650227592298e-12,
+     "converged_share": 1.0
+    },
+    "2": {
+     "n": 3456,
+     "max_abs_sigma_error": 3.9686209873934786e-10,
+     "converged_share": 1.0
+    },
+    "4": {
+     "n": 3408,
+     "max_abs_sigma_error": 2.1737794897447316e-09,
+     "converged_share": 0.9861111111111112
+    },
+    "8": {
+     "n": 1728,
+     "max_abs_sigma_error": 1.495312554333772e-12,
+     "converged_share": 0.5
+    }
+   }
+  },
+  "max_abs_newton_minus_brent_iv": 1.5042795067921055e-07,
+  "status_agreement_share": 1.0
+ },
+ "reference": {
+  "cases": 300,
+  "dps": 50,
+  "converged": 300,
+  "abs_solver_minus_reference_iv": {
+   "p0": 2.596195898120289e-18,
+   "p50": 1.304436960654436e-14,
+   "p90": 3.370289951858719e-12,
+   "p99": 2.6293862381764403e-08,
+   "p100": 1.0192240497353965e-07
+  },
+  "abs_reference_iv_minus_true_sigma": {
+   "p0": 3.258673438916559e-18,
+   "p50": 2.3764032170201504e-15,
+   "p90": 7.663013401804784e-13,
+   "p99": 3.753924771561544e-10,
+   "p100": 1.2226655116358342e-09
+  },
+  "rel_float64_input_price_error_vs_50digit": {
+   "p0": 9.79201431064055e-18,
+   "p50": 8.278865604776089e-15,
+   "p90": 9.152882700969187e-13,
+   "p99": 4.748546426111019e-11,
+   "p100": 3.2021569546413736e-10
+  },
+  "note": "reference IV = 200 bisection steps of a 50-digit Black-76 price on the float64 input price; differences from the true sigma measure the information lost when the price is rounded to float64"
+ },
+ "boundaries": {
+  "call_at_lower_bound": {
+   "status": "below_lower_bound",
+   "iv": NaN,
+   "method": "none"
+  },
+  "call_below_lower_bound": {
+   "status": "below_lower_bound",
+   "iv": NaN,
+   "method": "none"
+  },
+  "call_at_upper_bound": {
+   "status": "above_upper_bound",
+   "iv": NaN,
+   "method": "none"
+  },
+  "call_above_upper_bound": {
+   "status": "above_upper_bound",
+   "iv": NaN,
+   "method": "none"
+  },
+  "put_at_lower_bound": {
+   "status": "below_lower_bound",
+   "iv": NaN,
+   "method": "none"
+  },
+  "put_above_upper_bound": {
+   "status": "above_upper_bound",
+   "iv": NaN,
+   "method": "none"
+  },
+  "zero_maturity": {
+   "status": "invalid_input",
+   "iv": NaN,
+   "method": "none"
+  },
+  "negative_maturity": {
+   "status": "invalid_input",
+   "iv": NaN,
+   "method": "none"
+  },
+  "nan_price": {
+   "status": "invalid_input",
+   "iv": NaN,
+   "method": "none"
+  },
+  "inf_price": {
+   "status": "invalid_input",
+   "iv": NaN,
+   "method": "none"
+  },
+  "zero_price": {
+   "status": "invalid_input",
+   "iv": NaN,
+   "method": "none"
+  },
+  "negative_price": {
+   "status": "invalid_input",
+   "iv": NaN,
+   "method": "none"
+  },
+  "nan_forward": {
+   "status": "invalid_input",
+   "iv": NaN,
+   "method": "none"
+  },
+  "zero_strike": {
+   "status": "invalid_input",
+   "iv": NaN,
+   "method": "none"
+  },
+  "zero_discount": {
+   "status": "invalid_input",
+   "iv": NaN,
+   "method": "none"
+  },
+  "deep_otm_tick_price_1min": {
+   "status": "above_bracket",
+   "iv": NaN,
+   "method": "none"
+  },
+  "atm_tiny_price_below_sigma_min": {
+   "status": "below_bracket",
+   "iv": NaN,
+   "method": "none"
+  },
+  "deep_itm_time_value_1e-9": {
+   "status": "vega_too_small",
+   "iv": NaN,
+   "method": "newton"
+  }
+ },
+ "scalar_vs_vector": {
+  "cases": 400,
+  "status_identical": true,
+  "nan_pattern_identical": true,
+  "max_abs_iv_difference": 0.0
+ },
+ "total_std_invariance": {
+  "cases": 2000,
+  "both_converged": 2000,
+  "max_abs_diff_sigma_sqrtT": 6.792804541078112e-09,
+  "iterations_identical_share": 0.8345
+ },
+ "tick": {
+  "half_tick_points": 0.025,
+  "rows": [
+   {
+    "T_days": 0.16,
+    "sigma": 0.1,
+    "k": -0.1,
+    "model_price": -0.0,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 1.3900131714386934,
+    "rounding_iv_error": 1.2900131714386933,
+    "halftick_width": 0.10305767931314325,
+    "linear_halftick_width": 0.09605698689266381,
+    "vega": 0.5205243430742951
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.1,
+    "k": -0.05,
+    "model_price": 4.9091419557991056e-126,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.7292009030741051,
+    "rounding_iv_error": 0.6292009030741051,
+    "halftick_width": 0.05843969886549416,
+    "linear_halftick_width": 0.05455383080737353,
+    "vega": 0.9165259205452896
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.1,
+    "k": -0.03,
+    "model_price": 2.4763876959152755e-46,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.4547679676172784,
+    "rounding_iv_error": 0.35476796761727836,
+    "halftick_width": 0.038769809956685275,
+    "linear_halftick_width": 0.03623806159315201,
+    "vega": 1.379764750150119
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.1,
+    "k": -0.02,
+    "model_price": 3.228526548333438e-21,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.3132761987732869,
+    "rounding_iv_error": 0.21327619877328688,
+    "halftick_width": 0.028126357904228294,
+    "linear_halftick_width": 0.026318699575540363,
+    "vega": 1.8997899138781225
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.1,
+    "k": -0.01,
+    "model_price": 8.666234206686219e-06,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.16643274013073497,
+    "rounding_iv_error": 0.06643274013073497,
+    "halftick_width": 0.01642050507986631,
+    "linear_halftick_width": 0.01539741532458103,
+    "vega": 3.247298260518963
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.1,
+    "k": 0.0,
+    "model_price": 20.046220485983213,
+    "tick_price": 20.05,
+    "iv_at_tick_price": 0.10001885400492497,
+    "rounding_iv_error": 1.885400492496192e-05,
+    "halftick_width": 0.0002494236672250655,
+    "linear_halftick_width": 0.00024942366722015925,
+    "vega": 200.46213159020874
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.1,
+    "k": 0.01,
+    "model_price": 8.75333130849476e-06,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.16627894905287469,
+    "rounding_iv_error": 0.06627894905287468,
+    "halftick_width": 0.016382011825676307,
+    "linear_halftick_width": 0.015360822452891975,
+    "vega": 3.255034042176988
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.1,
+    "k": 0.02,
+    "model_price": 3.2937471110235995e-21,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.31275097435500093,
+    "rounding_iv_error": 0.21275097435500093,
+    "halftick_width": 0.028005240703799728,
+    "linear_halftick_width": 0.02620387117179084,
+    "vega": 1.9081150137017284
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.1,
+    "k": 0.03,
+    "model_price": 2.551804928825686e-46,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.45368422200225916,
+    "rounding_iv_error": 0.35368422200225913,
+    "halftick_width": 0.038531033344202825,
+    "linear_halftick_width": 0.036012010522158515,
+    "vega": 1.3884256745186319
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.1,
+    "k": 0.05,
+    "model_price": 5.160839046089553e-126,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.7264866174096353,
+    "rounding_iv_error": 0.6264866174096353,
+    "halftick_width": 0.05787375328603073,
+    "linear_halftick_width": 0.05401895898252838,
+    "vega": 0.9256009545865509
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.15,
+    "k": -0.1,
+    "model_price": 1.9318025574081335e-222,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 1.3900131714386934,
+    "rounding_iv_error": 1.2400131714386935,
+    "halftick_width": 0.10305767931314325,
+    "linear_halftick_width": 0.09605698689266381,
+    "vega": 0.5205243430742951
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.15,
+    "k": -0.05,
+    "model_price": 1.0410483951011585e-56,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.7292009030741051,
+    "rounding_iv_error": 0.5792009030741051,
+    "halftick_width": 0.05843969886549416,
+    "linear_halftick_width": 0.05455383080737353,
+    "vega": 0.9165259205452896
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.15,
+    "k": -0.03,
+    "model_price": 4.818633074495692e-21,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.4547679676172784,
+    "rounding_iv_error": 0.3047679676172784,
+    "halftick_width": 0.038769809956685275,
+    "linear_halftick_width": 0.03623806159315201,
+    "vega": 1.379764750150119
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.15,
+    "k": -0.02,
+    "model_price": 1.070237645070443e-09,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.3132761987732869,
+    "rounding_iv_error": 0.1632761987732869,
+    "halftick_width": 0.028126357904228294,
+    "linear_halftick_width": 0.026318699575540363,
+    "vega": 1.8997899138781225
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.15,
+    "k": -0.01,
+    "model_price": 0.014731866423598916,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.16643274013073497,
+    "rounding_iv_error": 0.01643274013073498,
+    "halftick_width": 0.01642050507986631,
+    "linear_halftick_width": 0.01539741532458103,
+    "vega": 3.247298260518963
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.15,
+    "k": 0.0,
+    "model_price": 30.069323863830505,
+    "tick_price": 30.05,
+    "iv_at_tick_price": 0.14990360335443134,
+    "rounding_iv_error": -9.639664556865268e-05,
+    "halftick_width": 0.00024942383761669684,
+    "linear_halftick_width": 0.00024942383761169477,
+    "vega": 200.4619946463996
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.15,
+    "k": 0.01,
+    "model_price": 0.014879924142636725,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.16627894905287469,
+    "rounding_iv_error": 0.01627894905287469,
+    "halftick_width": 0.016382011825676307,
+    "linear_halftick_width": 0.015360822452891975,
+    "vega": 3.255034042176988
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.15,
+    "k": 0.02,
+    "model_price": 1.0918578796402e-09,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.31275097435500093,
+    "rounding_iv_error": 0.16275097435500094,
+    "halftick_width": 0.028005240703799728,
+    "linear_halftick_width": 0.02620387117179084,
+    "vega": 1.9081150137017284
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.15,
+    "k": 0.03,
+    "model_price": 4.965382299059677e-21,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.45368422200225916,
+    "rounding_iv_error": 0.3036842220022592,
+    "halftick_width": 0.038531033344202825,
+    "linear_halftick_width": 0.036012010522158515,
+    "vega": 1.3884256745186319
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.15,
+    "k": 0.05,
+    "model_price": 1.0944240874575294e-56,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.7264866174096353,
+    "rounding_iv_error": 0.5764866174096352,
+    "halftick_width": 0.05787375328603073,
+    "linear_halftick_width": 0.05401895898252838,
+    "vega": 0.9256009545865509
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.25,
+    "k": -0.1,
+    "model_price": 7.139777192069413e-81,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 1.3900131714386934,
+    "rounding_iv_error": 1.1400131714386934,
+    "halftick_width": 0.10305767931314325,
+    "linear_halftick_width": 0.09605698689266381,
+    "vega": 0.5205243430742951
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.25,
+    "k": -0.05,
+    "model_price": 7.951127718832658e-21,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.7292009030741051,
+    "rounding_iv_error": 0.4792009030741051,
+    "halftick_width": 0.05843969886549416,
+    "linear_halftick_width": 0.05455383080737353,
+    "vega": 0.9165259205452896
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.25,
+    "k": -0.03,
+    "model_price": 1.0174901386012219e-07,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.4547679676172784,
+    "rounding_iv_error": 0.2047679676172784,
+    "halftick_width": 0.038769809956685275,
+    "linear_halftick_width": 0.03623806159315201,
+    "vega": 1.379764750150119
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.25,
+    "k": -0.02,
+    "model_price": 0.0019362161724461036,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.3132761987732869,
+    "rounding_iv_error": 0.06327619877328688,
+    "halftick_width": 0.028126357904228294,
+    "linear_halftick_width": 0.026318699575540363,
+    "vega": 1.8997899138781225
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.25,
+    "k": -0.01,
+    "model_price": 1.3444996696435965,
+    "tick_price": 1.35,
+    "iv_at_tick_price": 0.25017083436417425,
+    "rounding_iv_error": 0.0001708343641742549,
+    "halftick_width": 0.001551107170403826,
+    "linear_halftick_width": 0.0015510139837155768,
+    "vega": 32.236975633334424
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.25,
+    "k": 0.0,
+    "model_price": 50.115503158995125,
+    "tick_price": 50.1,
+    "iv_at_tick_price": 0.2499226626822202,
+    "rounding_iv_error": -7.733731777981312e-05,
+    "halftick_width": 0.00024942438416455937,
+    "linear_halftick_width": 0.0002494243841613829,
+    "vega": 200.4615553852543
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.25,
+    "k": 0.01,
+    "model_price": 1.3580121159683358,
+    "tick_price": 1.35,
+    "iv_at_tick_price": 0.24975287533255097,
+    "rounding_iv_error": -0.00024712466744902795,
+    "halftick_width": 0.0015450774657294886,
+    "linear_halftick_width": 0.0015449845234600044,
+    "vega": 32.362783730690474
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.25,
+    "k": 0.02,
+    "model_price": 0.0019753303337164407,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.31275097435500093,
+    "rounding_iv_error": 0.06275097435500093,
+    "halftick_width": 0.028005240703799728,
+    "linear_halftick_width": 0.02620387117179084,
+    "vega": 1.9081150137017284
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.25,
+    "k": 0.03,
+    "model_price": 1.048477326574392e-07,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.45368422200225916,
+    "rounding_iv_error": 0.20368422200225916,
+    "halftick_width": 0.038531033344202825,
+    "linear_halftick_width": 0.036012010522158515,
+    "vega": 1.3884256745186319
+   },
+   {
+    "T_days": 0.16,
+    "sigma": 0.25,
+    "k": 0.05,
+    "model_price": 8.358790754516118e-21,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.7264866174096353,
+    "rounding_iv_error": 0.47648661740963527,
+    "halftick_width": 0.05787375328603073,
+    "linear_halftick_width": 0.05401895898252838,
+    "vega": 0.9256009545865509
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.1,
+    "k": -0.1,
+    "model_price": 7.139580021099415e-81,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.5560063296789077,
+    "rounding_iv_error": 0.45600632967890775,
+    "halftick_width": 0.041223278830528454,
+    "linear_halftick_width": 0.0384229901057509,
+    "vega": 1.301304241611231
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.1,
+    "k": -0.05,
+    "model_price": 7.950908140142328e-21,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.2916809638661721,
+    "rounding_iv_error": 0.1916809638661721,
+    "halftick_width": 0.02337600553112512,
+    "linear_halftick_width": 0.02182165139858364,
+    "vega": 2.291302298195695
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.1,
+    "k": -0.03,
+    "model_price": 1.0174620395443949e-07,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.18190758735453857,
+    "rounding_iv_error": 0.08190758735453857,
+    "halftick_width": 0.015508012326775206,
+    "linear_halftick_width": 0.014495308277430497,
+    "vega": 3.4493919717355075
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.1,
+    "k": -0.02,
+    "model_price": 0.0019361627017939753,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.12531077024169096,
+    "rounding_iv_error": 0.025310770241690955,
+    "halftick_width": 0.011250610281745801,
+    "linear_halftick_width": 0.010527543467476239,
+    "vega": 4.749446074905305
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.1,
+    "k": -0.01,
+    "model_price": 1.3444625398644803,
+    "tick_price": 1.35,
+    "iv_at_tick_price": 0.10006879634978047,
+    "rounding_iv_error": 6.879634978046445e-05,
+    "halftick_width": 0.000620449547820423,
+    "linear_halftick_width": 0.0006204122728734362,
+    "vega": 80.59157142141187
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.1,
+    "k": 0.0,
+    "model_price": 50.114119166402816,
+    "tick_price": 50.1,
+    "iv_at_tick_price": 0.09997182590683226,
+    "rounding_iv_error": -2.817409316774322e-05,
+    "halftick_width": 9.97725090026852e-05,
+    "linear_halftick_width": 9.977250900671223e-05,
+    "vega": 501.1400484740364
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.1,
+    "k": 0.01,
+    "model_price": 1.3579746130279773,
+    "tick_price": 1.35,
+    "iv_at_tick_price": 0.09990161093878694,
+    "rounding_iv_error": -9.838906121306668e-05,
+    "halftick_width": 0.0006180376282925865,
+    "linear_halftick_width": 0.0006180004511224517,
+    "vega": 80.9060898081657
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.1,
+    "k": 0.02,
+    "model_price": 0.0019752757828761514,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.12510067920591508,
+    "rounding_iv_error": 0.025100679205915077,
+    "halftick_width": 0.011202162955896947,
+    "linear_halftick_width": 0.010481611678739376,
+    "vega": 4.770258766733239
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.1,
+    "k": 0.03,
+    "model_price": 1.0484483717645152e-07,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.18147408661143236,
+    "rounding_iv_error": 0.08147408661143235,
+    "halftick_width": 0.015412500840374571,
+    "linear_halftick_width": 0.01440488704384349,
+    "vega": 3.4710442260197745
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.1,
+    "k": 0.05,
+    "model_price": 8.358559917572727e-21,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.2905952436899667,
+    "rounding_iv_error": 0.1905952436899667,
+    "halftick_width": 0.023149625407328844,
+    "linear_halftick_width": 0.021607700863080212,
+    "vega": 2.3139898278317994
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.15,
+    "k": -0.1,
+    "model_price": 2.5718797674675184e-36,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.5560063296789077,
+    "rounding_iv_error": 0.4060063296789077,
+    "halftick_width": 0.041223278830528454,
+    "linear_halftick_width": 0.0384229901057509,
+    "vega": 1.301304241611231
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.15,
+    "k": -0.05,
+    "model_price": 2.6356705803884498e-09,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.2916809638661721,
+    "rounding_iv_error": 0.1416809638661721,
+    "halftick_width": 0.02337600553112512,
+    "linear_halftick_width": 0.02182165139858364,
+    "vega": 2.291302298195695
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.15,
+    "k": -0.03,
+    "model_price": 0.0028897478957996547,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.18190758735453857,
+    "rounding_iv_error": 0.03190758735453858,
+    "halftick_width": 0.015508012326775206,
+    "linear_halftick_width": 0.014495308277430497,
+    "vega": 3.4493919717355075
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.15,
+    "k": -0.02,
+    "model_price": 0.32256652335601643,
+    "tick_price": 0.30000000000000004,
+    "iv_at_tick_price": 0.1488027582388941,
+    "rounding_iv_error": -0.0011972417611058883,
+    "halftick_width": 0.0027278097450940397,
+    "linear_halftick_width": 0.0027237361988540127,
+    "vega": 18.35713753080678
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.15,
+    "k": -0.01,
+    "model_price": 9.025056546082851,
+    "tick_price": 9.05,
+    "iv_at_tick_price": 0.15011250397316667,
+    "rounding_iv_error": 0.00011250397316667216,
+    "halftick_width": 0.000225381314100076,
+    "linear_halftick_width": 0.0002253811001413102,
+    "vega": 221.84646347298346
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.15,
+    "k": 0.0,
+    "model_price": 75.17107148503237,
+    "tick_price": 75.15,
+    "iv_at_tick_price": 0.149957952721416,
+    "rounding_iv_error": -4.2047278584006476e-05,
+    "halftick_width": 9.977293587673519e-05,
+    "linear_halftick_width": 9.977293587752642e-05,
+    "vega": 501.13790438497426
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.15,
+    "k": 0.01,
+    "model_price": 9.115759872314356,
+    "tick_price": 9.1,
+    "iv_at_tick_price": 0.14992955493882695,
+    "rounding_iv_error": -7.044506117304117e-05,
+    "halftick_width": 0.00022358047098947065,
+    "linear_halftick_width": 0.00022358026083179583,
+    "vega": 223.63333781784996
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.15,
+    "k": 0.02,
+    "model_price": 0.3290827993754988,
+    "tick_price": 0.35000000000000003,
+    "iv_at_tick_price": 0.15103643717371903,
+    "rounding_iv_error": 0.0010364371737190403,
+    "halftick_width": 0.0024261323444019767,
+    "linear_halftick_width": 0.0024234961376208173,
+    "vega": 20.63135122182854
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.15,
+    "k": 0.03,
+    "model_price": 0.0029777538212103494,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.18147408661143236,
+    "rounding_iv_error": 0.03147408661143236,
+    "halftick_width": 0.015412500840374571,
+    "linear_halftick_width": 0.01440488704384349,
+    "vega": 3.4710442260197745
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.15,
+    "k": 0.05,
+    "model_price": 2.7708043007303352e-09,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.2905952436899667,
+    "rounding_iv_error": 0.1405952436899667,
+    "halftick_width": 0.023149625407328844,
+    "linear_halftick_width": 0.021607700863080212,
+    "vega": 2.3139898278317994
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.25,
+    "k": -0.1,
+    "model_price": 4.0481997369114286e-13,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.5560063296789077,
+    "rounding_iv_error": 0.30600632967890773,
+    "halftick_width": 0.041223278830528454,
+    "linear_halftick_width": 0.0384229901057509,
+    "vega": 1.301304241611231
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.25,
+    "k": -0.05,
+    "model_price": 0.004768265010751893,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.2916809638661721,
+    "rounding_iv_error": 0.041680963866172094,
+    "halftick_width": 0.02337600553112512,
+    "linear_halftick_width": 0.02182165139858364,
+    "vega": 2.291302298195695
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.25,
+    "k": -0.03,
+    "model_price": 1.1575620537268492,
+    "tick_price": 1.1500000000000001,
+    "iv_at_tick_price": 0.24978743112714902,
+    "rounding_iv_error": -0.00021256887285098225,
+    "halftick_width": 0.0014087806117414614,
+    "linear_halftick_width": 0.0014086476136511926,
+    "vega": 35.49503759169462
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.25,
+    "k": -0.02,
+    "model_price": 8.538051215537052,
+    "tick_price": 8.55,
+    "iv_at_tick_price": 0.2500774130707753,
+    "rounding_iv_error": 7.741307077530069e-05,
+    "halftick_width": 0.00032382036013589577,
+    "linear_halftick_width": 0.0003238199551200395,
+    "vega": 154.40679059283138
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.25,
+    "k": -0.01,
+    "model_price": 39.990183513180455,
+    "tick_price": 40.0,
+    "iv_at_tick_price": 0.2500263619102643,
+    "rounding_iv_error": 2.636191026428314e-05,
+    "halftick_width": 0.00013426952063450015,
+    "linear_halftick_width": 0.0001342695167153872,
+    "vega": 372.38534272813115
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.25,
+    "k": 0.0,
+    "model_price": 125.28454706707453,
+    "tick_price": 125.30000000000001,
+    "iv_at_tick_price": 0.25003083611234017,
+    "rounding_iv_error": 3.083611234017125e-05,
+    "halftick_width": 9.977430359930928e-05,
+    "linear_halftick_width": 9.977430359724763e-05,
+    "vega": 501.1310347184353
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.25,
+    "k": 0.01,
+    "model_price": 40.39209153921547,
+    "tick_price": 40.400000000000006,
+    "iv_at_tick_price": 0.2500210267676557,
+    "rounding_iv_error": 2.1026767655696332e-05,
+    "halftick_width": 0.00013293517266921295,
+    "linear_halftick_width": 0.00013293516885570317,
+    "vega": 376.123191706127
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.25,
+    "k": 0.02,
+    "model_price": 8.71053129130837,
+    "tick_price": 8.700000000000001,
+    "iv_at_tick_price": 0.24993307642227094,
+    "rounding_iv_error": -6.692357772905555e-05,
+    "halftick_width": 0.0003178366107763897,
+    "linear_halftick_width": 0.00031783622663582,
+    "vega": 157.31372263392277
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.25,
+    "k": 0.03,
+    "model_price": 1.192815066595358,
+    "tick_price": 1.2000000000000002,
+    "iv_at_tick_price": 0.2501951606956771,
+    "rounding_iv_error": 0.00019516069567709904,
+    "halftick_width": 0.0013554639212038921,
+    "linear_halftick_width": 0.001355346527406845,
+    "vega": 36.89093452407622
+   },
+   {
+    "T_days": 1.0,
+    "sigma": 0.25,
+    "k": 0.05,
+    "model_price": 0.00501273918566425,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.2905952436899667,
+    "rounding_iv_error": 0.0405952436899667,
+    "halftick_width": 0.023149625407328844,
+    "linear_halftick_width": 0.021607700863080212,
+    "vega": 2.3139898278317994
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.1,
+    "k": -0.1,
+    "model_price": 8.533013578579784e-41,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.3931567393338567,
+    "rounding_iv_error": 0.29315673933385666,
+    "halftick_width": 0.029149434345251635,
+    "linear_halftick_width": 0.027169321301970074,
+    "vega": 1.840310968547251
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.1,
+    "k": -0.05,
+    "model_price": 1.7637016069343272e-10,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.2062500947886078,
+    "rounding_iv_error": 0.10625009478860781,
+    "halftick_width": 0.016529438082397235,
+    "linear_halftick_width": 0.01543033792101995,
+    "vega": 3.2403697349937874
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.1,
+    "k": -0.03,
+    "model_price": 0.0009883290834296066,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.1286284255462863,
+    "rounding_iv_error": 0.028628425546286307,
+    "halftick_width": 0.010965895047222979,
+    "linear_halftick_width": 0.010249801186819882,
+    "vega": 4.878143398946558
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.1,
+    "k": -0.02,
+    "model_price": 0.18532112653740285,
+    "tick_price": 0.2,
+    "iv_at_tick_price": 0.10078232919917536,
+    "rounding_iv_error": 0.000782329199175355,
+    "halftick_width": 0.0026002718113161405,
+    "linear_halftick_width": 0.0025912838666311004,
+    "vega": 19.29545452116153
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.1,
+    "k": -0.01,
+    "model_price": 7.214475680212217,
+    "tick_price": 7.2,
+    "iv_at_tick_price": 0.09994884964910182,
+    "rounding_iv_error": -5.1150350898185315e-05,
+    "halftick_width": 0.00017675970038250055,
+    "linear_halftick_width": 0.0001767594203852889,
+    "vega": 282.87035503405247
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.1,
+    "k": 0.0,
+    "model_price": 70.8696560878816,
+    "tick_price": 70.85000000000001,
+    "iv_at_tick_price": 0.09997226432484235,
+    "rounding_iv_error": -2.773567515765296e-05,
+    "halftick_width": 7.055237866551711e-05,
+    "linear_halftick_width": 7.055237866426139e-05,
+    "vega": 708.693327519625
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.1,
+    "k": 0.01,
+    "model_price": 7.286982366222674,
+    "tick_price": 7.300000000000001,
+    "iv_at_tick_price": 0.1000455004513814,
+    "rounding_iv_error": 4.550045138139447e-05,
+    "halftick_width": 0.00017469247224836948,
+    "linear_halftick_width": 0.00017469220327647847,
+    "vega": 286.2176963952248
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.1,
+    "k": 0.02,
+    "model_price": 0.1890648616286228,
+    "tick_price": 0.2,
+    "iv_at_tick_price": 0.10057556577537498,
+    "rounding_iv_error": 0.0005755657753749727,
+    "halftick_width": 0.0025867714338088654,
+    "linear_halftick_width": 0.0025778194812948567,
+    "vega": 19.396237930083707
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.1,
+    "k": 0.03,
+    "model_price": 0.001018428185057485,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.12832189212912845,
+    "rounding_iv_error": 0.028321892129128445,
+    "halftick_width": 0.010898357519235832,
+    "linear_halftick_width": 0.010185863041572124,
+    "vega": 4.908764215259153
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.1,
+    "k": 0.05,
+    "model_price": 1.8541285219999082e-10,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.20548236971706355,
+    "rounding_iv_error": 0.10548236971706354,
+    "halftick_width": 0.016369361569045005,
+    "linear_halftick_width": 0.015279050524251624,
+    "vega": 3.2724546542101987
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.15,
+    "k": -0.1,
+    "model_price": 2.932760314055906e-18,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.3931567393338567,
+    "rounding_iv_error": 0.2431567393338567,
+    "halftick_width": 0.029149434345251635,
+    "linear_halftick_width": 0.027169321301970074,
+    "vega": 1.840310968547251
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.15,
+    "k": -0.05,
+    "model_price": 0.00017770966702117252,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.2062500947886078,
+    "rounding_iv_error": 0.05625009478860782,
+    "halftick_width": 0.016529438082397235,
+    "linear_halftick_width": 0.01543033792101995,
+    "vega": 3.2403697349937874
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.15,
+    "k": -0.03,
+    "model_price": 0.2765932449769366,
+    "tick_price": 0.30000000000000004,
+    "iv_at_tick_price": 0.15125139759320438,
+    "rounding_iv_error": 0.0012513975932043897,
+    "halftick_width": 0.002598655176454162,
+    "linear_halftick_width": 0.0025946751272671827,
+    "vega": 19.270235211551142
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.15,
+    "k": -0.02,
+    "model_price": 3.754387120550973,
+    "tick_price": 3.75,
+    "iv_at_tick_price": 0.1499683233789262,
+    "rounding_iv_error": -3.1676621073783995e-05,
+    "halftick_width": 0.0003611448013533247,
+    "linear_halftick_width": 0.00036114211295772136,
+    "vega": 138.44965238339142
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.15,
+    "k": -0.01,
+    "model_price": 26.597701446363317,
+    "tick_price": 26.6,
+    "iv_at_tick_price": 0.1500048898584781,
+    "rounding_iv_error": 4.889858478102083e-06,
+    "halftick_width": 0.0001063667634059462,
+    "linear_halftick_width": 0.0001063667550531366,
+    "vega": 470.0716871077057
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.15,
+    "k": 0.0,
+    "model_price": 106.30418075277521,
+    "tick_price": 106.30000000000001,
+    "iv_at_tick_price": 0.14999410070840782,
+    "rounding_iv_error": -5.89929159217073e-06,
+    "halftick_width": 7.055298289568301e-05,
+    "linear_halftick_width": 7.0552982893686e-05,
+    "vega": 708.6872581325638
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.15,
+    "k": 0.01,
+    "model_price": 26.865012789951834,
+    "tick_price": 26.85,
+    "iv_at_tick_price": 0.14996837700571639,
+    "rounding_iv_error": -3.162299428360882e-05,
+    "halftick_width": 0.00010532919517089456,
+    "linear_halftick_width": 0.00010532918705494425,
+    "vega": 474.70223019871827
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.15,
+    "k": 0.02,
+    "model_price": 3.8302307713648815,
+    "tick_price": 3.85,
+    "iv_at_tick_price": 0.15013965575259175,
+    "rounding_iv_error": 0.00013965575259175522,
+    "halftick_width": 0.00035268551847658647,
+    "linear_halftick_width": 0.0003526830299017896,
+    "vega": 141.77035967373686
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.15,
+    "k": 0.03,
+    "model_price": 0.28501676334742854,
+    "tick_price": 0.30000000000000004,
+    "iv_at_tick_price": 0.15078617737708203,
+    "rounding_iv_error": 0.0007861773770820313,
+    "halftick_width": 0.0025784344753414234,
+    "linear_halftick_width": 0.0025744783160854975,
+    "vega": 19.421410422296802
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.15,
+    "k": 0.05,
+    "model_price": 0.0001868210364859152,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.20548236971706355,
+    "rounding_iv_error": 0.05548236971706355,
+    "halftick_width": 0.016369361569045005,
+    "linear_halftick_width": 0.015279050524251624,
+    "vega": 3.2724546542101987
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.25,
+    "k": -0.1,
+    "model_price": 2.400972085614102e-06,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.3931567393338567,
+    "rounding_iv_error": 0.1431567393338567,
+    "halftick_width": 0.029149434345251635,
+    "linear_halftick_width": 0.027169321301970074,
+    "vega": 1.840310968547251
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.25,
+    "k": -0.05,
+    "model_price": 0.4563912383025581,
+    "tick_price": 0.45,
+    "iv_at_tick_price": 0.24964236219522282,
+    "rounding_iv_error": -0.0003576378047771833,
+    "halftick_width": 0.002814502155585291,
+    "linear_halftick_width": 0.002812577803758497,
+    "vega": 17.777285994785327
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.25,
+    "k": -0.03,
+    "model_price": 9.672596542403653,
+    "tick_price": 9.65,
+    "iv_at_tick_price": 0.24987948202851823,
+    "rounding_iv_error": -0.00012051797148177057,
+    "halftick_width": 0.00026684291403467064,
+    "linear_halftick_width": 0.0002668426387765021,
+    "vega": 187.3763512055441
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.25,
+    "k": -0.02,
+    "model_price": 31.337303535926367,
+    "tick_price": 31.35,
+    "iv_at_tick_price": 0.25003244726336277,
+    "rounding_iv_error": 3.244726336276704e-05,
+    "halftick_width": 0.00012777103475952734,
+    "linear_halftick_width": 0.00012777102610490423,
+    "vega": 391.3250251191405
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.25,
+    "k": -0.01,
+    "model_price": 82.02539229015474,
+    "tick_price": 82.05000000000001,
+    "iv_at_tick_price": 0.2500403828253865,
+    "rounding_iv_error": 4.0382825386486854e-05,
+    "halftick_width": 8.20512637210169e-05,
+    "linear_halftick_width": 8.205126333527191e-05,
+    "vega": 609.3751389993063
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.25,
+    "k": 0.0,
+    "model_price": 177.17201658385238,
+    "tick_price": 177.15,
+    "iv_at_tick_price": 0.24996893243568616,
+    "rounding_iv_error": -3.106756431384139e-05,
+    "halftick_width": 7.05549152153484e-05,
+    "linear_halftick_width": 7.055491521349656e-05,
+    "vega": 708.6678489897105
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.25,
+    "k": 0.01,
+    "model_price": 82.84976118781196,
+    "tick_price": 82.85000000000001,
+    "iv_at_tick_price": 0.25000038801559804,
+    "rounding_iv_error": 3.8801559804069186e-07,
+    "halftick_width": 8.123863284889565e-05,
+    "linear_halftick_width": 8.123863247092879e-05,
+    "vega": 615.4707246936053
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.25,
+    "k": 0.02,
+    "model_price": 31.97035906017527,
+    "tick_price": 31.950000000000003,
+    "iv_at_tick_price": 0.24994899041522517,
+    "rounding_iv_error": -5.100958477483042e-05,
+    "halftick_width": 0.00012528984259752018,
+    "linear_halftick_width": 0.00012528983442358836,
+    "vega": 399.07467537195885
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.25,
+    "k": 0.03,
+    "model_price": 9.96717096222278,
+    "tick_price": 9.950000000000001,
+    "iv_at_tick_price": 0.24991114061457245,
+    "rounding_iv_error": -8.885938542754768e-05,
+    "halftick_width": 0.00025887022756374,
+    "linear_halftick_width": 0.00025886997642663145,
+    "vega": 193.14715707934144
+   },
+   {
+    "T_days": 2.0,
+    "sigma": 0.25,
+    "k": 0.05,
+    "model_price": 0.4797909174665449,
+    "tick_price": 0.5,
+    "iv_at_tick_price": 0.25105378220463437,
+    "rounding_iv_error": 0.0010537822046343681,
+    "halftick_width": 0.0025692435808050418,
+    "linear_halftick_width": 0.0025678255803551447,
+    "vega": 19.471727512382177
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.1,
+    "k": -0.1,
+    "model_price": 1.0897739519849672e-11,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.2101535041562042,
+    "rounding_iv_error": 0.1101535041562042,
+    "halftick_width": 0.015581494008455182,
+    "linear_halftick_width": 0.014523052615633173,
+    "vega": 3.4428023724280994
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.1,
+    "k": -0.05,
+    "model_price": 0.012144300204788294,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.11024666879055395,
+    "rounding_iv_error": 0.010246668790553942,
+    "halftick_width": 0.008835639750511257,
+    "linear_halftick_width": 0.008248130460785203,
+    "vega": 6.061979770775851
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.1,
+    "k": -0.03,
+    "model_price": 1.7598125652708063,
+    "tick_price": 1.75,
+    "iv_at_tick_price": 0.09992134500243946,
+    "rounding_iv_error": -7.86549975605455e-05,
+    "halftick_width": 0.00040154463550368114,
+    "linear_halftick_width": 0.0004015288876216655,
+    "vega": 124.52404183459831
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.1,
+    "k": -0.02,
+    "model_price": 10.935783961431525,
+    "tick_price": 10.950000000000001,
+    "iv_at_tick_price": 0.1000307238751356,
+    "rounding_iv_error": 3.0723875135599266e-05,
+    "halftick_width": 0.00010802609159295262,
+    "linear_halftick_width": 0.00010802601315602773,
+    "vega": 462.8514793726798
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.1,
+    "k": -0.01,
+    "model_price": 45.496664676574255,
+    "tick_price": 45.5,
+    "iv_at_tick_price": 0.10000328185450497,
+    "rounding_iv_error": 3.2818545049606573e-06,
+    "halftick_width": 4.919798248582963e-05,
+    "linear_halftick_width": 4.91979814757318e-05,
+    "vega": 1016.3018583326192
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.1,
+    "k": 0.0,
+    "model_price": 132.56243646473376,
+    "tick_price": 132.55,
+    "iv_at_tick_price": 0.09999061825974481,
+    "rounding_iv_error": -9.381740255193227e-06,
+    "halftick_width": 3.771867823372521e-05,
+    "linear_halftick_width": 3.771867823417985e-05,
+    "vega": 1325.6031849676822
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.1,
+    "k": 0.01,
+    "model_price": 45.95391375834333,
+    "tick_price": 45.95,
+    "iv_at_tick_price": 0.09999618723737821,
+    "rounding_iv_error": -3.812762621790977e-06,
+    "halftick_width": 4.871025613038815e-05,
+    "linear_halftick_width": 4.871025515222489e-05,
+    "vega": 1026.4778914367112
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.1,
+    "k": 0.02,
+    "model_price": 11.156701451696563,
+    "tick_price": 11.15,
+    "iv_at_tick_price": 0.09998579687709044,
+    "rounding_iv_error": -1.4203122909561827e-05,
+    "halftick_width": 0.00010598626989652415,
+    "linear_halftick_width": 0.0001059861956456236,
+    "vega": 471.7595503397485
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.1,
+    "k": 0.03,
+    "model_price": 1.8134068367918417,
+    "tick_price": 1.8,
+    "iv_at_tick_price": 0.09989564736740207,
+    "rounding_iv_error": -0.00010435263259793437,
+    "halftick_width": 0.00039014786743815644,
+    "linear_halftick_width": 0.00039013340222491795,
+    "vega": 128.1612897405135
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.1,
+    "k": 0.05,
+    "model_price": 0.012766951790996739,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.10983628918496544,
+    "rounding_iv_error": 0.00983628918496543,
+    "halftick_width": 0.008750070998199716,
+    "linear_halftick_width": 0.00816725987992104,
+    "vega": 6.122004287254711
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.15,
+    "k": -0.1,
+    "model_price": 6.760476977975272e-05,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.2101535041562042,
+    "rounding_iv_error": 0.06015350415620421,
+    "halftick_width": 0.015581494008455182,
+    "linear_halftick_width": 0.014523052615633173,
+    "vega": 3.4428023724280994
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.15,
+    "k": -0.05,
+    "model_price": 1.2947863467774425,
+    "tick_price": 1.3,
+    "iv_at_tick_price": 0.1500729562552951,
+    "rounding_iv_error": 7.295625529510352e-05,
+    "halftick_width": 0.000698734753650454,
+    "linear_halftick_width": 0.0006986815105622414,
+    "vega": 71.56336505851445
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.15,
+    "k": -0.03,
+    "model_price": 16.321512721524186,
+    "tick_price": 16.3,
+    "iv_at_tick_price": 0.14995324182391928,
+    "rounding_iv_error": -4.675817608071342e-05,
+    "halftick_width": 0.00010871103299031626,
+    "linear_halftick_width": 0.00010871099734766632,
+    "vega": 459.93506839143487
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.15,
+    "k": -0.02,
+    "model_price": 44.10841888978939,
+    "tick_price": 44.1,
+    "iv_at_tick_price": 0.14998980228252198,
+    "rounding_iv_error": -1.0197717478011015e-05,
+    "halftick_width": 6.056641308152533e-05,
+    "linear_halftick_width": 6.0566411230765555e-05,
+    "vega": 825.5400804497692
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.15,
+    "k": -0.01,
+    "model_price": 100.96991464321309,
+    "tick_price": 100.95,
+    "iv_at_tick_price": 0.14998304600008114,
+    "rounding_iv_error": -1.6953999918856155e-05,
+    "halftick_width": 4.256722496687182e-05,
+    "linear_halftick_width": 4.256722485231193e-05,
+    "vega": 1174.6126315134773
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.15,
+    "k": 0.0,
+    "model_price": 198.84166856101365,
+    "tick_price": 198.85000000000002,
+    "iv_at_tick_price": 0.15000628520570666,
+    "rounding_iv_error": 6.285205706668684e-06,
+    "halftick_width": 3.771980886088655e-05,
+    "linear_halftick_width": 3.771980885988945e-05,
+    "vega": 1325.563450910513
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.15,
+    "k": 0.01,
+    "model_price": 101.98467915584934,
+    "tick_price": 102.0,
+    "iv_at_tick_price": 0.1500129130663055,
+    "rounding_iv_error": 1.291306630549216e-05,
+    "halftick_width": 4.214173020050671e-05,
+    "linear_halftick_width": 4.2141730089218074e-05,
+    "vega": 1186.472408563797
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.15,
+    "k": 0.02,
+    "model_price": 44.999468057822924,
+    "tick_price": 45.0,
+    "iv_at_tick_price": 0.15000063155642482,
+    "rounding_iv_error": 6.315564248238204e-07,
+    "halftick_width": 5.9363144823548764e-05,
+    "linear_halftick_width": 5.936314307950717e-05,
+    "vega": 842.2734613804599
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.15,
+    "k": 0.03,
+    "model_price": 16.818576784874722,
+    "tick_price": 16.8,
+    "iv_at_tick_price": 0.14996081850187204,
+    "rounding_iv_error": -3.9181498127954795e-05,
+    "halftick_width": 0.00010548701155610463,
+    "linear_halftick_width": 0.00010548697900175179,
+    "vega": 473.9921502460476
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.15,
+    "k": 0.05,
+    "model_price": 1.3611714623494038,
+    "tick_price": 1.35,
+    "iv_at_tick_price": 0.14985065846882617,
+    "rounding_iv_error": -0.00014934153117382443,
+    "halftick_width": 0.0006703890714778726,
+    "linear_halftick_width": 0.0006703416575356433,
+    "vega": 74.58883009570594
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.25,
+    "k": -0.1,
+    "model_price": 0.4453975412095659,
+    "tick_price": 0.45,
+    "iv_at_tick_price": 0.2502356498017699,
+    "rounding_iv_error": 0.00023564980176987715,
+    "halftick_width": 0.0025518307191055856,
+    "linear_halftick_width": 0.002550021997775161,
+    "vega": 19.607673990116133
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.25,
+    "k": -0.05,
+    "model_price": 26.930005989782558,
+    "tick_price": 26.950000000000003,
+    "iv_at_tick_price": 0.2500438758994133,
+    "rounding_iv_error": 4.387589941329262e-05,
+    "halftick_width": 0.0001097025527863893,
+    "linear_halftick_width": 0.0001097025396342891,
+    "vega": 455.7779625401834
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.25,
+    "k": -0.03,
+    "model_price": 87.34616060574172,
+    "tick_price": 87.35000000000001,
+    "iv_at_tick_price": 0.25000428017983445,
+    "rounding_iv_error": 4.280179834448283e-06,
+    "halftick_width": 5.5739943309596196e-05,
+    "linear_halftick_width": 5.573994291796485e-05,
+    "vega": 897.0228059542043
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.25,
+    "k": -0.02,
+    "model_price": 143.81693089559758,
+    "tick_price": 143.8,
+    "iv_at_tick_price": 0.24998475478512996,
+    "rounding_iv_error": -1.5245214870035495e-05,
+    "halftick_width": 4.502233745928841e-05,
+    "linear_halftick_width": 4.502233738441802e-05,
+    "vega": 1110.5598443963668
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.25,
+    "k": -0.01,
+    "model_price": 224.02763477318513,
+    "tick_price": 224.05,
+    "iv_at_tick_price": 0.2500176807614495,
+    "rounding_iv_error": 1.7680761449478943e-05,
+    "halftick_width": 3.9527225340951766e-05,
+    "linear_halftick_width": 3.95272253366359e-05,
+    "vega": 1264.950918618044
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.25,
+    "k": 0.0,
+    "model_price": 331.392188609143,
+    "tick_price": 331.40000000000003,
+    "iv_at_tick_price": 0.25000589344840274,
+    "rounding_iv_error": 5.8934484027384215e-06,
+    "halftick_width": 3.7723426095620516e-05,
+    "linear_halftick_width": 3.772342609724767e-05,
+    "vega": 1325.4363448087774
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.25,
+    "k": 0.01,
+    "model_price": 226.27914993412378,
+    "tick_price": 226.3,
+    "iv_at_tick_price": 0.25001631895133886,
+    "rounding_iv_error": 1.631895133885619e-05,
+    "halftick_width": 3.9133940595376115e-05,
+    "linear_halftick_width": 3.913394059022189e-05,
+    "vega": 1277.6633082663066
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.25,
+    "k": 0.02,
+    "model_price": 146.722225618224,
+    "tick_price": 146.70000000000002,
+    "iv_at_tick_price": 0.2499803834402825,
+    "rounding_iv_error": -1.9616559717494653e-05,
+    "halftick_width": 4.413109277737193e-05,
+    "linear_halftick_width": 4.413109270554334e-05,
+    "vega": 1132.988034844636
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.25,
+    "k": 0.03,
+    "model_price": 90.00624721961594,
+    "tick_price": 90.0,
+    "iv_at_tick_price": 0.24999324128021078,
+    "rounding_iv_error": -6.7587197892238216e-06,
+    "halftick_width": 5.4094371755103454e-05,
+    "linear_halftick_width": 5.40943714005575e-05,
+    "vega": 924.3105836235801
+   },
+   {
+    "T_days": 7.0,
+    "sigma": 0.25,
+    "k": 0.05,
+    "model_price": 28.310736922291426,
+    "tick_price": 28.3,
+    "iv_at_tick_price": 0.2499775812556932,
+    "rounding_iv_error": -2.2418744306806904e-05,
+    "halftick_width": 0.00010441001109157133,
+    "linear_halftick_width": 0.00010440999974202801,
+    "vega": 478.8813343888322
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.1,
+    "k": -0.1,
+    "model_price": 0.04008947283756026,
+    "tick_price": 0.05,
+    "iv_at_tick_price": 0.10151909186526231,
+    "rounding_iv_error": 0.0015190918652623064,
+    "halftick_width": 0.007527612168838252,
+    "linear_halftick_width": 0.007016277622545692,
+    "vega": 7.126285858377804
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.1,
+    "k": -0.05,
+    "model_price": 11.003361099155995,
+    "tick_price": 11.0,
+    "iv_at_tick_price": 0.09999424820151151,
+    "rounding_iv_error": -5.7517984884958295e-06,
+    "halftick_width": 8.557180650332896e-05,
+    "linear_halftick_width": 8.557173435534935e-05,
+    "vega": 584.3050906549067
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.1,
+    "k": -0.03,
+    "model_price": 51.599889268915376,
+    "tick_price": 51.6,
+    "iv_at_tick_price": 0.10000007087572517,
+    "rounding_iv_error": 7.087572516384366e-08,
+    "halftick_width": 3.200352278127927e-05,
+    "linear_halftick_width": 3.200352200495768e-05,
+    "vega": 1562.3280460273868
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.1,
+    "k": -0.02,
+    "model_price": 97.62291454471324,
+    "tick_price": 97.60000000000001,
+    "iv_at_tick_price": 0.09998923333202754,
+    "rounding_iv_error": -1.0766667972464394e-05,
+    "halftick_width": 2.349370368902315e-05,
+    "linear_halftick_width": 2.349370358742404e-05,
+    "vega": 2128.2297962916555
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.1,
+    "k": -0.01,
+    "model_price": 169.9980487509456,
+    "tick_price": 170.0,
+    "iv_at_tick_price": 0.10000076004799983,
+    "rounding_iv_error": 7.600479998287613e-07,
+    "halftick_width": 1.94759261447075e-05,
+    "linear_halftick_width": 1.947592613158741e-05,
+    "vega": 2567.272008641814
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.1,
+    "k": 0.0,
+    "model_price": 274.21567990814947,
+    "tick_price": 274.2,
+    "iv_at_tick_price": 0.09999428151515406,
+    "rounding_iv_error": -5.7184848459429505e-06,
+    "halftick_width": 1.8235071105224265e-05,
+    "linear_halftick_width": 1.8235071104426882e-05,
+    "vega": 2741.969017486399
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.1,
+    "k": 0.01,
+    "model_price": 171.70655754487416,
+    "tick_price": 171.70000000000002,
+    "iv_at_tick_price": 0.099997471124152,
+    "rounding_iv_error": -2.528875848006873e-06,
+    "halftick_width": 1.9282214470575654e-05,
+    "linear_halftick_width": 1.9282214458517543e-05,
+    "vega": 2593.0631623025783
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.1,
+    "k": 0.02,
+    "model_price": 99.5950282358317,
+    "tick_price": 99.60000000000001,
+    "iv_at_tick_price": 0.10000228971286265,
+    "rounding_iv_error": 2.2897128626464536e-06,
+    "halftick_width": 2.3027034404987656e-05,
+    "linear_halftick_width": 2.3027034310651025e-05,
+    "vega": 2171.3608155294573
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.1,
+    "k": 0.03,
+    "model_price": 53.171339848650405,
+    "tick_price": 53.150000000000006,
+    "iv_at_tick_price": 0.09998674370602424,
+    "rounding_iv_error": -1.3256293975763556e-05,
+    "halftick_width": 3.1062208397797386e-05,
+    "linear_halftick_width": 3.10622076887942e-05,
+    "vega": 1609.6730953877975
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.1,
+    "k": 0.05,
+    "model_price": 11.567515486531192,
+    "tick_price": 11.55,
+    "iv_at_tick_price": 0.09997147798249925,
+    "rounding_iv_error": -2.8522017500753893e-05,
+    "halftick_width": 8.145483468548209e-05,
+    "linear_halftick_width": 8.14547723791804e-05,
+    "vega": 613.8375756210431
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.15,
+    "k": -0.1,
+    "model_price": 3.332391675864301,
+    "tick_price": 3.35,
+    "iv_at_tick_price": 0.15010065654046503,
+    "rounding_iv_error": 0.00010065654046503836,
+    "halftick_width": 0.0002853068975353923,
+    "linear_halftick_width": 0.0002853036971820673,
+    "vega": 175.2518473957678
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.15,
+    "k": -0.05,
+    "model_price": 60.86308189800957,
+    "tick_price": 60.85,
+    "iv_at_tick_price": 0.14999038186067906,
+    "rounding_iv_error": -9.618139320932695e-06,
+    "halftick_width": 3.676284784540074e-05,
+    "linear_halftick_width": 3.6762847140167204e-05,
+    "vega": 1360.0687620673928
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.15,
+    "k": -0.03,
+    "model_price": 145.6934643980503,
+    "tick_price": 145.70000000000002,
+    "iv_at_tick_price": 0.15000308652246264,
+    "rounding_iv_error": 3.0865224626419607e-06,
+    "halftick_width": 2.36130255778233e-05,
+    "linear_halftick_width": 2.3613025532163934e-05,
+    "vega": 2117.4753710359423
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.15,
+    "k": -0.02,
+    "model_price": 213.10815142294632,
+    "tick_price": 213.10000000000002,
+    "iv_at_tick_price": 0.14999665390090908,
+    "rounding_iv_error": -3.3460990909173205e-06,
+    "halftick_width": 2.0524681213246465e-05,
+    "linear_halftick_width": 2.0524681200964257e-05,
+    "vega": 2436.0914311132387
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.15,
+    "k": -0.01,
+    "model_price": 300.98910759826504,
+    "tick_price": 301.0,
+    "iv_at_tick_price": 0.15000410232515063,
+    "rounding_iv_error": 4.102325150634467e-06,
+    "halftick_width": 1.883111831457729e-05,
+    "linear_halftick_width": 1.8831118313173765e-05,
+    "vega": 2655.179536789448
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.15,
+    "k": 0.0,
+    "model_price": 411.3059129955818,
+    "tick_price": 411.3,
+    "iv_at_tick_price": 0.1499978432449198,
+    "rounding_iv_error": -2.156755080195971e-06,
+    "halftick_width": 1.823741318043859e-05,
+    "linear_halftick_width": 1.8237413180625776e-05,
+    "vega": 2741.6168896758177
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.15,
+    "k": 0.01,
+    "model_price": 304.0140984201407,
+    "tick_price": 304.0,
+    "iv_at_tick_price": 0.14999474304022406,
+    "rounding_iv_error": -5.256959775934433e-06,
+    "halftick_width": 1.8643807923129918e-05,
+    "linear_halftick_width": 1.864380792161779e-05,
+    "vega": 2681.855563531322
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.15,
+    "k": 0.02,
+    "model_price": 217.41322165231304,
+    "tick_price": 217.4,
+    "iv_at_tick_price": 0.14999468007107705,
+    "rounding_iv_error": -5.3199289229421964e-06,
+    "halftick_width": 2.0118322437118197e-05,
+    "linear_halftick_width": 2.0118322426768444e-05,
+    "vega": 2485.2966832598568
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.15,
+    "k": 0.03,
+    "model_price": 150.13049095636507,
+    "tick_price": 150.15,
+    "iv_at_tick_price": 0.15000894101544332,
+    "rounding_iv_error": 8.941015443325595e-06,
+    "halftick_width": 2.291472040816256e-05,
+    "linear_halftick_width": 2.2914720367555915e-05,
+    "vega": 2182.0034981004223
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.15,
+    "k": 0.05,
+    "model_price": 63.98359883574085,
+    "tick_price": 64.0,
+    "iv_at_tick_price": 0.15001146935576262,
+    "rounding_iv_error": 1.1469355762627753e-05,
+    "halftick_width": 3.4963259608333797e-05,
+    "linear_halftick_width": 3.496325900228971e-05,
+    "vega": 1430.0726370137734
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.25,
+    "k": -0.1,
+    "model_price": 60.54422926076586,
+    "tick_price": 60.550000000000004,
+    "iv_at_tick_price": 0.2500058589701175,
+    "rounding_iv_error": 5.858970117511575e-06,
+    "halftick_width": 5.076331180678406e-05,
+    "linear_halftick_width": 5.076331063677995e-05,
+    "vega": 984.9633401130677
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.25,
+    "k": -0.05,
+    "model_price": 240.35055201794876,
+    "tick_price": 240.35000000000002,
+    "iv_at_tick_price": 0.24999973657289148,
+    "rounding_iv_error": -2.6342710851556816e-07,
+    "halftick_width": 2.386039483359692e-05,
+    "linear_halftick_width": 2.3860394815127862e-05,
+    "vega": 2095.522743332781
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.25,
+    "k": -0.03,
+    "model_price": 379.25944110410546,
+    "tick_price": 379.25,
+    "iv_at_tick_price": 0.24999618272287136,
+    "rounding_iv_error": -3.81727712864266e-06,
+    "halftick_width": 2.0216291204883108e-05,
+    "linear_halftick_width": 2.0216291201783594e-05,
+    "vega": 2473.2528583476637
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.25,
+    "k": -0.02,
+    "model_price": 467.48709562336444,
+    "tick_price": 467.5,
+    "iv_at_tick_price": 0.25000494492730146,
+    "rounding_iv_error": 4.944927301464563e-06,
+    "halftick_width": 1.9159869041690536e-05,
+    "linear_halftick_width": 1.915986904110303e-05,
+    "vega": 2609.6211770934688
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.25,
+    "k": -0.01,
+    "model_price": 569.3462168751248,
+    "tick_price": 569.35,
+    "iv_at_tick_price": 0.25000140094463813,
+    "rounding_iv_error": 1.4009446381302304e-06,
+    "halftick_width": 1.851570610134079e-05,
+    "linear_halftick_width": 1.8515706101152318e-05,
+    "vega": 2700.410112736034
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.25,
+    "k": 0.0,
+    "model_price": 685.4159668968496,
+    "tick_price": 685.4000000000001,
+    "iv_at_tick_price": 0.249994173700991,
+    "rounding_iv_error": -5.826299008998559e-06,
+    "halftick_width": 1.824490911991883e-05,
+    "linear_halftick_width": 1.824490912343023e-05,
+    "vega": 2740.4904930871744
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.25,
+    "k": 0.01,
+    "model_price": 575.0682414834573,
+    "tick_price": 575.0500000000001,
+    "iv_at_tick_price": 0.2499933121329193,
+    "rounding_iv_error": -6.687867080690246e-06,
+    "halftick_width": 1.8331482532552013e-05,
+    "linear_halftick_width": 1.833148253191597e-05,
+    "vega": 2727.5480809011306
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.25,
+    "k": 0.02,
+    "model_price": 476.9309614001686,
+    "tick_price": 476.95000000000005,
+    "iv_at_tick_price": 0.25000715108341404,
+    "rounding_iv_error": 7.151083414036474e-06,
+    "halftick_width": 1.8780465524365075e-05,
+    "linear_halftick_width": 1.8780465523710753e-05,
+    "vega": 2662.3408209383256
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.25,
+    "k": 0.03,
+    "model_price": 390.8096106303983,
+    "tick_price": 390.8,
+    "iv_at_tick_price": 0.24999622902252713,
+    "rounding_iv_error": -3.770977472866699e-06,
+    "halftick_width": 1.9618808872801097e-05,
+    "linear_halftick_width": 1.961880886975643e-05,
+    "vega": 2548.5747035885547
+   },
+   {
+    "T_days": 30.0,
+    "sigma": 0.25,
+    "k": 0.05,
+    "model_price": 252.67358833448998,
+    "tick_price": 252.65,
+    "iv_at_tick_price": 0.24998929234274786,
+    "rounding_iv_error": -1.070765725214029e-05,
+    "halftick_width": 2.2697169918428628e-05,
+    "linear_halftick_width": 2.269716990237383e-05,
+    "vega": 2202.9178181712714
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.1,
+    "k": -0.1,
+    "model_price": 9.244516179357674,
+    "tick_price": 9.25,
+    "iv_at_tick_price": 0.10000924042775985,
+    "rounding_iv_error": 9.240427759849013e-06,
+    "halftick_width": 8.423606377379322e-05,
+    "linear_halftick_width": 8.423595163828633e-05,
+    "vega": 593.5707857222611
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.1,
+    "k": -0.05,
+    "model_price": 95.26937049896378,
+    "tick_price": 95.25,
+    "iv_at_tick_price": 0.09999304175975486,
+    "rounding_iv_error": -6.958240245144576e-06,
+    "halftick_width": 1.7961554952428127e-05,
+    "linear_halftick_width": 1.7961554829765603e-05,
+    "vega": 2783.7233732761706
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.1,
+    "k": -0.03,
+    "model_price": 196.07609375179527,
+    "tick_price": 196.10000000000002,
+    "iv_at_tick_price": 0.1000061461405195,
+    "rounding_iv_error": 6.146140519497356e-06,
+    "halftick_width": 1.2854530029027256e-05,
+    "linear_halftick_width": 1.2854530017248338e-05,
+    "vega": 3889.6793529525776
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.1,
+    "k": -0.02,
+    "model_price": 269.9297340537314,
+    "tick_price": 269.95,
+    "iv_at_tick_price": 0.10000468443329942,
+    "rounding_iv_error": 4.684433299415036e-06,
+    "halftick_width": 1.1557357126643075e-05,
+    "linear_halftick_width": 1.1557357123011274e-05,
+    "vega": 4326.248593672641
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.1,
+    "k": -0.01,
+    "model_price": 362.10904568882324,
+    "tick_price": 362.1,
+    "iv_at_tick_price": 0.09999804231606842,
+    "rounding_iv_error": -1.957683931588794e-06,
+    "halftick_width": 1.0821092436899549e-05,
+    "linear_halftick_width": 1.0821092436536946e-05,
+    "vega": 4620.605571317105
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.1,
+    "k": 0.0,
+    "model_price": 473.98705059010354,
+    "tick_price": 474.0,
+    "iv_at_tick_price": 0.10000273257881168,
+    "rounding_iv_error": 2.7325788116705496e-06,
+    "halftick_width": 1.0550979402237926e-05,
+    "linear_halftick_width": 1.0550979403239932e-05,
+    "vega": 4738.896560128465
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.1,
+    "k": 0.01,
+    "model_price": 365.74830210068285,
+    "tick_price": 365.75,
+    "iv_at_tick_price": 0.10000036380588556,
+    "rounding_iv_error": 3.638058855559567e-07,
+    "halftick_width": 1.0713410835375137e-05,
+    "linear_halftick_width": 1.0713410834243335e-05,
+    "vega": 4667.047756647652
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.1,
+    "k": 0.02,
+    "model_price": 275.38267639468177,
+    "tick_price": 275.40000000000003,
+    "iv_at_tick_price": 0.10000392502864054,
+    "rounding_iv_error": 3.925028640536232e-06,
+    "halftick_width": 1.1328520022502175e-05,
+    "linear_halftick_width": 1.132852001992897e-05,
+    "vega": 4413.639196650641
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.1,
+    "k": 0.03,
+    "model_price": 202.0474998064301,
+    "tick_price": 202.05,
+    "iv_at_tick_price": 0.1000006237926177,
+    "rounding_iv_error": 6.237926176988484e-07,
+    "halftick_width": 1.2474872249756963e-05,
+    "linear_halftick_width": 1.2474872238997552e-05,
+    "vega": 4008.0570800312958
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.1,
+    "k": 0.05,
+    "model_price": 100.15393557549851,
+    "tick_price": 100.15,
+    "iv_at_tick_price": 0.09999865525547984,
+    "rounding_iv_error": -1.344744520168084e-06,
+    "halftick_width": 1.708458764912435e-05,
+    "linear_halftick_width": 1.7084587543635778e-05,
+    "vega": 2926.61440449147
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.15,
+    "k": -0.1,
+    "model_price": 70.42830903268327,
+    "tick_price": 70.45,
+    "iv_at_tick_price": 0.15001185370255582,
+    "rounding_iv_error": 1.1853702555825185e-05,
+    "halftick_width": 2.7322108741456574e-05,
+    "linear_halftick_width": 2.7322108292243608e-05,
+    "vega": 1830.0198310170067
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.15,
+    "k": -0.05,
+    "model_price": 260.57753781532665,
+    "tick_price": 260.6,
+    "iv_at_tick_price": 0.15000609039951968,
+    "rounding_iv_error": 6.090399519681489e-06,
+    "halftick_width": 1.3556882486442934e-05,
+    "linear_halftick_width": 1.355688247783347e-05,
+    "vega": 3688.163564282112
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.15,
+    "k": -0.03,
+    "model_price": 402.8006501933987,
+    "tick_price": 402.8,
+    "iv_at_tick_price": 0.14999984889696003,
+    "rounding_iv_error": -1.511030399692359e-07,
+    "halftick_width": 1.1619854390965134e-05,
+    "linear_halftick_width": 1.1619854389260833e-05,
+    "vega": 4302.9799105064885
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.15,
+    "k": -0.02,
+    "model_price": 492.1464632747902,
+    "tick_price": 492.15000000000003,
+    "iv_at_tick_price": 0.15000078179043294,
+    "rounding_iv_error": 7.817904329465719e-07,
+    "halftick_width": 1.1052459268051651e-05,
+    "linear_halftick_width": 1.1052459267486904e-05,
+    "vega": 4523.880051481877
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.15,
+    "k": -0.01,
+    "model_price": 594.6656739615937,
+    "tick_price": 594.65,
+    "iv_at_tick_price": 0.14999664452173964,
+    "rounding_iv_error": -3.3554782603584243e-06,
+    "halftick_width": 1.0703991026733695e-05,
+    "linear_halftick_width": 1.070399102642662e-05,
+    "vega": 4671.154887607545
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.15,
+    "k": 0.0,
+    "model_price": 710.8892865039907,
+    "tick_price": 710.9000000000001,
+    "iv_at_tick_price": 0.15000226162326344,
+    "rounding_iv_error": 2.261623263444257e-06,
+    "halftick_width": 1.0555045244914352e-05,
+    "linear_halftick_width": 1.055504524709581e-05,
+    "vega": 4737.071119023138
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.15,
+    "k": 0.01,
+    "model_price": 600.6421633441278,
+    "tick_price": 600.65,
+    "iv_at_tick_price": 0.15000166097601741,
+    "rounding_iv_error": 1.6609760174202126e-06,
+    "halftick_width": 1.0597478639601254e-05,
+    "linear_halftick_width": 1.0597478639454918e-05,
+    "vega": 4718.103399977389
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.15,
+    "k": 0.02,
+    "model_price": 502.08848132236926,
+    "tick_price": 502.1,
+    "iv_at_tick_price": 0.1500024957757949,
+    "rounding_iv_error": 2.495775794891797e-06,
+    "halftick_width": 1.083359715831067e-05,
+    "linear_halftick_width": 1.0833597157587492e-05,
+    "vega": 4615.272219622977
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.15,
+    "k": 0.03,
+    "model_price": 415.06775627120896,
+    "tick_price": 415.05,
+    "iv_at_tick_price": 0.1499959954430069,
+    "rounding_iv_error": -4.004556993092434e-06,
+    "halftick_width": 1.1276482388689058e-05,
+    "linear_halftick_width": 1.1276482386662812e-05,
+    "vega": 4434.006837020132
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.15,
+    "k": 0.05,
+    "model_price": 273.9376338700822,
+    "tick_price": 273.95,
+    "iv_at_tick_price": 0.15000318944235935,
+    "rounding_iv_error": 3.189442359358141e-06,
+    "halftick_width": 1.2895817551678013e-05,
+    "linear_halftick_width": 1.289581754516546e-05,
+    "vega": 3877.2260715447705
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.25,
+    "k": -0.1,
+    "model_price": 335.98511007406796,
+    "tick_price": 336.0,
+    "iv_at_tick_price": 0.2500045765143253,
+    "rounding_iv_error": 4.576514325282943e-06,
+    "halftick_width": 1.5367723920856058e-05,
+    "linear_halftick_width": 1.5367723918202266e-05,
+    "vega": 3253.5722444087905
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.25,
+    "k": -0.05,
+    "model_price": 664.2611884882399,
+    "tick_price": 664.25,
+    "iv_at_tick_price": 0.24999737045408219,
+    "rounding_iv_error": -2.629545917814946e-06,
+    "halftick_width": 1.175113228746305e-05,
+    "linear_halftick_width": 1.1751132286796724e-05,
+    "vega": 4254.909125325628
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.25,
+    "k": -0.03,
+    "model_price": 847.0817958728367,
+    "tick_price": 847.1,
+    "iv_at_tick_price": 0.25000402152713874,
+    "rounding_iv_error": 4.021527138742265e-06,
+    "halftick_width": 1.1045641839457776e-05,
+    "linear_halftick_width": 1.1045641838976246e-05,
+    "vega": 4526.672214154845
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.25,
+    "k": -0.02,
+    "model_price": 950.8541497293245,
+    "tick_price": 950.85,
+    "iv_at_tick_price": 0.24999910252072857,
+    "rounding_iv_error": -8.974792714278035e-07,
+    "halftick_width": 1.0813709000190297e-05,
+    "linear_halftick_width": 1.081370899970916e-05,
+    "vega": 4623.760450863323
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.25,
+    "k": -0.01,
+    "model_price": 1063.20384609338,
+    "tick_price": 1063.2,
+    "iv_at_tick_price": 0.24999918035489357,
+    "rounding_iv_error": -8.196451064257371e-07,
+    "halftick_width": 1.0655554195826422e-05,
+    "linear_halftick_width": 1.065555419609656e-05,
+    "vega": 4692.388502731887
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.25,
+    "k": 0.0,
+    "model_price": 1184.3288370653481,
+    "tick_price": 1184.3500000000001,
+    "iv_at_tick_price": 0.2500044730260087,
+    "rounding_iv_error": 4.473026008700032e-06,
+    "halftick_width": 1.0568066848626323e-05,
+    "linear_halftick_width": 1.0568066849128998e-05,
+    "vega": 4731.234265812855
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.25,
+    "k": 0.01,
+    "model_price": 1073.8892223911498,
+    "tick_price": 1073.9,
+    "iv_at_tick_price": 0.250002273974057,
+    "rounding_iv_error": 2.2739740569988065e-06,
+    "halftick_width": 1.0549529316422612e-05,
+    "linear_halftick_width": 1.0549529316223656e-05,
+    "vega": 4739.547945812825
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.25,
+    "k": 0.02,
+    "model_price": 970.0626777238595,
+    "tick_price": 970.0500000000001,
+    "iv_at_tick_price": 0.24999731242811343,
+    "rounding_iv_error": -2.6875718865670972e-06,
+    "halftick_width": 1.0599584892773128e-05,
+    "linear_halftick_width": 1.0599584892620988e-05,
+    "vega": 4717.165861354441
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.25,
+    "k": 0.03,
+    "model_price": 872.8792771866501,
+    "tick_price": 872.9000000000001,
+    "iv_at_tick_price": 0.2500044426387893,
+    "rounding_iv_error": 4.44263878929263e-06,
+    "halftick_width": 1.0719192803154698e-05,
+    "linear_halftick_width": 1.0719192802965406e-05,
+    "vega": 4664.530335359559
+   },
+   {
+    "T_days": 90.0,
+    "sigma": 0.25,
+    "k": 0.05,
+    "model_price": 698.318587902073,
+    "tick_price": 698.3000000000001,
+    "iv_at_tick_price": 0.24999584448158835,
+    "rounding_iv_error": -4.155518411652626e-06,
+    "halftick_width": 1.1178033609088311e-05,
+    "linear_halftick_width": 1.1178033608318946e-05,
+    "vega": 4473.058657006441
+   }
+  ],
+  "note": "synthetic, labelled: S=24000, r=6.5%, q=1.2%; OTM side; prices rounded to the 0.05 tick (floored at one tick)"
+ },
+ "performance": {
+  "n": 1000000,
+  "seconds": 1.597,
+  "per_second": 626233,
+  "converged": 1000000,
+  "brent": 0,
+  "max_abs_sigma_error": 5.786038315136466e-11,
+  "seed": 7,
+  "note": "OTM-side contracts, 1-60 days, sigma 8-60%, z ~ N(0, 1.2)"
+ },
+ "solver_constants": {
+  "SIGMA_MIN": 0.0001,
+  "SIGMA_MAX": 10.0,
+  "SIGMA0_FLOOR": 0.01,
+  "NEWTON_MAX_ITER": 50,
+  "BRENT_MAX_ITER": 200,
+  "PRICE_RTOL": 1e-10,
+  "PRICE_NOISE_ULPS": 64.0,
+  "SIGMA_TOL": 1e-10,
+  "BRENT_XTOL": 1e-13,
+  "IV_NUMERIC_RESOLUTION": 1e-06,
+  "_EPS": 2.220446049250313e-16
+ },
+ "runtime_seconds": 49.7
+}

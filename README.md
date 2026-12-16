@@ -2,10 +2,11 @@
 
 Research stack for NIFTY index options built on 1-minute historical data.
 
-> **Status: Phase 3 complete (European pricing models and analytical Greeks), on top of the data
-> phases (Phase 1 foundation, Phase 2a NSE expiry calendar, Phase 2b canonical Parquet stores).**
-> There is deliberately no implied-volatility solver, volatility surface or hedging logic yet. See
-> [PROJECT_STATUS.md](PROJECT_STATUS.md) for the full state and the next phase,
+> **Status: Phase 4 complete (historical rates, put-call-parity forwards, implied-volatility solver,
+> 40.5 M historical IVs, smile/skew/term-structure/surface analysis), on top of Phase 3 (European
+> pricing models and Greeks) and the data phases (1, 2a, 2b).** There is deliberately no hedging
+> logic yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the full state and the next phase,
+> [reports/implied_volatility_analysis.md](reports/implied_volatility_analysis.md) for Phase 4,
 > [reports/pricing_model_validation.md](reports/pricing_model_validation.md) for the pricing-model
 > validation and [reports/phase2b_dataset_profile.md](reports/phase2b_dataset_profile.md) for the data.
 
@@ -146,6 +147,46 @@ BSM PDE, the binomial-sum closed form and seeded statistical tests. Agreement of
 error under shared assumptions; it is not evidence that the model prices NIFTY options well. All
 experiment inputs (S = 24,000, r = 6.5%, q = 1.2%, volatilities) are synthetic and labelled.
 
+## Implied volatility (Phase 4)
+
+`src/iv/` recovers implied volatilities from minute closes with point-in-time inputs only:
+
+| module | contents |
+| --- | --- |
+| `rate_sources`, `rates` | RBI 91/182/364-day T-bill auction cut-offs (press-release archive; URL + SHA-256 per release; yield convention verified per row; attribution and terms in `data/reference/RATE_SOURCES.md`) -> continuously compounded zero curve used from the day after release; BIS policy rate as a labelled proxy |
+| `forwards` | put-call parity `F = K + (C - P)/D` from same-minute matched pairs, median of the 5 strikes nearest spot, **leave-one-strike-out** (no option prices itself), reliability by pair count and spread |
+| `solver` | vectorised Black-76 IV on `(F, D)` through the Phase-3 engine: Manaster-Koehler start, bracket-safeguarded Newton with analytical vega, Brent fallback, float64-noise convergence, explicit statuses (bounds, bracket, invalid, `vega_too_small`) |
+| `build` | IV for every `iv_candidate` row -> `data/derived/iv/<source>/trade_date=*/` (git-ignored, resumable, byte-reproducible, exact reconciliation), half-tick IV interval, `available_at_utc = label + 1 min` |
+| `validation`, `analysis`, `report` | synthetic solver validation; vendor comparison, smiles, skew, term structure, surface, robustness -> `reports/implied_volatility_analysis.{json,md}`, `reports/figures/iv/` |
+| `review`, `review_report` | pre-commit methodological review (holdout audit, delta conventions, carry, regimes, drift, butterflies, identifiability, vendor, skew robustness) -> `reports/iv_review.json`, `reports/implied_volatility_review.md` |
+| `delta` | forward-to-spot delta conversion (`D x (F/S) x delta_fwd`) |
+| `query` | one contract's minute IV history |
+
+```bash
+PYTHONPATH=src .venv/bin/python -m iv.rate_sources        # re-fetch RBI/BIS (rates are committed; --offline re-parses the cache)
+PYTHONPATH=src .venv/bin/python -m iv.validation          # synthetic validation (~50 s)
+PYTHONPATH=src .venv/bin/python -m iv.build senthil rahul # ~47 s wall with 8 workers, 2.09 GB
+PYTHONPATH=src .venv/bin/python -m iv.analysis            # ~55 s
+PYTHONPATH=src .venv/bin/python -m iv.review              # ~40 s, pre-commit review
+PYTHONPATH=src .venv/bin/python -m iv.report              # figures + both markdown reports
+PYTHONPATH=src .venv/bin/python -m iv.query rahul 2025-09-30 24800 CE --from 2025-09-22 --to 2025-09-30
+```
+
+Of 40,491,907 candidates, 37,593,857 IVs are reliable (numerically solved, identified to within 1 vol
+point by a half-tick price change, and not dominated by forward uncertainty); every exclusion has a
+reported status. Findings that survived the pre-commit review
+([reports/implied_volatility_review.md](reports/implied_volatility_review.md)): a persistent
+downside skew (25-delta risk reversal negative on 87-100% of days for 2-90 day maturities in both
+sources, robust to block length, reliability rule, synchronisation, liquidity and forward method);
+strongly convex expiry-day smiles; a front ATM term structure that is more inverted after
+high-volatility periods (robust in 2025-26, weaker in 2024). Rates barely matter once forwards are
+implied from parity (±100 bp moves IVs by ~0.002 vol points). Weakened or corrected: "upward
+term structure in calm regimes", the intraday-drift and expiry-day explanations, the butterfly
+"price floor" explanation, and vendor-value "errors" (see the review). Spot hedge ratio from the
+stored forward delta: `D x (F/S) x delta_fwd` (`iv.delta`). Phase 5 rules are frozen in
+[reports/phase5_protocol.md](reports/phase5_protocol.md); the holdout (>= 2026-04-01) is partially
+exposed (data-quality inspection only).
+
 ## Expiry calendar (Phase 2a)
 
 Expiries come only from NSE's own F&O UDiFF bhavcopies: 656 files + 308 official 404s cover every
@@ -171,5 +212,9 @@ exists anywhere.
   settlement methodology): the expiry-day 15:29 bar has T = 0 (4,320 `iv_candidate` rows across
   both stores, leaving 40,487,587 with T > 0) and has no implied volatility; nights and weekends
   count as volatility time.
-* No historical risk-free rates or dividend yields are in the repository yet; the pricing
-  experiments use labelled synthetic inputs only.
+* Rates are RBI T-bill auction cut-offs (flat below 91 days); there is no dividend-yield series:
+  carry comes from put-call-parity forwards on asynchronous minute closes, unvalidated without
+  futures. IVs use calendar time (ACT/365F), which produces a systematic intraday IV drift.
+* Vendor IVs (Rahul) follow an undocumented convention: from 2025-08 and again from 2025-12 they
+  imply an expiry instant shifted by a constant ~8.4 h and ~5.4 h (inferred, not confirmed); they
+  are compared with, never substituted for, recovered IVs.

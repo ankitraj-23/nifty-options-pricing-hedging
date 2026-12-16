@@ -7,19 +7,24 @@ Single source of truth for future sessions. Read this instead of relying on chat
   hedging-feasibility study; committed as `feat: build and validate canonical NIFTY options
   datasets`, not pushed), Phase 3 (European pricing models, analytical Greeks, numerical
   validation, independent review; committed as `feat: implement European option pricing, Greeks
-  and numerical validation`, not pushed).
-- **Reports:** `reports/pricing_model_validation.{json,md}` + `reports/figures/pricing/` (Phase 3,
+  and numerical validation`, not pushed), Phase 4 (historical rates, put-call parity forwards,
+  IV solver, historical IV partitions, smile/skew/term-structure/surface analysis, pre-commit
+  methodological review; committed as `feat: estimate historical implied volatility and analyse NIFTY
+  volatility surfaces`, not pushed).
+- **Reports:** `reports/implied_volatility_analysis.{json,md}`, `reports/implied_volatility_review.md` +
+  `reports/iv_review.json` (pre-commit review), `reports/phase5_protocol.md` (frozen), `reports/iv_solver_validation.json`
+  + `reports/figures/iv/` (Phase 4, §12), `reports/pricing_model_validation.{json,md}` + `reports/figures/pricing/` (Phase 3,
   §10), `reports/phase2b_dataset_profile.{json,md}` (all Phase-2b numbers below),
   `reports/expiry_calendar_audit.{json,md}`, `reports/data_foundation_audit.{json,md}`.
-- **Next phase:** Phase 4 (historical implied volatility), defined at the bottom of this file.
+- **Next phase:** Phase 5 (dynamic delta hedging), defined at the bottom of this file (§13).
 
 ---
 
 ## 1. Objective and ground rules
 
 NIFTY options pricing, implied volatility and dynamic delta hedging (15 / 30 / 60-minute and
-daily rebalancing) on 1-minute historical data. Pricing models and Greeks exist (Phase 3); no IV
-solver, volatility surface or hedging exists yet. Every phase leaves the repo resumable from this
+daily rebalancing) on 1-minute historical data. Pricing models and Greeks exist (Phase 3); the IV
+solver, historical IV partitions and surface analysis exist (Phase 4); no hedging exists yet. Every phase leaves the repo resumable from this
 file.
 
 ## 2. Data sources
@@ -29,7 +34,9 @@ file.
 | Rahul / Dhan (`rahultr1/nifty-options-weekly-1min-2025-01-01-to-2026-07-25`) | `data/raw/rahul/…zip` | 340 MB zip / 1.88 GB CSV | 2025-01-01 .. 2026-07-24 |
 | Senthil (`senthilkumarvaithi/historical-nifty-options-2024-all-expiries`) | `data/raw/senthil/…zip` | 426 MB zip / 2.72 GB | 2024 |
 
-SHA256 of both zips is identical before and after every build of this session.
+SHA256 of both zips is identical before and after every build of this session. Recorded 2026-12-16
+(Phase 4 commit): Rahul `05d6adb6cfa9d66433101930658b723fcf97f85b17357d2be16f331fca138626`, Senthil
+`14b8bbe6b04869ee12f029b71cb3e2aabb52ebf7cafdf92c023a9fad28b1ecef`.
 **Neither archive contains NIFTY futures**: Rahul is options only; Senthil has option files,
 12 NIFTY index (spot) minute files (volume always 0) and its own `expiry.csv`.
 
@@ -195,8 +202,9 @@ No futures exist; the hedge instrument is the index (spot).
    (Senthil 2,482 + Rahul 1,838 `iv_candidate` rows) and no IV. Rahul's 84 extra 15:30 bars on
    expiry days complete after the expiry instant and are refused by `bars_time_to_expiry`
    (all are outside the regular window, so no `iv_candidate` is affected).
-10. No historical risk-free rate or dividend-yield series is in the repository; Phase 3 used
-    labelled synthetic inputs only.
+10. Phase 3 used labelled synthetic rate/dividend inputs only. Phase 4 added historical RBI T-bill
+    rates (and a BIS policy-rate proxy); no dividend-yield series exists: carry comes from
+    put-call-parity forwards (§11).
 11. Published pricing references come from QuantLib's test suite at a pinned commit (cited there to
     Haug 1998); the book itself was not consulted. Two published entries (1.8734) are one unit high
     in their last digit, established by quadrature. An earlier draft used values recalled from
@@ -234,6 +242,18 @@ src/pricing/validation.py      bounds, parity, quadrature reference, finite-diff
 src/pricing/references.py      published QuantLib/Haug values with provenance
 src/pricing/experiments.py     numerical study -> reports/pricing_model_validation.json
 src/pricing/report.py          figures + reports/pricing_model_validation.md
+src/iv/rate_sources.py         RBI T-bill auction releases + BIS policy rate -> data/reference CSVs
+src/iv/rates.py                point-in-time T-bill zero curve, BIS proxy, shifted curves
+src/iv/forwards.py             put-call parity pairs, median forward, leave-one-strike-out
+src/iv/solver.py               vectorised safeguarded Newton + Brent IV on (F, D), statuses
+src/iv/build.py                historical IV partitions (resumable, reconciled) -> data/derived/iv
+src/iv/validation.py           synthetic solver validation -> reports/iv_solver_validation.json
+src/iv/analysis.py             forwards, tick, vendor, smile/skew, term structure, surface, robustness
+src/iv/report.py               figures + reports/implied_volatility_analysis.md
+src/iv/query.py                one contract's minute IV history
+src/iv/delta.py                forward -> spot delta (D x (F/S) x delta_fwd), implied yield
+src/iv/review.py               pre-commit review -> reports/iv_review.json
+src/iv/review_report.py        reports/implied_volatility_review.md
 ```
 
 ## 9. Reproduce
@@ -265,6 +285,14 @@ PYTHONPATH=src .venv/bin/python -m data.query rahul 2025-09-30 24800 CE --from 2
 PYTHONPATH=src .venv/bin/python -m pricing.experiments   # ~10 min with 12 workers
 PYTHONPATH=src .venv/bin/python -m pricing.experiments --only reproducibility,benchmarks,greek_review,price_precision,coverage,maturity_census,dataset,throughput,cv_bias
 PYTHONPATH=src .venv/bin/python -m pricing.report
+# Phase 4 (rates are committed; --offline re-parses the git-ignored RBI/BIS cache)
+PYTHONPATH=src .venv/bin/python -m iv.rate_sources             # fetch + parse RBI T-bills, BIS (~4 min, polite)
+PYTHONPATH=src .venv/bin/python -m iv.validation               # synthetic solver validation (~50 s)
+PYTHONPATH=src .venv/bin/python -m iv.build senthil rahul      # IV partitions (~47 s wall, 8 workers; resumable)
+PYTHONPATH=src .venv/bin/python -m iv.analysis                 # empirical analysis (~55 s)
+PYTHONPATH=src .venv/bin/python -m iv.review                   # pre-commit review (~40 s)
+PYTHONPATH=src .venv/bin/python -m iv.report                   # figures + markdown
+PYTHONPATH=src .venv/bin/python -m iv.query rahul 2025-09-30 24800 CE --from 2025-09-22 --to 2025-09-30
 ```
 
 Environment: project `.venv`, Python 3.14.10, pytest 9.2.0, pyarrow 26.0.1, numpy 2.5.5, scipy
@@ -321,12 +349,76 @@ e^{-qT} in delta, theta q-term sign, put rho, control-variate mean without q, an
 treated as i.i.d., pilot outside the budget, pilot coefficient ignored, CRR ignoring q, bar
 valued at its label) were each caught by the suite.
 
-## 11. Recommended Phase 4
+## 11. Phase 4 decisions and inputs
 
-Historical implied volatility on `iv_candidate` rows with the Phase-3 engine: bar t valued at
-t + 1 minute, maturity from `bars_time_to_expiry`; first obtain documented risk-free rate and
-dividend-yield inputs (or a put-call-parity-implied forward per expiry and minute) instead of
-assumptions; reject quotes outside `validation.price_bounds` and T = 0 bars before solving; report
-IV-solve failure rates by moneyness/DTE bucket; start with Senthil (full chains) and Rahul
-<= 1-day horizons. Hedging (Phase 5) must use prospective entries, report broken as well as
-complete paths, and quantify the survivorship bias of §6.
+* **Rates** (`src/iv/rates.py`, `data/reference/rbi_tbill_auctions.csv`, attribution/terms in
+  `data/reference/RATE_SOURCES.md`, provenance in `rate_sources_provenance.json`): RBI 91/182/364-day
+  T-bill cut-offs (139 "Full Auction Result" + 111 "Cut-off" releases, 2023-11 .. 2026-07; identical
+  wherever both exist; quoted yield `(100/P-1)·365/D` verified per row; converted to `ln(100/P)·365/D`).
+  Used from the day after release; per-tenor latest cut-off; linear in maturity, flat below 91 days;
+  > 30 days old = missing (max observed 22). Sep 2024 auctions cancelled (recorded). BIS policy rate =
+  labelled sensitivity proxy. Raw pages local only (`rate_cache/`, git-ignored).
+* **Forwards**: same-minute CE/PE pairs (both `iv_candidate`), median of 5 strikes nearest spot,
+  leave-one-strike-out per row, reliable if >= 2 pairs remain and spread <= 0.2%; no cross-minute fallback.
+* **Solver**: Black-76 on (F, D) via the Phase-3 engine; Manaster-Koehler start, bracket-safeguarded
+  Newton, Brent fallback, float64-noise convergence, explicit statuses, no clipping.
+* **Identifiability**: reliable = half-tick IV interval <= 1 vol pt **and** forward-induced IV
+  uncertainty `D|delta_fwd|dF/vega` <= 1 vol pt (`dF` = max(half pair range, 1 tick); added in the
+  review: `forward_sensitive` status).
+* **Output** `data/derived/iv/<source>/` (git-ignored, 2.1 GB): one row per `iv_candidate` row,
+  `available_at_utc = label + 1 min`, statuses, half-tick interval, `iv_fwd_uncertainty`, undiscounted
+  `delta_fwd`, vendor IV. Config digest `25ddfcd745ff1d52` (`iv-parquet-v2`);
+  partitions are reused only on a digest match.
+* **Holdout** >= 2026-04-01 (78 Rahul days): **partially exposed** (processed; data-quality inspection;
+  2 of 12 forward-threshold calibration days). No economic statistic uses it.
+
+## 12. Phase 4 results (`reports/implied_volatility_analysis.md`, `reports/implied_volatility_review.md`)
+
+| | Senthil | Rahul |
+| --- | --- | --- |
+| iv_candidate rows | 27,143,097 | 13,348,810 |
+| zero maturity / missing rate | 2,482 / 0 | 1,838 / 0 |
+| no forward / dispersed forward | 803,900 / 45,610 | 137,208 / 616 |
+| below lower bound / above upper | 392,689 / 0 | 83,954 / 0 |
+| outside bracket / not converged / vega_too_small | 2,615 / 0 / 9 | 3 / 0 / 22 |
+| Newton / Brent (solved) | 25,888,280 / 7,512 | 13,125,103 / 66 |
+| poorly identified / forward-sensitive | 791,295 / 314,507 | 81,903 / 239,399 |
+| **reliable** | **24,789,990** | **12,803,867** |
+
+Statuses reconcile exactly; Newton + Brent = reliable + poorly identified + forward-sensitive.
+
+* Synthetic validation (38,016 cases): every non-converged case explained (bound within float64 noise,
+  or vega too small); recovery error max 1.5e-7; 50-digit reference max 1.0e-7; ~0.6 M IVs/s.
+* Delta: `delta_fwd` is undiscounted; spot delta `D·(F/S)·delta_fwd` equals the Phase-3 BSM delta to
+  1e-14 (synthetic, carry -3.5%..8%) and to float32 precision on historical rows; finite differences agree.
+* Skew (strongest result): 25-delta RR negative on 87-100% of days for 2-90 d maturities, all 56
+  robustness CIs below zero; Senthil about -1.6..-2.4, Rahul -1.0..-1.2 vol pts (period/source not separable).
+* Term structure: with lagged (expanding-window) regimes the front is more inverted after high
+  volatility in Rahul (9/9 combinations significant) but only 3/12 in Senthil; "upward in calm regimes"
+  not established; Senthil's average inversion is a near-expiry effect.
+* Carry: Rahul BSM-equivalent yield about -2% (2-20 d, robust across strata/estimators): implied
+  financing above T-bills (INFERRED); Senthil ~0 by maturity but positive in 2024Q3 (dividend season).
+* Intraday drift: front ATM IV falls 09:30-10:00 -> 15:00-15:30 on ~81-84% of days (mean -7.7% / -6.4%);
+  a pure trading-time clock reverses it; the expiry-day collapse is not a clock effect (UNRESOLVED).
+* Butterflies: violation rates fall with leg volume and near-ATM restriction (to ~1% Rahul, ~5% Senthil
+  beyond rounding); the price-floor explanation was not supported; no arbitrage-free claim.
+* Vendor IV: percent units; constant expiry-instant offsets ~8.4 h (2025-08..11) and ~5.4 h
+  (2025-12..2026-06) at all maturities (INFERRED shifted expiry instant: 24:00 IST / 15:30 UTC).
+* Performance: build ~46 s wall (8 workers), peak worker RSS 0.75 GB; analysis ~56 s; review ~37 s.
+
+Validation state (2026-12-16, Phase 4 commit): `pytest` 916 passed (522 existing + 394 Phase 4, of which
+323 are parametrised delta cases), 0 failed, 0 skipped; reruns reuse all 632 partitions and a forced recompute is byte-identical; 12 injected bugs (7 before and 5 after the review: double/missing discount in spot delta, no
+forward-uncertainty rule, look-ahead regime terciles, calendar-day trading clock) were all caught;
+canonical stores and raw archives unmodified (no file newer than Phase 3; archive sizes match the
+build manifests; SHA-256 recorded in §2).
+
+Open issues: no futures/OIS to validate carry; sub-91-day rates flat; calendar vs trading clock;
+closes are not quotes; Rahul ATM±10 only; vendor methodology undocumented; holdout partially exposed;
+forward-uncertainty proxy is conservative and ad hoc.
+
+## 13. Phase 5 (dynamic delta hedging)
+
+Follow the frozen `reports/phase5_protocol.md`: reliable rows only, `available_at_utc <= t`, OTM-leg
+IV at the strike (age <= 15 min) else the contract's own, else skip; spot hedge ratio
+`D·(F/S)·delta_fwd`; index hedge; Phase-2b grids and prospective entries; broken paths reported;
+holdout evaluated once after development results are final.
