@@ -1,4 +1,4 @@
-"""Expiry-code resolution, fail-closed behaviour, and the Sep-2025 transition."""
+"""Expiry-code resolution, fail-closed behaviour, and the Sep-2025 realignment."""
 
 from __future__ import annotations
 
@@ -60,17 +60,25 @@ def test_insufficient_calendar_fails_closed(january_calendar):
 
 
 def test_trade_date_outside_coverage_fails_closed(repo_calendar):
-    """March 2025 is unverified; resolution must not jump the gap to July 2025."""
+    """Before the first official listing there is no coverage; never guess."""
+    first = repo_calendar.coverage_windows[0].start_date
+    assert first == date(2024, 1, 1)
     with pytest.raises(InsufficientCalendarError, match="outside every declared"):
-        repo_calendar.resolve_expiry_code(date(2025, 3, 3), 1)
-    assert repo_calendar.upcoming(date(2025, 3, 3))[0] == date(2025, 7, 24)
+        repo_calendar.resolve_expiry_code(date(2023, 12, 29), 1)
 
 
-def test_2026_trade_dates_are_unresolvable(repo_calendar):
-    """The Rahul archive runs into 2026 but no 2026 expiry has been verified."""
+def test_resolution_fails_closed_past_the_last_settled_expiry(repo_calendar):
+    """Coverage ends 2026-08-21: a code needing an unsettled expiry must raise."""
+    window = repo_calendar.coverage_windows[-1]
+    assert window.end_date == date(2026, 8, 21)
+    assert repo_calendar.resolve_expiry_code(date(2026, 8, 18), 1) == date(2026, 8, 18)
     with pytest.raises(InsufficientCalendarError):
-        repo_calendar.resolve_expiry_code(date(2026, 1, 6), 1)
-    assert repo_calendar.can_resolve(date(2026, 1, 6), 1) is False
+        repo_calendar.resolve_expiry_code(date(2026, 8, 20), 1)
+
+
+def test_2026_trade_dates_resolve_from_official_data(repo_calendar):
+    assert repo_calendar.resolve_expiry_code(date(2026, 1, 6), 1) == date(2026, 1, 6)
+    assert repo_calendar.resolve_expiry_code(date(2026, 7, 24), 1) == date(2026, 7, 28)
 
 
 def test_resolution_never_crosses_a_coverage_boundary():
@@ -113,48 +121,97 @@ def test_unverified_rows_are_never_served():
 # ------------------------------------------------- committed reference data
 
 
-def test_reference_calendar_only_holds_nse_verified_dates(repo_calendar):
-    assert len(repo_calendar.records) == 20
-    assert all(r.verified for r in repo_calendar.records)
-    assert {r.source for r in repo_calendar.records} == {"nse_contract_wise_price_volume"}
-    assert all(r.expiry_date.year == 2025 for r in repo_calendar.records)
+def test_reference_calendar_comes_only_from_official_bhavcopies(repo_calendar):
+    assert {r.source for r in repo_calendar.records} == {"nse_udiff_fo_bhavcopy"}
+    verified = repo_calendar.verified_expiries()
+    assert len(verified) == 138
+    assert verified[0] == date(2024, 1, 4) and verified[-1] == date(2026, 8, 18)
 
 
-def test_september_2025_transition_contains_overlapping_expiries(repo_calendar):
-    """Both 25-SEP and 30-SEP exist; no weekday rule can produce that pair."""
+def test_reference_csv_rows_carry_provenance():
+    import csv
+
+    with CALENDAR_CSV.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    dates = [r["expiry_date"] for r in rows]
+    assert len(dates) == len(set(dates)), "duplicate expiry rows"
+    for r in rows:
+        assert (r["verified"] == "true") == (r["status"] == "settled"), r
+        if r["status"] == "settled":
+            assert r["evidence_url"].startswith("https://nsearchives.nseindia.com/content/fo/")
+            assert len(r["evidence_sha256"]) == 64
+
+
+def test_september_2025_has_no_overlapping_expiries(repo_calendar):
+    """25-SEP-2025 was realigned to 30-SEP-2025 at 2025-07-31 EOD (NSE/FAOP/68747)."""
     verified = set(repo_calendar.verified_expiries())
-    assert date(2025, 9, 25) in verified
+    assert date(2025, 9, 25) not in verified
     assert date(2025, 9, 30) in verified
     september = sorted(d for d in verified if (d.year, d.month) == (2025, 9))
     assert september == [
         date(2025, 9, 2), date(2025, 9, 9), date(2025, 9, 16),
-        date(2025, 9, 23), date(2025, 9, 25), date(2025, 9, 30),
+        date(2025, 9, 23), date(2025, 9, 30),
     ]
-    # Thursday-only or Tuesday-only rules both fail on this month.
-    weekdays = {d.weekday() for d in september}
-    assert len(weekdays) > 1
+    phantom = next(r for r in repo_calendar.records if r.expiry_date == date(2025, 9, 25))
+    assert phantom.verified is False
+    assert "NSE/FAOP/68747" in phantom.notes
 
 
-def test_august_to_september_2025_transition_is_contiguous(repo_calendar):
-    """The Thu->Tue switch: August expiries are Thursdays, later ones are Tuesdays."""
+def test_historical_listing_window_of_25_sep_2025_is_preserved():
+    import csv
+
+    with CALENDAR_CSV.open(newline="", encoding="utf-8") as handle:
+        rows = {r["expiry_date"]: r for r in csv.DictReader(handle)}
+    assert rows["2025-09-25"]["status"] == "listed_then_migrated"
+    assert rows["2025-09-25"]["last_listed_on"] == "2025-07-31"
+    assert rows["2025-09-30"]["first_listed_on"] == "2025-08-01"
+
+
+def test_august_to_october_2025_expiries(repo_calendar):
+    """Thursdays to the end of August, then Tuesdays -- except a Monday 20-OCT."""
     verified = repo_calendar.verified_expiries()
     august = [d for d in verified if (d.year, d.month) == (2025, 8)]
     assert august == [date(2025, 8, 7), date(2025, 8, 14), date(2025, 8, 21), date(2025, 8, 28)]
-    assert {d.weekday() for d in august} == {3}  # Thursday
     october = [d for d in verified if (d.year, d.month) == (2025, 10)]
-    assert october == [date(2025, 10, 7), date(2025, 10, 14), date(2025, 10, 20)]
-    # Post-transition expiries are Tuesdays -- except 2025-10-20, a Monday. Even the
-    # "Tuesday after September" rule is wrong on verified data, so no weekday rule survives.
-    assert date(2025, 10, 20).weekday() == 0  # Monday
-    assert {d.weekday() for d in october} == {0, 1}
+    assert october == [date(2025, 10, 7), date(2025, 10, 14), date(2025, 10, 20), date(2025, 10, 28)]
     # 2025-08-28 -> 2025-09-02 is a 5-day gap, not the 7 a weekly rule would assume.
     assert (date(2025, 9, 2) - date(2025, 8, 28)).days == 5
 
 
-def test_resolution_walks_the_overlapping_pair_in_order(repo_calendar):
-    assert repo_calendar.resolve_expiry_code(date(2025, 9, 24), 1) == date(2025, 9, 25)
-    assert repo_calendar.resolve_expiry_code(date(2025, 9, 24), 2) == date(2025, 9, 30)
-    assert repo_calendar.resolve_expiry_code(date(2025, 9, 24), 3) == date(2025, 10, 7)
+def test_holiday_realigned_march_2026_expiry(repo_calendar):
+    """31-MAR-2026 is a holiday; NSE/FAOP/71876 moved the expiry to 30-MAR-2026."""
+    verified = set(repo_calendar.verified_expiries())
+    assert date(2026, 3, 30) in verified
+    assert date(2026, 3, 31) not in verified
+
+
+SEPTEMBER_2025 = {
+    date(2025, 9, 10): (date(2025, 9, 16), date(2025, 9, 23), date(2025, 9, 30)),
+    date(2025, 9, 17): (date(2025, 9, 23), date(2025, 9, 30), date(2025, 10, 7)),
+    date(2025, 9, 24): (date(2025, 9, 30), date(2025, 10, 7), date(2025, 10, 14)),
+    date(2025, 9, 25): (date(2025, 9, 30), date(2025, 10, 7), date(2025, 10, 14)),
+}
+
+
+@pytest.mark.parametrize("code", [1, 2, 3])
+@pytest.mark.parametrize("trade_date", sorted(SEPTEMBER_2025))
+def test_september_2025_regression_flat_calendar(repo_calendar, trade_date, code):
+    assert repo_calendar.resolve_expiry_code(trade_date, code) == SEPTEMBER_2025[trade_date][code - 1]
+
+
+@pytest.mark.parametrize("code", [1, 2, 3])
+@pytest.mark.parametrize("trade_date", sorted(SEPTEMBER_2025))
+def test_september_2025_regression_listed_calendar(trade_date, code):
+    from data.expiry_calendar import ListedExpiryCalendar
+
+    listed = ListedExpiryCalendar.from_csv(REPO_ROOT / "data/reference/nse_expiry_listings.csv")
+    assert listed.resolve_expiry_code(trade_date, code) == SEPTEMBER_2025[trade_date][code - 1]
+
+
+def test_september_2025_regression_matches_the_audit_constant():
+    from data.calendar_validation import SEPTEMBER_2025_REGRESSION
+
+    assert SEPTEMBER_2025_REGRESSION == SEPTEMBER_2025
 
 
 def test_coverage_windows_only_span_verified_ranges(repo_calendar):

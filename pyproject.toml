@@ -1,9 +1,16 @@
 [project]
 name = "nifty-options-hedging"
-version = "0.1.0"
-description = "NIFTY options pricing, implied volatility and dynamic delta hedging research stack (Phase 1: data foundation)"
+version = "0.2.0"
+description = "NIFTY options pricing, implied volatility and dynamic delta hedging research stack (data foundation + authoritative NSE expiry calendar)"
 requires-python = ">=3.11"
+# The data foundation and expiry calendar use the standard library only.
 dependencies = []
+
+[project.optional-dependencies]
+# Tested with Python 3.14.10, pytest 9.2.0.
+dev = ["pytest>=8"]
+# Parquet canonical store (next phase). Tested with pyarrow 26.0.1, numpy 2.5.5.
+store = ["pyarrow>=15", "numpy>=1.26"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

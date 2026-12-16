@@ -105,3 +105,97 @@ def repo_calendar() -> ExpiryCalendar:
         root / "data/reference/nifty_expiries.csv",
         root / "data/reference/nifty_expiry_coverage.csv",
     )
+
+
+# ---------------------------------------------------------------- Phase 2 ---
+
+UDIFF_HEADER = (
+    "TradDt,BizDt,Sgmt,Src,FinInstrmTp,FinInstrmId,ISIN,TckrSymb,SctySrs,XpryDt,"
+    "FininstrmActlXpryDt,StrkPric,OptnTp,FinInstrmNm,OpnPric,HghPric,LwPric,ClsPric,"
+    "LastPric,PrvsClsgPric,UndrlygPric,SttlmPric,OpnIntrst,ChngInOpnIntrst,TtlTradgVol,"
+    "TtlTrfVal,TtlNbOfTxsExctd,SsnId,NewBrdLotQty,Rmks,Rsvd1,Rsvd2,Rsvd3,Rsvd4"
+)
+
+
+def udiff_row(
+    trad_dt: str,
+    xpry_dt: str,
+    *,
+    symbol: str = "NIFTY",
+    instrument: str = "IDO",
+    strike: float = 23000.0,
+    option_type: str = "CE",
+    open_: float = 100.0,
+    high: float = 120.0,
+    low: float = 90.0,
+    close: float = 110.0,
+    open_interest: int = 5000,
+    volume: int = 1000,
+    actual_expiry: str | None = None,
+) -> str:
+    """One UDiFF F&O bhavcopy row in the real 34-column layout."""
+    actual = actual_expiry or xpry_dt
+    return (
+        f"{trad_dt},{trad_dt},FO,NSE,{instrument},1234,,{symbol},,{xpry_dt},{actual},"
+        f"{strike:.2f},{option_type},{symbol}TEST,{open_},{high},{low},{close},"
+        f"{close},{close},23000.0,{close},{open_interest},0,{volume},0.0,10,F1,75,,,,,"
+    )
+
+
+@pytest.fixture
+def make_udiff_zip(tmp_path: Path):
+    """Build a bhavcopy archive shaped exactly like NSE's, in memory or on disk."""
+
+    def _make(rows: list[str], *, trade_date: str = "2025-01-02", as_bytes: bool = True):
+        import io as _io
+
+        buffer = _io.BytesIO()
+        member = f"BhavCopy_NSE_FO_0_0_0_{trade_date.replace('-', '')}_F_0000.csv"
+        with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr(member, "\n".join([UDIFF_HEADER, *rows]) + "\n")
+        payload = buffer.getvalue()
+        if as_bytes:
+            return payload
+        path = tmp_path / f"{member}.zip"
+        path.write_bytes(payload)
+        return path
+
+    return _make
+
+
+@pytest.fixture
+def listed_calendar():
+    """A small :class:`ListedExpiryCalendar` covering the Sep-2025 transition."""
+    from data.expiry_calendar import ListedExpiryCalendar, TradeDateListing
+
+    return ListedExpiryCalendar(
+        [
+            TradeDateListing(
+                date(2025, 9, 23),
+                (date(2025, 9, 23), date(2025, 9, 30), date(2025, 10, 7), date(2025, 10, 14)),
+                (10, 20, 30, 40),
+            ),
+            TradeDateListing(
+                date(2025, 9, 24),
+                (date(2025, 9, 30), date(2025, 10, 7), date(2025, 10, 14)),
+                (20, 30, 40),
+            ),
+            TradeDateListing(
+                date(2025, 9, 25),
+                (date(2025, 9, 30), date(2025, 10, 7), date(2025, 10, 14)),
+                (20, 30, 40),
+            ),
+            TradeDateListing(date(2025, 9, 26), (date(2025, 9, 30), date(2025, 10, 7)), (20, 30)),
+        ]
+    )
+
+
+@pytest.fixture
+def udiff_rows() -> list[str]:
+    """A minimal but realistic NIFTY index-option day: 3 expiries, 4 contracts."""
+    return [
+        udiff_row("2025-01-02", "2025-01-02", strike=23000.0, option_type="CE"),
+        udiff_row("2025-01-02", "2025-01-02", strike=23000.0, option_type="PE"),
+        udiff_row("2025-01-02", "2025-01-09", strike=23000.0, option_type="CE"),
+        udiff_row("2025-01-02", "2025-01-16", strike=23000.0, option_type="CE"),
+    ]

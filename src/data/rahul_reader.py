@@ -234,3 +234,54 @@ class RahulReader:
                 source_file=self.member_name(),
             ),
         )
+
+
+# ---------------------------------------------------------------------------
+# Phase 2: cheap raw scans that do not build canonical bars
+# ---------------------------------------------------------------------------
+
+#: Column positions in ``EXPECTED_HEADER``; used by the fast raw scan below.
+COL_TIMESTAMP = EXPECTED_HEADER.index("timestamp")
+COL_EXPIRY_CODE = EXPECTED_HEADER.index("expiry_code")
+
+_IST_OFFSET_TD = None
+
+
+def scan_trade_date_codes(
+    zip_path: str | Path, *, member: str | None = None, progress: object = None
+) -> dict[date, set[int]]:
+    """Map every IST trade date in the archive to the ``expiry_code``\\ s present.
+
+    A single streamed pass with no canonical-bar construction: this is how the
+    build learns which (trade_date, expiry_code) pairs the calendar must be able
+    to answer *before* any processing starts, so the pipeline can fail closed up
+    front instead of half way through a 15.5M-row run.
+    """
+    from datetime import datetime, timedelta
+
+    ist_offset = timedelta(hours=5, minutes=30)
+    found: dict[date, set[int]] = {}
+    path = Path(zip_path)
+    with zipfile.ZipFile(path) as archive:
+        name = member or next(n for n in archive.namelist() if n.lower().endswith(".csv"))
+        with archive.open(name, "r") as raw:
+            text = io.TextIOWrapper(raw, encoding="utf-8", newline="")
+            header = tuple(h.strip() for h in text.readline().rstrip("\n").split(","))
+            if header != EXPECTED_HEADER:
+                raise SchemaError(f"{path}: unexpected header {header}")
+            rows = 0
+            for line in text:
+                fields = line.split(",", COL_EXPIRY_CODE + 1)
+                stamp = fields[COL_TIMESTAMP]
+                trade_date = (datetime.fromisoformat(stamp) + ist_offset).date()
+                code = int(fields[COL_EXPIRY_CODE])
+                bucket = found.get(trade_date)
+                if bucket is None:
+                    found[trade_date] = {code}
+                elif code not in bucket:
+                    bucket.add(code)
+                rows += 1
+                if progress is not None and rows % 2_000_000 == 0:
+                    progress(rows)
+    return dict(sorted(found.items()))
+

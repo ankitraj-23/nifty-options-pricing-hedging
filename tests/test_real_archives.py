@@ -103,10 +103,13 @@ def test_senthil_dataset_expiry_list_corroborates_the_verified_january_2025_date
 
 @senthil_only
 def test_reference_calendar_never_sources_rows_from_the_dataset(repo_calendar):
-    """Dataset-supplied expiries must not leak into the NSE-verified reference file."""
-    assert {r.source for r in repo_calendar.records} == {"nse_contract_wise_price_volume"}
+    """Every reference row comes from NSE; the dataset list is only a cross-check."""
+    assert {r.source for r in repo_calendar.records} == {"nse_udiff_fo_bhavcopy"}
     dataset_expiries = set(SenthilReader(SENTHIL_ZIP).read_dataset_expiry_list())
-    # The 2024 bulk of the dataset list is absent from the reference file entirely.
-    assert not {d for d in dataset_expiries if d.year == 2024} & set(
-        repo_calendar.verified_expiries()
-    )
+    reference = {r.expiry_date for r in repo_calendar.records}
+    # Each dataset expiry inside official coverage is independently known to NSE
+    # (settled, or listed-then-realigned like 2025-12-24); none was copied in.
+    covered = {d for d in dataset_expiries if d <= date(2026, 8, 21)}
+    assert covered <= reference
+    unsettled = covered - set(repo_calendar.verified_expiries())
+    assert unsettled == {date(2025, 12, 24)}

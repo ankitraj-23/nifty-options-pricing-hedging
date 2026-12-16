@@ -1,0 +1,5467 @@
+{
+  "generated_at_utc": "2026-12-16T10:16:22+00:00",
+  "rahul_trading_days": 387,
+  "provenance": {
+    "report_id": "NSE F&O UDiFF Common Bhavcopy Final",
+    "url_template": "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20240101_F_0000.csv.zip",
+    "requests_recorded": 964,
+    "by_status": {
+      "not_a_trading_day": 308,
+      "ok": 656
+    },
+    "calendar_dates_probed": 964,
+    "first_date_probed": "2024-01-01",
+    "last_date_probed": "2026-08-21",
+    "successful_retrievals": 656,
+    "ok_rows_missing_sha256": [],
+    "ok_rows_with_unexpected_parser_version": [],
+    "total_bytes_downloaded": 813675540,
+    "parser_version": "nse-udiff-fo-v1",
+    "passed": true
+  },
+  "verification": {
+    "present": true,
+    "dates_rechecked": 964,
+    "trading_days_rechecked": 656,
+    "sha256_identical": 656,
+    "listing_identical": 656,
+    "non_trading_days_reconfirmed": 308,
+    "first": "2024-01-01",
+    "last": "2026-08-21",
+    "verified_at_utc_range": [
+      "2026-12-16T09:24:29+00:00",
+      "2026-12-16T09:41:38+00:00"
+    ],
+    "failed_dates": [],
+    "passed": true
+  },
+  "structure": {
+    "trade_dates": 656,
+    "first_trade_date": "2024-01-01",
+    "last_trade_date": "2026-08-21",
+    "distinct_listed_expiries": 168,
+    "settled_expiries": 138,
+    "listed_never_settled": [
+      "2025-09-25",
+      "2025-12-24",
+      "2026-03-26",
+      "2026-03-31",
+      "2026-06-25"
+    ],
+    "duplicate_expiry_dates": 0,
+    "strictly_ordered": true,
+    "problems": [],
+    "passed": true
+  },
+  "reference_expiries": {
+    "rows": 168,
+    "by_status": {
+      "listed_beyond_coverage": 18,
+      "listed_then_migrated": 12,
+      "settled": 138
+    },
+    "verified_true": 138,
+    "duplicate_expiry_dates": [],
+    "verified_flag_conflicts": [],
+    "unverified_rows": [
+      {
+        "expiry_date": "2025-09-25",
+        "status": "listed_then_migrated",
+        "first_listed_on": "2024-09-27",
+        "last_listed_on": "2025-07-31",
+        "notes": "realigned to 2025-09-30 by NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2025-12-24",
+        "status": "listed_then_migrated",
+        "first_listed_on": "2024-01-01",
+        "last_listed_on": "2025-07-31",
+        "notes": "realigned to 2025-12-30 by NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2026-03-26",
+        "status": "listed_then_migrated",
+        "first_listed_on": "2025-03-28",
+        "last_listed_on": "2025-07-31",
+        "notes": "realigned to 2026-03-31 by NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2026-03-31",
+        "status": "listed_then_migrated",
+        "first_listed_on": "2025-08-01",
+        "last_listed_on": "2025-12-26",
+        "notes": "realigned to 2026-03-30 by NSE/FAOP/71876 (2025-12-18)"
+      },
+      {
+        "expiry_date": "2026-06-25",
+        "status": "listed_then_migrated",
+        "first_listed_on": "2024-01-01",
+        "last_listed_on": "2025-07-31",
+        "notes": "realigned to 2026-06-30 by NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2026-08-25",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2026-05-27",
+        "last_listed_on": "2026-08-21",
+        "notes": ""
+      },
+      {
+        "expiry_date": "2026-09-01",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2026-07-22",
+        "last_listed_on": "2026-08-21",
+        "notes": ""
+      },
+      {
+        "expiry_date": "2026-09-08",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2026-08-05",
+        "last_listed_on": "2026-08-21",
+        "notes": ""
+      },
+      {
+        "expiry_date": "2026-09-15",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2026-08-12",
+        "last_listed_on": "2026-08-21",
+        "notes": ""
+      },
+      {
+        "expiry_date": "2026-09-22",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2026-08-19",
+        "last_listed_on": "2026-08-21",
+        "notes": ""
+      },
+      {
+        "expiry_date": "2026-09-29",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2025-10-01",
+        "last_listed_on": "2026-08-21",
+        "notes": ""
+      },
+      {
+        "expiry_date": "2026-10-27",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2026-07-29",
+        "last_listed_on": "2026-08-21",
+        "notes": ""
+      },
+      {
+        "expiry_date": "2026-12-29",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2025-08-01",
+        "last_listed_on": "2026-08-21",
+        "notes": "replaces 2026-12-31 per NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2026-12-31",
+        "status": "listed_then_migrated",
+        "first_listed_on": "2024-01-01",
+        "last_listed_on": "2025-07-31",
+        "notes": "realigned to 2026-12-29 by NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2027-03-30",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2026-04-01",
+        "last_listed_on": "2026-08-21",
+        "notes": ""
+      },
+      {
+        "expiry_date": "2027-06-24",
+        "status": "listed_then_migrated",
+        "first_listed_on": "2024-01-01",
+        "last_listed_on": "2025-07-31",
+        "notes": "realigned to 2027-06-29 by NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2027-06-29",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2025-08-01",
+        "last_listed_on": "2026-08-21",
+        "notes": "replaces 2027-06-24 per NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2027-12-28",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2025-08-01",
+        "last_listed_on": "2026-08-21",
+        "notes": "replaces 2027-12-30 per NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2027-12-30",
+        "status": "listed_then_migrated",
+        "first_listed_on": "2024-01-01",
+        "last_listed_on": "2025-07-31",
+        "notes": "realigned to 2027-12-28 by NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2028-06-27",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2025-08-01",
+        "last_listed_on": "2026-08-21",
+        "notes": "replaces 2028-06-29 per NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2028-06-29",
+        "status": "listed_then_migrated",
+        "first_listed_on": "2024-01-01",
+        "last_listed_on": "2025-07-31",
+        "notes": "realigned to 2028-06-27 by NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2028-12-26",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2025-08-01",
+        "last_listed_on": "2026-08-21",
+        "notes": "replaces 2028-12-28 per NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2028-12-28",
+        "status": "listed_then_migrated",
+        "first_listed_on": "2024-01-01",
+        "last_listed_on": "2025-07-31",
+        "notes": "realigned to 2028-12-26 by NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2029-06-26",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2025-08-01",
+        "last_listed_on": "2026-08-21",
+        "notes": "replaces 2029-06-28 per NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2029-06-28",
+        "status": "listed_then_migrated",
+        "first_listed_on": "2024-06-28",
+        "last_listed_on": "2025-07-31",
+        "notes": "realigned to 2029-06-26 by NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2029-12-24",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2025-08-01",
+        "last_listed_on": "2026-08-21",
+        "notes": "replaces 2029-12-27 per NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2029-12-27",
+        "status": "listed_then_migrated",
+        "first_listed_on": "2024-12-27",
+        "last_listed_on": "2025-07-31",
+        "notes": "realigned to 2029-12-24 by NSE/FAOP/68747 (2025-06-25)"
+      },
+      {
+        "expiry_date": "2030-06-25",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2025-06-27",
+        "last_listed_on": "2026-08-21",
+        "notes": ""
+      },
+      {
+        "expiry_date": "2030-12-31",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2025-12-31",
+        "last_listed_on": "2026-08-21",
+        "notes": ""
+      },
+      {
+        "expiry_date": "2031-06-24",
+        "status": "listed_beyond_coverage",
+        "first_listed_on": "2026-07-01",
+        "last_listed_on": "2026-08-21",
+        "notes": ""
+      }
+    ],
+    "passed": true
+  },
+  "rahul_resolution": {
+    "rahul_trade_dates_total": 387,
+    "resolvable_code1": 387,
+    "resolvable_codes_1_2_3": 387,
+    "resolvable_pct": 100.0,
+    "resolution_failures": [],
+    "ordering_failures": [],
+    "passed": true,
+    "sample_resolutions": {
+      "2025-01-01": {
+        "1": "2025-01-02",
+        "2": "2025-01-09",
+        "3": "2025-01-16"
+      },
+      "2025-01-02": {
+        "1": "2025-01-02",
+        "2": "2025-01-09",
+        "3": "2025-01-16"
+      },
+      "2025-01-03": {
+        "1": "2025-01-09",
+        "2": "2025-01-16",
+        "3": "2025-01-23"
+      },
+      "2026-07-22": {
+        "1": "2026-07-28",
+        "2": "2026-08-04",
+        "3": "2026-08-11"
+      },
+      "2026-07-23": {
+        "1": "2026-07-28",
+        "2": "2026-08-04",
+        "3": "2026-08-11"
+      },
+      "2026-07-24": {
+        "1": "2026-07-28",
+        "2": "2026-08-04",
+        "3": "2026-08-11"
+      }
+    }
+  },
+  "transition": {
+    "manually_verified_dates_checked": 19,
+    "confirmed_by_official_data": [
+      "2025-01-02",
+      "2025-01-09",
+      "2025-01-16",
+      "2025-01-23",
+      "2025-01-30",
+      "2025-07-24",
+      "2025-07-31",
+      "2025-08-07",
+      "2025-08-14",
+      "2025-08-21",
+      "2025-08-28",
+      "2025-09-02",
+      "2025-09-09",
+      "2025-09-16",
+      "2025-09-23",
+      "2025-09-30",
+      "2025-10-07",
+      "2025-10-14",
+      "2025-10-20"
+    ],
+    "contradicted_by_official_data": [],
+    "monday_2025_10_20_is_a_settled_expiry": true,
+    "aug_28_to_sep_02_gap_days": 5,
+    "phase1_manual_2025_09_25": {
+      "settled": false,
+      "front_expiry_on_that_day": "2025-09-30",
+      "front_expiry_on_2025_09_24": "2025-09-30"
+    },
+    "expiry_weekdays_in_window": [
+      "Monday",
+      "Thursday",
+      "Tuesday"
+    ],
+    "passed": true
+  },
+  "september_2025": {
+    "old_2025_09_25_first_listed": "2024-09-27",
+    "old_2025_09_25_last_listed": "2025-07-31",
+    "new_2025_09_30_first_listed": "2025-08-01",
+    "new_2025_09_30_last_listed": "2025-09-30",
+    "old_2025_09_25_settled": false,
+    "new_2025_09_30_settled": true,
+    "listed_together_on_any_trade_date": false,
+    "contract_counts_at_handover": {
+      "2025-07-31": {
+        "2025-09-25": 198
+      },
+      "2025-08-01": {
+        "2025-09-30": 198
+      }
+    },
+    "expected": {
+      "2025-09-10": [
+        "2025-09-16",
+        "2025-09-23",
+        "2025-09-30"
+      ],
+      "2025-09-17": [
+        "2025-09-23",
+        "2025-09-30",
+        "2025-10-07"
+      ],
+      "2025-09-24": [
+        "2025-09-30",
+        "2025-10-07",
+        "2025-10-14"
+      ],
+      "2025-09-25": [
+        "2025-09-30",
+        "2025-10-07",
+        "2025-10-14"
+      ]
+    },
+    "resolutions": {
+      "listed": {
+        "2025-09-10": {
+          "codes_1_2_3": [
+            "2025-09-16",
+            "2025-09-23",
+            "2025-09-30"
+          ],
+          "matches_expected": true
+        },
+        "2025-09-17": {
+          "codes_1_2_3": [
+            "2025-09-23",
+            "2025-09-30",
+            "2025-10-07"
+          ],
+          "matches_expected": true
+        },
+        "2025-09-24": {
+          "codes_1_2_3": [
+            "2025-09-30",
+            "2025-10-07",
+            "2025-10-14"
+          ],
+          "matches_expected": true
+        },
+        "2025-09-25": {
+          "codes_1_2_3": [
+            "2025-09-30",
+            "2025-10-07",
+            "2025-10-14"
+          ],
+          "matches_expected": true
+        }
+      },
+      "flat_reference_csv": {
+        "2025-09-10": {
+          "codes_1_2_3": [
+            "2025-09-16",
+            "2025-09-23",
+            "2025-09-30"
+          ],
+          "matches_expected": true
+        },
+        "2025-09-17": {
+          "codes_1_2_3": [
+            "2025-09-23",
+            "2025-09-30",
+            "2025-10-07"
+          ],
+          "matches_expected": true
+        },
+        "2025-09-24": {
+          "codes_1_2_3": [
+            "2025-09-30",
+            "2025-10-07",
+            "2025-10-14"
+          ],
+          "matches_expected": true
+        },
+        "2025-09-25": {
+          "codes_1_2_3": [
+            "2025-09-30",
+            "2025-10-07",
+            "2025-10-14"
+          ],
+          "matches_expected": true
+        }
+      },
+      "phase1_manual": {
+        "2025-09-10": {
+          "codes_1_2_3": [
+            "2025-09-16",
+            "2025-09-23",
+            "2025-09-25"
+          ],
+          "matches_expected": false
+        },
+        "2025-09-17": {
+          "codes_1_2_3": [
+            "2025-09-23",
+            "2025-09-25",
+            "2025-09-30"
+          ],
+          "matches_expected": false
+        },
+        "2025-09-24": {
+          "codes_1_2_3": [
+            "2025-09-25",
+            "2025-09-30",
+            "2025-10-07"
+          ],
+          "matches_expected": false
+        },
+        "2025-09-25": {
+          "codes_1_2_3": [
+            "2025-09-25",
+            "2025-09-30",
+            "2025-10-07"
+          ],
+          "matches_expected": false
+        }
+      }
+    },
+    "passed": true
+  },
+  "realignments": {
+    "realignments_checked": 12,
+    "realignments_confirmed": 12,
+    "contract_counts_preserved": 12,
+    "details": [
+      {
+        "old_expiry": "2025-09-25",
+        "new_expiry": "2025-09-30",
+        "circular": "NSE/FAOP/68747",
+        "cutover_trade_date": "2025-07-31",
+        "next_trade_date": "2025-08-01",
+        "contracts_old_at_cutover": 198,
+        "contracts_new_next_day": 198,
+        "old_last_listed_on_cutover": true,
+        "new_listed_next_trade_date": true,
+        "old_absent_next_trade_date": true,
+        "old_never_settled": true,
+        "passed": true
+      },
+      {
+        "old_expiry": "2025-12-24",
+        "new_expiry": "2025-12-30",
+        "circular": "NSE/FAOP/68747",
+        "cutover_trade_date": "2025-07-31",
+        "next_trade_date": "2025-08-01",
+        "contracts_old_at_cutover": 36,
+        "contracts_new_next_day": 36,
+        "old_last_listed_on_cutover": true,
+        "new_listed_next_trade_date": true,
+        "old_absent_next_trade_date": true,
+        "old_never_settled": true,
+        "passed": true
+      },
+      {
+        "old_expiry": "2026-03-26",
+        "new_expiry": "2026-03-31",
+        "circular": "NSE/FAOP/68747",
+        "cutover_trade_date": "2025-07-31",
+        "next_trade_date": "2025-08-01",
+        "contracts_old_at_cutover": 24,
+        "contracts_new_next_day": 24,
+        "old_last_listed_on_cutover": true,
+        "new_listed_next_trade_date": true,
+        "old_absent_next_trade_date": true,
+        "old_never_settled": true,
+        "passed": true
+      },
+      {
+        "old_expiry": "2026-06-25",
+        "new_expiry": "2026-06-30",
+        "circular": "NSE/FAOP/68747",
+        "cutover_trade_date": "2025-07-31",
+        "next_trade_date": "2025-08-01",
+        "contracts_old_at_cutover": 33,
+        "contracts_new_next_day": 33,
+        "old_last_listed_on_cutover": true,
+        "new_listed_next_trade_date": true,
+        "old_absent_next_trade_date": true,
+        "old_never_settled": true,
+        "passed": true
+      },
+      {
+        "old_expiry": "2026-12-31",
+        "new_expiry": "2026-12-29",
+        "circular": "NSE/FAOP/68747",
+        "cutover_trade_date": "2025-07-31",
+        "next_trade_date": "2025-08-01",
+        "contracts_old_at_cutover": 34,
+        "contracts_new_next_day": 34,
+        "old_last_listed_on_cutover": true,
+        "new_listed_next_trade_date": true,
+        "old_absent_next_trade_date": true,
+        "old_never_settled": true,
+        "passed": true
+      },
+      {
+        "old_expiry": "2027-06-24",
+        "new_expiry": "2027-06-29",
+        "circular": "NSE/FAOP/68747",
+        "cutover_trade_date": "2025-07-31",
+        "next_trade_date": "2025-08-01",
+        "contracts_old_at_cutover": 27,
+        "contracts_new_next_day": 27,
+        "old_last_listed_on_cutover": true,
+        "new_listed_next_trade_date": true,
+        "old_absent_next_trade_date": true,
+        "old_never_settled": true,
+        "passed": true
+      },
+      {
+        "old_expiry": "2027-12-30",
+        "new_expiry": "2027-12-28",
+        "circular": "NSE/FAOP/68747",
+        "cutover_trade_date": "2025-07-31",
+        "next_trade_date": "2025-08-01",
+        "contracts_old_at_cutover": 28,
+        "contracts_new_next_day": 28,
+        "old_last_listed_on_cutover": true,
+        "new_listed_next_trade_date": true,
+        "old_absent_next_trade_date": true,
+        "old_never_settled": true,
+        "passed": true
+      },
+      {
+        "old_expiry": "2028-06-29",
+        "new_expiry": "2028-06-27",
+        "circular": "NSE/FAOP/68747",
+        "cutover_trade_date": "2025-07-31",
+        "next_trade_date": "2025-08-01",
+        "contracts_old_at_cutover": 24,
+        "contracts_new_next_day": 24,
+        "old_last_listed_on_cutover": true,
+        "new_listed_next_trade_date": true,
+        "old_absent_next_trade_date": true,
+        "old_never_settled": true,
+        "passed": true
+      },
+      {
+        "old_expiry": "2028-12-28",
+        "new_expiry": "2028-12-26",
+        "circular": "NSE/FAOP/68747",
+        "cutover_trade_date": "2025-07-31",
+        "next_trade_date": "2025-08-01",
+        "contracts_old_at_cutover": 25,
+        "contracts_new_next_day": 25,
+        "old_last_listed_on_cutover": true,
+        "new_listed_next_trade_date": true,
+        "old_absent_next_trade_date": true,
+        "old_never_settled": true,
+        "passed": true
+      },
+      {
+        "old_expiry": "2029-06-28",
+        "new_expiry": "2029-06-26",
+        "circular": "NSE/FAOP/68747",
+        "cutover_trade_date": "2025-07-31",
+        "next_trade_date": "2025-08-01",
+        "contracts_old_at_cutover": 24,
+        "contracts_new_next_day": 24,
+        "old_last_listed_on_cutover": true,
+        "new_listed_next_trade_date": true,
+        "old_absent_next_trade_date": true,
+        "old_never_settled": true,
+        "passed": true
+      },
+      {
+        "old_expiry": "2029-12-27",
+        "new_expiry": "2029-12-24",
+        "circular": "NSE/FAOP/68747",
+        "cutover_trade_date": "2025-07-31",
+        "next_trade_date": "2025-08-01",
+        "contracts_old_at_cutover": 24,
+        "contracts_new_next_day": 24,
+        "old_last_listed_on_cutover": true,
+        "new_listed_next_trade_date": true,
+        "old_absent_next_trade_date": true,
+        "old_never_settled": true,
+        "passed": true
+      },
+      {
+        "old_expiry": "2026-03-31",
+        "new_expiry": "2026-03-30",
+        "circular": "NSE/FAOP/71876",
+        "cutover_trade_date": "2025-12-26",
+        "next_trade_date": "2025-12-29",
+        "contracts_old_at_cutover": 26,
+        "contracts_new_next_day": 26,
+        "old_last_listed_on_cutover": true,
+        "new_listed_next_trade_date": true,
+        "old_absent_next_trade_date": true,
+        "old_never_settled": true,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "holidays": {
+    "ledger_range": "2024-01-01..2026-08-21",
+    "weekday_non_trading_days": 39,
+    "circular_holidays_in_range": 38,
+    "muhurat_sessions_in_range": [
+      "2024-11-01",
+      "2025-10-21"
+    ],
+    "muhurat_sessions_with_bhavcopy": [
+      "2024-11-01",
+      "2025-10-21"
+    ],
+    "weekday_404_explained_by_located_circular": 38,
+    "weekday_404_without_located_circular": [
+      "2024-01-22"
+    ],
+    "circular_holidays_with_a_bhavcopy": [],
+    "weekend_sessions_with_bhavcopy": [
+      "2024-01-20",
+      "2024-03-02",
+      "2024-05-18",
+      "2025-02-01",
+      "2026-02-01"
+    ],
+    "settled_expiries_on_holidays": [],
+    "rahul_trade_dates_on_non_trading_days": [],
+    "passed": true
+  },
+  "flat_vs_listed": {
+    "trade_dates": 387,
+    "trade_dates_code1_resolved": 387,
+    "trade_dates_all_three_resolved": 387,
+    "pairs_answered": 1161,
+    "pairs_agreeing_with_authoritative": 1161,
+    "disagreements": []
+  },
+  "phase1_vs_authoritative": {
+    "trade_dates": 387,
+    "trade_dates_code1_resolved": 82,
+    "trade_dates_all_three_resolved": 63,
+    "pairs_answered": 218,
+    "pairs_agreeing_with_authoritative": 197,
+    "disagreements": [
+      {
+        "trade_date": "2025-09-10",
+        "code": 3,
+        "other": "2025-09-25",
+        "authoritative": "2025-09-30"
+      },
+      {
+        "trade_date": "2025-09-11",
+        "code": 3,
+        "other": "2025-09-25",
+        "authoritative": "2025-09-30"
+      },
+      {
+        "trade_date": "2025-09-12",
+        "code": 3,
+        "other": "2025-09-25",
+        "authoritative": "2025-09-30"
+      },
+      {
+        "trade_date": "2025-09-15",
+        "code": 3,
+        "other": "2025-09-25",
+        "authoritative": "2025-09-30"
+      },
+      {
+        "trade_date": "2025-09-16",
+        "code": 3,
+        "other": "2025-09-25",
+        "authoritative": "2025-09-30"
+      },
+      {
+        "trade_date": "2025-09-17",
+        "code": 2,
+        "other": "2025-09-25",
+        "authoritative": "2025-09-30"
+      },
+      {
+        "trade_date": "2025-09-17",
+        "code": 3,
+        "other": "2025-09-30",
+        "authoritative": "2025-10-07"
+      },
+      {
+        "trade_date": "2025-09-18",
+        "code": 2,
+        "other": "2025-09-25",
+        "authoritative": "2025-09-30"
+      },
+      {
+        "trade_date": "2025-09-18",
+        "code": 3,
+        "other": "2025-09-30",
+        "authoritative": "2025-10-07"
+      },
+      {
+        "trade_date": "2025-09-19",
+        "code": 2,
+        "other": "2025-09-25",
+        "authoritative": "2025-09-30"
+      },
+      {
+        "trade_date": "2025-09-19",
+        "code": 3,
+        "other": "2025-09-30",
+        "authoritative": "2025-10-07"
+      },
+      {
+        "trade_date": "2025-09-22",
+        "code": 2,
+        "other": "2025-09-25",
+        "authoritative": "2025-09-30"
+      },
+      {
+        "trade_date": "2025-09-22",
+        "code": 3,
+        "other": "2025-09-30",
+        "authoritative": "2025-10-07"
+      },
+      {
+        "trade_date": "2025-09-23",
+        "code": 2,
+        "other": "2025-09-25",
+        "authoritative": "2025-09-30"
+      },
+      {
+        "trade_date": "2025-09-23",
+        "code": 3,
+        "other": "2025-09-30",
+        "authoritative": "2025-10-07"
+      },
+      {
+        "trade_date": "2025-09-24",
+        "code": 1,
+        "other": "2025-09-25",
+        "authoritative": "2025-09-30"
+      },
+      {
+        "trade_date": "2025-09-24",
+        "code": 2,
+        "other": "2025-09-30",
+        "authoritative": "2025-10-07"
+      },
+      {
+        "trade_date": "2025-09-24",
+        "code": 3,
+        "other": "2025-10-07",
+        "authoritative": "2025-10-14"
+      },
+      {
+        "trade_date": "2025-09-25",
+        "code": 1,
+        "other": "2025-09-25",
+        "authoritative": "2025-09-30"
+      },
+      {
+        "trade_date": "2025-09-25",
+        "code": 2,
+        "other": "2025-09-30",
+        "authoritative": "2025-10-07"
+      },
+      {
+        "trade_date": "2025-09-25",
+        "code": 3,
+        "other": "2025-10-07",
+        "authoritative": "2025-10-14"
+      }
+    ]
+  },
+  "coverage": {
+    "before": {
+      "1": 82,
+      "2": 73,
+      "3": 63,
+      "all_three": 63
+    },
+    "after": {
+      "1": 387,
+      "2": 387,
+      "3": 387,
+      "all_three": 387
+    }
+  },
+  "observations": {
+    "before": {
+      "rows_total": 15504535,
+      "rows_resolved": 3320270,
+      "rows_unresolved": 12184265,
+      "resolved_pct": 21.4148,
+      "resolved_by_code": {
+        "1": 1291509,
+        "2": 1148717,
+        "3": 880044
+      },
+      "unresolved_by_code": {
+        "1": 4792282,
+        "2": 3993414,
+        "3": 3398569
+      },
+      "unresolved_trade_dates": 324,
+      "unresolved_dates_sample": {
+        "2025-01-17": [
+          3
+        ],
+        "2025-01-20": [
+          3
+        ],
+        "2025-01-21": [
+          3
+        ],
+        "2025-01-22": [
+          3
+        ],
+        "2025-01-23": [
+          3
+        ],
+        "2025-01-24": [
+          2,
+          3
+        ],
+        "2025-01-27": [
+          2,
+          3
+        ],
+        "2025-01-28": [
+          2,
+          3
+        ],
+        "2025-01-29": [
+          2,
+          3
+        ],
+        "2025-01-30": [
+          2,
+          3
+        ]
+      }
+    },
+    "after": {
+      "rows_total": 15504535,
+      "rows_resolved": 15504535,
+      "rows_unresolved": 0,
+      "resolved_pct": 100.0,
+      "resolved_by_code": {
+        "1": 6083791,
+        "2": 5142131,
+        "3": 4278613
+      },
+      "unresolved_by_code": {
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "unresolved_trade_dates": 0,
+      "unresolved_dates_sample": {}
+    }
+  },
+  "straddle_ordering": {
+    "probes": 691,
+    "monotone_with_expiry_code": 691,
+    "supplied_phase1_values_reproduced": 12,
+    "supplied_phase1_values_total": 12,
+    "passed": true
+  },
+  "expiry_behaviour": {
+    "trade_dates_with_straddles": 387,
+    "straddle_probes": 690,
+    "monotone_code1_lt_code2_lt_code3": 690,
+    "atm_ce_pe_strike_mismatches": 2,
+    "code1_close_straddle_median_by_dte": {
+      "0": 24.05,
+      "1": 140.35,
+      "2": 196.65,
+      "3": 246.5,
+      "4": 204.3,
+      "5": 258.7,
+      "6": 303.7,
+      "7": 262.0
+    },
+    "code1_close_straddle_days_by_dte": {
+      "0": 82,
+      "1": 75,
+      "2": 35,
+      "3": 34,
+      "4": 43,
+      "5": 46,
+      "6": 70,
+      "7": 1
+    },
+    "dte0_median_below_every_other_dte_median": true,
+    "expiry_day_close_over_open_median": 0.1636,
+    "non_expiry_day_close_over_open_median": 0.8662,
+    "expiry_days": 82
+  },
+  "rollover": {
+    "consecutive_day_pairs": 386,
+    "code_transitions": 1158,
+    "outcomes": {
+      "agree": 1107,
+      "agree_weak": 9,
+      "insufficient_overlap": 42
+    },
+    "expiry_shift_days": 82,
+    "expiry_shift_days_with_disagreement": 0,
+    "median_overnight_price_gap_same_contract": 0.1001,
+    "median_overnight_price_gap_other_code": 0.5168,
+    "disagreements": [],
+    "weak_agreements": [
+      {
+        "from": "2025-10-17",
+        "to": "2025-10-20",
+        "code": 1,
+        "predicted_previous_code": 1,
+        "oi_continuity_by_previous_code": {
+          "1": 0.4118,
+          "2": 0.0,
+          "3": 0.0
+        }
+      },
+      {
+        "from": "2025-12-09",
+        "to": "2025-12-10",
+        "code": 1,
+        "predicted_previous_code": 2,
+        "oi_continuity_by_previous_code": {
+          "1": 0.0244,
+          "2": 0.3571,
+          "3": 0.0
+        }
+      },
+      {
+        "from": "2026-01-06",
+        "to": "2026-01-07",
+        "code": 1,
+        "predicted_previous_code": 2,
+        "oi_continuity_by_previous_code": {
+          "1": 0.125,
+          "2": 0.4286,
+          "3": 0.0
+        }
+      },
+      {
+        "from": "2026-01-13",
+        "to": "2026-01-14",
+        "code": 1,
+        "predicted_previous_code": 2,
+        "oi_continuity_by_previous_code": {
+          "1": 0.075,
+          "2": 0.3571,
+          "3": 0.075
+        }
+      },
+      {
+        "from": "2026-02-03",
+        "to": "2026-02-04",
+        "code": 1,
+        "predicted_previous_code": 2,
+        "oi_continuity_by_previous_code": {
+          "1": 0.05,
+          "2": 0.3571,
+          "3": 0.0
+        }
+      },
+      {
+        "from": "2026-03-05",
+        "to": "2026-03-06",
+        "code": 2,
+        "predicted_previous_code": 2,
+        "oi_continuity_by_previous_code": {
+          "1": 0.0,
+          "2": 0.25,
+          "3": 0.0
+        }
+      },
+      {
+        "from": "2026-03-10",
+        "to": "2026-03-11",
+        "code": 1,
+        "predicted_previous_code": 2,
+        "oi_continuity_by_previous_code": {
+          "1": 0.0513,
+          "2": 0.1429,
+          "3": 0.0
+        }
+      },
+      {
+        "from": "2026-04-01",
+        "to": "2026-04-02",
+        "code": 1,
+        "predicted_previous_code": 1,
+        "oi_continuity_by_previous_code": {
+          "1": 0.4545,
+          "2": 0.0
+        }
+      },
+      {
+        "from": "2026-05-12",
+        "to": "2026-05-13",
+        "code": 1,
+        "predicted_previous_code": 2,
+        "oi_continuity_by_previous_code": {
+          "1": 0.0476,
+          "2": 0.2143,
+          "3": 0.0476
+        }
+      }
+    ],
+    "insufficient_overlap": [
+      "2025-04-04->2025-04-07 code 2",
+      "2025-04-04->2025-04-07 code 3",
+      "2025-04-30->2025-05-02 code 3",
+      "2025-10-20->2025-10-21 code 1",
+      "2025-10-20->2025-10-21 code 2",
+      "2025-10-20->2025-10-21 code 3",
+      "2026-02-02->2026-02-03 code 2",
+      "2026-02-02->2026-02-03 code 3",
+      "2026-02-27->2026-03-02 code 2 (predicted code unscored)",
+      "2026-02-27->2026-03-02 code 3 (predicted code unscored)",
+      "2026-03-02->2026-03-04 code 2 (predicted code unscored)",
+      "2026-03-06->2026-03-09 code 2 (predicted code unscored)",
+      "2026-03-06->2026-03-09 code 3",
+      "2026-03-09->2026-03-10 code 3 (predicted code unscored)",
+      "2026-03-11->2026-03-12 code 2 (predicted code unscored)",
+      "2026-03-18->2026-03-19 code 3 (predicted code unscored)",
+      "2026-03-20->2026-03-23 code 3 (predicted code unscored)",
+      "2026-03-23->2026-03-24 code 3 (predicted code unscored)",
+      "2026-03-25->2026-03-27 code 1",
+      "2026-03-25->2026-03-27 code 2",
+      "2026-03-25->2026-03-27 code 3",
+      "2026-03-27->2026-03-30 code 3 (predicted code unscored)",
+      "2026-03-30->2026-04-01 code 2 (predicted code unscored)",
+      "2026-03-30->2026-04-01 code 3",
+      "2026-04-01->2026-04-02 code 2 (predicted code unscored)",
+      "2026-04-01->2026-04-02 code 3",
+      "2026-04-06->2026-04-07 code 3 (predicted code unscored)",
+      "2026-04-07->2026-04-08 code 1 (predicted code unscored)",
+      "2026-04-07->2026-04-08 code 2",
+      "2026-04-10->2026-04-13 code 2 (predicted code unscored)",
+      "2026-04-28->2026-04-29 code 3",
+      "2026-05-08->2026-05-11 code 2 (predicted code unscored)",
+      "2026-05-15->2026-05-18 code 3 (predicted code unscored)",
+      "2026-05-20->2026-05-21 code 3 (predicted code unscored)",
+      "2026-06-05->2026-06-08 code 2 (predicted code unscored)",
+      "2026-06-05->2026-06-08 code 3 (predicted code unscored)",
+      "2026-06-11->2026-06-12 code 2 (predicted code unscored)",
+      "2026-06-12->2026-06-15 code 2 (predicted code unscored)",
+      "2026-06-18->2026-06-19 code 3 (predicted code unscored)",
+      "2026-07-17->2026-07-20 code 1",
+      "2026-07-17->2026-07-20 code 2",
+      "2026-07-17->2026-07-20 code 3"
+    ],
+    "passed": true
+  },
+  "official_containment": {
+    "probes": 1161,
+    "trade_dates": 387,
+    "contract_fragments_scored": 53876,
+    "argmax_matches_resolved_expiry": 1161,
+    "oi_argmax_matches_resolved_expiry": 1161,
+    "both_fingerprints_match": 1161,
+    "min_rate_required": 0.6,
+    "candidate_ranks_tested": 6,
+    "range_rate_resolved_quantiles": {
+      "min": 1.0,
+      "p05": 1.0,
+      "median": 1.0,
+      "max": 1.0
+    },
+    "range_rate_best_other_quantiles": {
+      "min": 0.0,
+      "p05": 0.0,
+      "median": 0.0741,
+      "max": 0.8636
+    },
+    "eod_oi_rate_resolved_quantiles": {
+      "min": 0.5,
+      "p05": 0.7857,
+      "median": 0.9762,
+      "max": 1.0
+    },
+    "eod_oi_rate_best_other_quantiles": {
+      "min": 0.0,
+      "p05": 0.0,
+      "median": 0.0476,
+      "max": 0.4286
+    },
+    "traded_fragments_scored_resolved": 51631,
+    "stale_only_fragments_resolved": 478,
+    "stale_only_outside_official_range": 385,
+    "fragments_on_untraded_official_contracts": 229,
+    "official_downloads": 0,
+    "official_sha256_mismatches": [],
+    "disagreements": [],
+    "detail_results": [
+      {
+        "trade_date": "2025-01-02",
+        "expiry_code": 1,
+        "resolved_expiry": "2025-01-02",
+        "rahul_contracts": 60,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0,
+        "eod_oi_rate_resolved": 1.0,
+        "eod_oi_rate_best_other": 0.0588,
+        "argmax_expiry": "2025-01-02",
+        "oi_argmax_expiry": "2025-01-02",
+        "traded_fragments_resolved": 60,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-01-02",
+            "contracts_matched": 60,
+            "inside_official_range": 60,
+            "rate": 1.0,
+            "eod_oi_eligible": 17,
+            "eod_oi_within_tolerance": 17,
+            "eod_oi_rate": 1.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-01-09",
+            "contracts_matched": 60,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 17,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-01-16",
+            "contracts_matched": 56,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 17,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 4,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-01-23",
+            "contracts_matched": 42,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 17,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 18,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-01-30",
+            "contracts_matched": 60,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 17,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.0588,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-02-27",
+            "contracts_matched": 52,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 17,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.0588,
+            "official_untraded": 8,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-01-02",
+        "expiry_code": 2,
+        "resolved_expiry": "2025-01-09",
+        "rahul_contracts": 60,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.2712,
+        "eod_oi_rate_resolved": 1.0,
+        "eod_oi_rate_best_other": 0.05,
+        "argmax_expiry": "2025-01-09",
+        "oi_argmax_expiry": "2025-01-09",
+        "traded_fragments_resolved": 59,
+        "stale_only_resolved": 1,
+        "stale_outside_range_resolved": 1,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-01-02",
+            "contracts_matched": 59,
+            "inside_official_range": 16,
+            "rate": 0.2712,
+            "eod_oi_eligible": 20,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.05,
+            "official_untraded": 0,
+            "stale_only": 1,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-01-09",
+            "contracts_matched": 59,
+            "inside_official_range": 59,
+            "rate": 1.0,
+            "eod_oi_eligible": 20,
+            "eod_oi_within_tolerance": 20,
+            "eod_oi_rate": 1.0,
+            "official_untraded": 0,
+            "stale_only": 1,
+            "stale_outside_range": 1
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-01-16",
+            "contracts_matched": 55,
+            "inside_official_range": 6,
+            "rate": 0.1091,
+            "eod_oi_eligible": 20,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 4,
+            "stale_only": 1,
+            "stale_outside_range": 1
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-01-23",
+            "contracts_matched": 42,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 20,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 18,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-01-30",
+            "contracts_matched": 59,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 20,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 1,
+            "stale_outside_range": 1
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-02-27",
+            "contracts_matched": 52,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 20,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 8,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-01-02",
+        "expiry_code": 3,
+        "resolved_expiry": "2025-01-16",
+        "rahul_contracts": 53,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.2642,
+        "eod_oi_rate_resolved": 0.9231,
+        "eod_oi_rate_best_other": 0.0385,
+        "argmax_expiry": "2025-01-16",
+        "oi_argmax_expiry": "2025-01-16",
+        "traded_fragments_resolved": 53,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-01-02",
+            "contracts_matched": 53,
+            "inside_official_range": 12,
+            "rate": 0.2264,
+            "eod_oi_eligible": 26,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-01-09",
+            "contracts_matched": 53,
+            "inside_official_range": 14,
+            "rate": 0.2642,
+            "eod_oi_eligible": 26,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-01-16",
+            "contracts_matched": 53,
+            "inside_official_range": 53,
+            "rate": 1.0,
+            "eod_oi_eligible": 26,
+            "eod_oi_within_tolerance": 24,
+            "eod_oi_rate": 0.9231,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-01-23",
+            "contracts_matched": 42,
+            "inside_official_range": 7,
+            "rate": 0.1667,
+            "eod_oi_eligible": 26,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 11,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-01-30",
+            "contracts_matched": 53,
+            "inside_official_range": 3,
+            "rate": 0.0566,
+            "eod_oi_eligible": 26,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-02-27",
+            "contracts_matched": 49,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 26,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.0385,
+            "official_untraded": 4,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-08-26",
+        "expiry_code": 1,
+        "resolved_expiry": "2025-08-28",
+        "rahul_contracts": 50,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0208,
+        "eod_oi_rate_resolved": 0.8571,
+        "eod_oi_rate_best_other": 0.0238,
+        "argmax_expiry": "2025-08-28",
+        "oi_argmax_expiry": "2025-08-28",
+        "traded_fragments_resolved": 50,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-08-28",
+            "contracts_matched": 50,
+            "inside_official_range": 50,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 36,
+            "eod_oi_rate": 0.8571,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-02",
+            "contracts_matched": 50,
+            "inside_official_range": 1,
+            "rate": 0.02,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-09",
+            "contracts_matched": 48,
+            "inside_official_range": 1,
+            "rate": 0.0208,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 2,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 37,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 13,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 27,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 23,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 49,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.0238,
+            "official_untraded": 1,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-08-26",
+        "expiry_code": 2,
+        "resolved_expiry": "2025-09-02",
+        "rahul_contracts": 50,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.24,
+        "eod_oi_rate_resolved": 1.0,
+        "eod_oi_rate_best_other": 0.0238,
+        "argmax_expiry": "2025-09-02",
+        "oi_argmax_expiry": "2025-09-02",
+        "traded_fragments_resolved": 50,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-08-28",
+            "contracts_matched": 50,
+            "inside_official_range": 12,
+            "rate": 0.24,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-02",
+            "contracts_matched": 50,
+            "inside_official_range": 50,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 42,
+            "eod_oi_rate": 1.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-09",
+            "contracts_matched": 48,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 2,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 37,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 13,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 27,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 23,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 49,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.0238,
+            "official_untraded": 1,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-08-26",
+        "expiry_code": 3,
+        "resolved_expiry": "2025-09-09",
+        "rahul_contracts": 62,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.1458,
+        "eod_oi_rate_resolved": 0.9,
+        "eod_oi_rate_best_other": 0.05,
+        "argmax_expiry": "2025-09-09",
+        "oi_argmax_expiry": "2025-09-09",
+        "traded_fragments_resolved": 48,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 2,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-08-28",
+            "contracts_matched": 48,
+            "inside_official_range": 7,
+            "rate": 0.1458,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 2,
+            "stale_outside_range": 1
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-02",
+            "contracts_matched": 48,
+            "inside_official_range": 6,
+            "rate": 0.125,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 2,
+            "stale_outside_range": 1
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-09",
+            "contracts_matched": 48,
+            "inside_official_range": 48,
+            "rate": 1.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 36,
+            "eod_oi_rate": 0.9,
+            "official_untraded": 2,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 35,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 13,
+            "stale_only": 2,
+            "stale_outside_range": 2
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 27,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 23,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 47,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 2,
+            "eod_oi_rate": 0.05,
+            "official_untraded": 1,
+            "stale_only": 2,
+            "stale_outside_range": 2
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-08-28",
+        "expiry_code": 1,
+        "resolved_expiry": "2025-08-28",
+        "rahul_contracts": 50,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.06,
+        "eod_oi_rate_resolved": 0.7143,
+        "eod_oi_rate_best_other": 0.0476,
+        "argmax_expiry": "2025-08-28",
+        "oi_argmax_expiry": "2025-08-28",
+        "traded_fragments_resolved": 50,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-08-28",
+            "contracts_matched": 50,
+            "inside_official_range": 50,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 30,
+            "eod_oi_rate": 0.7143,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-02",
+            "contracts_matched": 50,
+            "inside_official_range": 3,
+            "rate": 0.06,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 2,
+            "eod_oi_rate": 0.0476,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-09",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 46,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 4,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 33,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 17,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 2,
+            "eod_oi_rate": 0.0476,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-08-28",
+        "expiry_code": 2,
+        "resolved_expiry": "2025-09-02",
+        "rahul_contracts": 50,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.2,
+        "eod_oi_rate_resolved": 0.9762,
+        "eod_oi_rate_best_other": 0.0476,
+        "argmax_expiry": "2025-09-02",
+        "oi_argmax_expiry": "2025-09-02",
+        "traded_fragments_resolved": 50,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-08-28",
+            "contracts_matched": 50,
+            "inside_official_range": 10,
+            "rate": 0.2,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 2,
+            "eod_oi_rate": 0.0476,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-02",
+            "contracts_matched": 50,
+            "inside_official_range": 50,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 41,
+            "eod_oi_rate": 0.9762,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-09",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 46,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 4,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 33,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 17,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 2,
+            "eod_oi_rate": 0.0476,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-08-28",
+        "expiry_code": 3,
+        "resolved_expiry": "2025-09-09",
+        "rahul_contracts": 50,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.2,
+        "eod_oi_rate_resolved": 0.9524,
+        "eod_oi_rate_best_other": 0.0714,
+        "argmax_expiry": "2025-09-09",
+        "oi_argmax_expiry": "2025-09-09",
+        "traded_fragments_resolved": 50,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-08-28",
+            "contracts_matched": 50,
+            "inside_official_range": 10,
+            "rate": 0.2,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-02",
+            "contracts_matched": 50,
+            "inside_official_range": 7,
+            "rate": 0.14,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-09",
+            "contracts_matched": 50,
+            "inside_official_range": 50,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 40,
+            "eod_oi_rate": 0.9524,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 46,
+            "inside_official_range": 1,
+            "rate": 0.0217,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 4,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 33,
+            "inside_official_range": 1,
+            "rate": 0.0303,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 17,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 3,
+            "eod_oi_rate": 0.0714,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-01",
+        "expiry_code": 1,
+        "resolved_expiry": "2025-09-02",
+        "rahul_contracts": 48,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0625,
+        "eod_oi_rate_resolved": 0.8095,
+        "eod_oi_rate_best_other": 0.0,
+        "argmax_expiry": "2025-09-02",
+        "oi_argmax_expiry": "2025-09-02",
+        "traded_fragments_resolved": 48,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-02",
+            "contracts_matched": 48,
+            "inside_official_range": 48,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 34,
+            "eod_oi_rate": 0.8095,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-09",
+            "contracts_matched": 48,
+            "inside_official_range": 3,
+            "rate": 0.0625,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 45,
+            "inside_official_range": 1,
+            "rate": 0.0222,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 3,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 32,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 16,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 47,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 1,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 46,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 2,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-01",
+        "expiry_code": 2,
+        "resolved_expiry": "2025-09-09",
+        "rahul_contracts": 48,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.1042,
+        "eod_oi_rate_resolved": 0.9762,
+        "eod_oi_rate_best_other": 0.1667,
+        "argmax_expiry": "2025-09-09",
+        "oi_argmax_expiry": "2025-09-09",
+        "traded_fragments_resolved": 48,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-02",
+            "contracts_matched": 48,
+            "inside_official_range": 5,
+            "rate": 0.1042,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-09",
+            "contracts_matched": 48,
+            "inside_official_range": 48,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 41,
+            "eod_oi_rate": 0.9762,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 45,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 3,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 32,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 16,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 47,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 7,
+            "eod_oi_rate": 0.1667,
+            "official_untraded": 1,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 46,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 2,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-01",
+        "expiry_code": 3,
+        "resolved_expiry": "2025-09-16",
+        "rahul_contracts": 45,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0909,
+        "eod_oi_rate_resolved": 0.925,
+        "eod_oi_rate_best_other": 0.025,
+        "argmax_expiry": "2025-09-16",
+        "oi_argmax_expiry": "2025-09-16",
+        "traded_fragments_resolved": 44,
+        "stale_only_resolved": 1,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-02",
+            "contracts_matched": 44,
+            "inside_official_range": 3,
+            "rate": 0.0682,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 1,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-09",
+            "contracts_matched": 44,
+            "inside_official_range": 4,
+            "rate": 0.0909,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 1,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 44,
+            "inside_official_range": 44,
+            "rate": 1.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 37,
+            "eod_oi_rate": 0.925,
+            "official_untraded": 0,
+            "stale_only": 1,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 32,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 13,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 44,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 1,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 44,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.025,
+            "official_untraded": 1,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-09",
+        "expiry_code": 1,
+        "resolved_expiry": "2025-09-09",
+        "rahul_contracts": 46,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0435,
+        "eod_oi_rate_resolved": 0.9048,
+        "eod_oi_rate_best_other": 0.0714,
+        "argmax_expiry": "2025-09-09",
+        "oi_argmax_expiry": "2025-09-09",
+        "traded_fragments_resolved": 46,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-09",
+            "contracts_matched": 46,
+            "inside_official_range": 46,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 38,
+            "eod_oi_rate": 0.9048,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 46,
+            "inside_official_range": 2,
+            "rate": 0.0435,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 3,
+            "eod_oi_rate": 0.0714,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 43,
+            "inside_official_range": 1,
+            "rate": 0.0233,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.0238,
+            "official_untraded": 3,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 46,
+            "inside_official_range": 1,
+            "rate": 0.0217,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 18,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 28,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 43,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.0238,
+            "official_untraded": 3,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-09",
+        "expiry_code": 2,
+        "resolved_expiry": "2025-09-16",
+        "rahul_contracts": 46,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0233,
+        "eod_oi_rate_resolved": 0.9762,
+        "eod_oi_rate_best_other": 0.0476,
+        "argmax_expiry": "2025-09-16",
+        "oi_argmax_expiry": "2025-09-16",
+        "traded_fragments_resolved": 46,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-09",
+            "contracts_matched": 46,
+            "inside_official_range": 1,
+            "rate": 0.0217,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 2,
+            "eod_oi_rate": 0.0476,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 46,
+            "inside_official_range": 46,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 41,
+            "eod_oi_rate": 0.9762,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 43,
+            "inside_official_range": 1,
+            "rate": 0.0233,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 3,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 46,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.0238,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 18,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 28,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 43,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 3,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-09",
+        "expiry_code": 3,
+        "resolved_expiry": "2025-09-23",
+        "rahul_contracts": 43,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0465,
+        "eod_oi_rate_resolved": 0.975,
+        "eod_oi_rate_best_other": 0.1,
+        "argmax_expiry": "2025-09-23",
+        "oi_argmax_expiry": "2025-09-23",
+        "traded_fragments_resolved": 43,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-09",
+            "contracts_matched": 43,
+            "inside_official_range": 2,
+            "rate": 0.0465,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.025,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 43,
+            "inside_official_range": 1,
+            "rate": 0.0233,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 43,
+            "inside_official_range": 43,
+            "rate": 1.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 39,
+            "eod_oi_rate": 0.975,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 43,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 18,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 25,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 41,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 4,
+            "eod_oi_rate": 0.1,
+            "official_untraded": 2,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-10",
+        "expiry_code": 1,
+        "resolved_expiry": "2025-09-16",
+        "rahul_contracts": 48,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0357,
+        "eod_oi_rate_resolved": 0.8333,
+        "eod_oi_rate_best_other": 0.0,
+        "argmax_expiry": "2025-09-16",
+        "oi_argmax_expiry": "2025-09-16",
+        "traded_fragments_resolved": 48,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 48,
+            "inside_official_range": 48,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 35,
+            "eod_oi_rate": 0.8333,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 48,
+            "inside_official_range": 1,
+            "rate": 0.0208,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 48,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 28,
+            "inside_official_range": 1,
+            "rate": 0.0357,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 20,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-14",
+            "contracts_matched": 3,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 45,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 47,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 1,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-10",
+        "expiry_code": 2,
+        "resolved_expiry": "2025-09-23",
+        "rahul_contracts": 48,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.1064,
+        "eod_oi_rate_resolved": 0.9762,
+        "eod_oi_rate_best_other": 0.0238,
+        "argmax_expiry": "2025-09-23",
+        "oi_argmax_expiry": "2025-09-23",
+        "traded_fragments_resolved": 47,
+        "stale_only_resolved": 1,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 47,
+            "inside_official_range": 5,
+            "rate": 0.1064,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 1,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 47,
+            "inside_official_range": 47,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 41,
+            "eod_oi_rate": 0.9762,
+            "official_untraded": 0,
+            "stale_only": 1,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 47,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 1,
+            "stale_outside_range": 1
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 28,
+            "inside_official_range": 1,
+            "rate": 0.0357,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 20,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-14",
+            "contracts_matched": 3,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 45,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 46,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.0238,
+            "official_untraded": 1,
+            "stale_only": 1,
+            "stale_outside_range": 1
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-10",
+        "expiry_code": 3,
+        "resolved_expiry": "2025-09-30",
+        "rahul_contracts": 48,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0638,
+        "eod_oi_rate_resolved": 0.9524,
+        "eod_oi_rate_best_other": 0.0,
+        "argmax_expiry": "2025-09-30",
+        "oi_argmax_expiry": "2025-09-30",
+        "traded_fragments_resolved": 47,
+        "stale_only_resolved": 1,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-16",
+            "contracts_matched": 47,
+            "inside_official_range": 3,
+            "rate": 0.0638,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 1,
+            "stale_outside_range": 1
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 47,
+            "inside_official_range": 3,
+            "rate": 0.0638,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 1,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 47,
+            "inside_official_range": 47,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 40,
+            "eod_oi_rate": 0.9524,
+            "official_untraded": 0,
+            "stale_only": 1,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 28,
+            "inside_official_range": 1,
+            "rate": 0.0357,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 20,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-14",
+            "contracts_matched": 3,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 45,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 46,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 1,
+            "stale_only": 1,
+            "stale_outside_range": 1
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-17",
+        "expiry_code": 1,
+        "resolved_expiry": "2025-09-23",
+        "rahul_contracts": 44,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0,
+        "eod_oi_rate_resolved": 0.9524,
+        "eod_oi_rate_best_other": 0.0,
+        "argmax_expiry": "2025-09-23",
+        "oi_argmax_expiry": "2025-09-23",
+        "traded_fragments_resolved": 44,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 44,
+            "inside_official_range": 44,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 40,
+            "eod_oi_rate": 0.9524,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 44,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 38,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 6,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-10-14",
+            "contracts_matched": 22,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 22,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-20",
+            "contracts_matched": 6,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 38,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 44,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-17",
+        "expiry_code": 2,
+        "resolved_expiry": "2025-09-30",
+        "rahul_contracts": 44,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0455,
+        "eod_oi_rate_resolved": 1.0,
+        "eod_oi_rate_best_other": 0.0238,
+        "argmax_expiry": "2025-09-30",
+        "oi_argmax_expiry": "2025-09-30",
+        "traded_fragments_resolved": 44,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 44,
+            "inside_official_range": 2,
+            "rate": 0.0455,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.0238,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 44,
+            "inside_official_range": 44,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 42,
+            "eod_oi_rate": 1.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 38,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 6,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-10-14",
+            "contracts_matched": 22,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 22,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-20",
+            "contracts_matched": 6,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 38,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 44,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-17",
+        "expiry_code": 3,
+        "resolved_expiry": "2025-10-07",
+        "rahul_contracts": 42,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0789,
+        "eod_oi_rate_resolved": 0.8,
+        "eod_oi_rate_best_other": 0.025,
+        "argmax_expiry": "2025-10-07",
+        "oi_argmax_expiry": "2025-10-07",
+        "traded_fragments_resolved": 38,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 4,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-23",
+            "contracts_matched": 38,
+            "inside_official_range": 3,
+            "rate": 0.0789,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 4,
+            "stale_outside_range": 4
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 38,
+            "inside_official_range": 3,
+            "rate": 0.0789,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 4,
+            "stale_outside_range": 4
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 38,
+            "inside_official_range": 38,
+            "rate": 1.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 32,
+            "eod_oi_rate": 0.8,
+            "official_untraded": 4,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-10-14",
+            "contracts_matched": 21,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 21,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-20",
+            "contracts_matched": 5,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 37,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 38,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.025,
+            "official_untraded": 0,
+            "stale_only": 4,
+            "stale_outside_range": 4
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-24",
+        "expiry_code": 1,
+        "resolved_expiry": "2025-09-30",
+        "rahul_contracts": 46,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0,
+        "eod_oi_rate_resolved": 0.881,
+        "eod_oi_rate_best_other": 0.0,
+        "argmax_expiry": "2025-09-30",
+        "oi_argmax_expiry": "2025-09-30",
+        "traded_fragments_resolved": 46,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 46,
+            "inside_official_range": 46,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 37,
+            "eod_oi_rate": 0.881,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 44,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 2,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-10-14",
+            "contracts_matched": 33,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 13,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-10-20",
+            "contracts_matched": 21,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 25,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 46,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-11-04",
+            "contracts_matched": 4,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 42,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-24",
+        "expiry_code": 2,
+        "resolved_expiry": "2025-10-07",
+        "rahul_contracts": 46,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.093,
+        "eod_oi_rate_resolved": 0.9286,
+        "eod_oi_rate_best_other": 0.0714,
+        "argmax_expiry": "2025-10-07",
+        "oi_argmax_expiry": "2025-10-07",
+        "traded_fragments_resolved": 43,
+        "stale_only_resolved": 1,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 2,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 43,
+            "inside_official_range": 4,
+            "rate": 0.093,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 3,
+            "stale_outside_range": 1
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 43,
+            "inside_official_range": 43,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 39,
+            "eod_oi_rate": 0.9286,
+            "official_untraded": 2,
+            "stale_only": 1,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-10-14",
+            "contracts_matched": 33,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 13,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-10-20",
+            "contracts_matched": 21,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 25,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 43,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 3,
+            "eod_oi_rate": 0.0714,
+            "official_untraded": 0,
+            "stale_only": 3,
+            "stale_outside_range": 2
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-11-04",
+            "contracts_matched": 4,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 42,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-24",
+        "expiry_code": 3,
+        "resolved_expiry": "2025-10-14",
+        "rahul_contracts": 40,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0,
+        "eod_oi_rate_resolved": 0.8,
+        "eod_oi_rate_best_other": 0.0,
+        "argmax_expiry": "2025-10-14",
+        "oi_argmax_expiry": "2025-10-14",
+        "traded_fragments_resolved": 33,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 7,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 33,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 35,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 7,
+            "stale_outside_range": 6
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 33,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 35,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 7,
+            "stale_outside_range": 6
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-10-14",
+            "contracts_matched": 33,
+            "inside_official_range": 33,
+            "rate": 1.0,
+            "eod_oi_eligible": 35,
+            "eod_oi_within_tolerance": 28,
+            "eod_oi_rate": 0.8,
+            "official_untraded": 7,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-10-20",
+            "contracts_matched": 21,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 35,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 19,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 33,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 35,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 7,
+            "stale_outside_range": 7
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-11-04",
+            "contracts_matched": 4,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 35,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 36,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-25",
+        "expiry_code": 1,
+        "resolved_expiry": "2025-09-30",
+        "rahul_contracts": 50,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.06,
+        "eod_oi_rate_resolved": 0.9524,
+        "eod_oi_rate_best_other": 0.0,
+        "argmax_expiry": "2025-09-30",
+        "oi_argmax_expiry": "2025-09-30",
+        "traded_fragments_resolved": 50,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 50,
+            "inside_official_range": 50,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 40,
+            "eod_oi_rate": 0.9524,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 50,
+            "inside_official_range": 3,
+            "rate": 0.06,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-10-14",
+            "contracts_matched": 41,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 9,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-10-20",
+            "contracts_matched": 27,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 23,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-11-04",
+            "contracts_matched": 6,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 44,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-25",
+        "expiry_code": 2,
+        "resolved_expiry": "2025-10-07",
+        "rahul_contracts": 50,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.14,
+        "eod_oi_rate_resolved": 0.9286,
+        "eod_oi_rate_best_other": 0.0476,
+        "argmax_expiry": "2025-10-07",
+        "oi_argmax_expiry": "2025-10-07",
+        "traded_fragments_resolved": 50,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 50,
+            "inside_official_range": 7,
+            "rate": 0.14,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 50,
+            "inside_official_range": 50,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 39,
+            "eod_oi_rate": 0.9286,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-10-14",
+            "contracts_matched": 41,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 9,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-10-20",
+            "contracts_matched": 27,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 23,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 2,
+            "eod_oi_rate": 0.0476,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-11-04",
+            "contracts_matched": 6,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 44,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-09-25",
+        "expiry_code": 3,
+        "resolved_expiry": "2025-10-14",
+        "rahul_contracts": 64,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.125,
+        "eod_oi_rate_resolved": 0.9375,
+        "eod_oi_rate_best_other": 0.0,
+        "argmax_expiry": "2025-10-14",
+        "oi_argmax_expiry": "2025-10-14",
+        "traded_fragments_resolved": 40,
+        "stale_only_resolved": 1,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 1,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-09-30",
+            "contracts_matched": 40,
+            "inside_official_range": 5,
+            "rate": 0.125,
+            "eod_oi_eligible": 32,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 2,
+            "stale_outside_range": 1
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-10-07",
+            "contracts_matched": 40,
+            "inside_official_range": 3,
+            "rate": 0.075,
+            "eod_oi_eligible": 32,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 2,
+            "stale_outside_range": 1
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-10-14",
+            "contracts_matched": 40,
+            "inside_official_range": 40,
+            "rate": 1.0,
+            "eod_oi_eligible": 32,
+            "eod_oi_within_tolerance": 30,
+            "eod_oi_rate": 0.9375,
+            "official_untraded": 1,
+            "stale_only": 1,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-10-20",
+            "contracts_matched": 27,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 32,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 15,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 40,
+            "inside_official_range": 1,
+            "rate": 0.025,
+            "eod_oi_eligible": 32,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 2,
+            "stale_outside_range": 1
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-11-04",
+            "contracts_matched": 6,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 32,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 36,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-10-17",
+        "expiry_code": 1,
+        "resolved_expiry": "2025-10-20",
+        "rahul_contracts": 52,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0385,
+        "eod_oi_rate_resolved": 0.8333,
+        "eod_oi_rate_best_other": 0.0238,
+        "argmax_expiry": "2025-10-20",
+        "oi_argmax_expiry": "2025-10-20",
+        "traded_fragments_resolved": 52,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-10-20",
+            "contracts_matched": 52,
+            "inside_official_range": 52,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 35,
+            "eod_oi_rate": 0.8333,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 52,
+            "inside_official_range": 2,
+            "rate": 0.0385,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.0238,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-11-04",
+            "contracts_matched": 51,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 1,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-11-11",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 2,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-11-18",
+            "contracts_matched": 32,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 20,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-11-25",
+            "contracts_matched": 52,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-10-17",
+        "expiry_code": 2,
+        "resolved_expiry": "2025-10-28",
+        "rahul_contracts": 52,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.2115,
+        "eod_oi_rate_resolved": 0.9524,
+        "eod_oi_rate_best_other": 0.0,
+        "argmax_expiry": "2025-10-28",
+        "oi_argmax_expiry": "2025-10-28",
+        "traded_fragments_resolved": 52,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-10-20",
+            "contracts_matched": 52,
+            "inside_official_range": 11,
+            "rate": 0.2115,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 52,
+            "inside_official_range": 52,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 40,
+            "eod_oi_rate": 0.9524,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-11-04",
+            "contracts_matched": 51,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 1,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-11-11",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 2,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-11-18",
+            "contracts_matched": 32,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 20,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-11-25",
+            "contracts_matched": 52,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-10-17",
+        "expiry_code": 3,
+        "resolved_expiry": "2025-11-04",
+        "rahul_contracts": 50,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.1489,
+        "eod_oi_rate_resolved": 0.9268,
+        "eod_oi_rate_best_other": 0.0488,
+        "argmax_expiry": "2025-11-04",
+        "oi_argmax_expiry": "2025-11-04",
+        "traded_fragments_resolved": 47,
+        "stale_only_resolved": 2,
+        "stale_outside_range_resolved": 1,
+        "official_untraded_resolved": 1,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-10-20",
+            "contracts_matched": 47,
+            "inside_official_range": 7,
+            "rate": 0.1489,
+            "eod_oi_eligible": 41,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 3,
+            "stale_outside_range": 2
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 47,
+            "inside_official_range": 7,
+            "rate": 0.1489,
+            "eod_oi_eligible": 41,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 3,
+            "stale_outside_range": 2
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-11-04",
+            "contracts_matched": 47,
+            "inside_official_range": 47,
+            "rate": 1.0,
+            "eod_oi_eligible": 41,
+            "eod_oi_within_tolerance": 38,
+            "eod_oi_rate": 0.9268,
+            "official_untraded": 1,
+            "stale_only": 2,
+            "stale_outside_range": 1
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-11-11",
+            "contracts_matched": 45,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 41,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 2,
+            "stale_only": 3,
+            "stale_outside_range": 3
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-11-18",
+            "contracts_matched": 32,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 41,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 18,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-11-25",
+            "contracts_matched": 47,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 41,
+            "eod_oi_within_tolerance": 2,
+            "eod_oi_rate": 0.0488,
+            "official_untraded": 0,
+            "stale_only": 3,
+            "stale_outside_range": 3
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-10-21",
+        "expiry_code": 1,
+        "resolved_expiry": "2025-10-28",
+        "rahul_contracts": 44,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0,
+        "eod_oi_rate_resolved": 0.9286,
+        "eod_oi_rate_best_other": 0.0,
+        "argmax_expiry": "2025-10-28",
+        "oi_argmax_expiry": "2025-10-28",
+        "traded_fragments_resolved": 44,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 44,
+            "inside_official_range": 44,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 39,
+            "eod_oi_rate": 0.9286,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-11-04",
+            "contracts_matched": 44,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-11-11",
+            "contracts_matched": 40,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 4,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-11-18",
+            "contracts_matched": 31,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 13,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-11-25",
+            "contracts_matched": 43,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 1,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-12-02",
+            "contracts_matched": 1,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 43,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-10-21",
+        "expiry_code": 2,
+        "resolved_expiry": "2025-11-04",
+        "rahul_contracts": 44,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0682,
+        "eod_oi_rate_resolved": 0.9048,
+        "eod_oi_rate_best_other": 0.1429,
+        "argmax_expiry": "2025-11-04",
+        "oi_argmax_expiry": "2025-11-04",
+        "traded_fragments_resolved": 44,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 44,
+            "inside_official_range": 3,
+            "rate": 0.0682,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-11-04",
+            "contracts_matched": 44,
+            "inside_official_range": 44,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 38,
+            "eod_oi_rate": 0.9048,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-11-11",
+            "contracts_matched": 40,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 4,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-11-18",
+            "contracts_matched": 31,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 13,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-11-25",
+            "contracts_matched": 43,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 6,
+            "eod_oi_rate": 0.1429,
+            "official_untraded": 1,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-12-02",
+            "contracts_matched": 1,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 43,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2025-10-21",
+        "expiry_code": 3,
+        "resolved_expiry": "2025-11-11",
+        "rahul_contracts": 50,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.025,
+        "eod_oi_rate_resolved": 0.925,
+        "eod_oi_rate_best_other": 0.0,
+        "argmax_expiry": "2025-11-11",
+        "oi_argmax_expiry": "2025-11-11",
+        "traded_fragments_resolved": 40,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 2,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2025-10-28",
+            "contracts_matched": 40,
+            "inside_official_range": 1,
+            "rate": 0.025,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 2,
+            "stale_outside_range": 2
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2025-11-04",
+            "contracts_matched": 40,
+            "inside_official_range": 1,
+            "rate": 0.025,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 2,
+            "stale_outside_range": 1
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2025-11-11",
+            "contracts_matched": 40,
+            "inside_official_range": 40,
+            "rate": 1.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 37,
+            "eod_oi_rate": 0.925,
+            "official_untraded": 2,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2025-11-18",
+            "contracts_matched": 30,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 12,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2025-11-25",
+            "contracts_matched": 39,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 1,
+            "stale_only": 2,
+            "stale_outside_range": 2
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2025-12-02",
+            "contracts_matched": 1,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 40,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 41,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2026-01-06",
+        "expiry_code": 1,
+        "resolved_expiry": "2026-01-06",
+        "rahul_contracts": 46,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0217,
+        "eod_oi_rate_resolved": 0.9048,
+        "eod_oi_rate_best_other": 0.0238,
+        "argmax_expiry": "2026-01-06",
+        "oi_argmax_expiry": "2026-01-06",
+        "traded_fragments_resolved": 46,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2026-01-06",
+            "contracts_matched": 46,
+            "inside_official_range": 46,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 38,
+            "eod_oi_rate": 0.9048,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2026-01-13",
+            "contracts_matched": 46,
+            "inside_official_range": 1,
+            "rate": 0.0217,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2026-01-20",
+            "contracts_matched": 46,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2026-01-27",
+            "contracts_matched": 46,
+            "inside_official_range": 1,
+            "rate": 0.0217,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.0238,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2026-02-03",
+            "contracts_matched": 33,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 13,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2026-02-24",
+            "contracts_matched": 46,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2026-01-06",
+        "expiry_code": 2,
+        "resolved_expiry": "2026-01-13",
+        "rahul_contracts": 18,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.1111,
+        "eod_oi_rate_resolved": 1.0,
+        "eod_oi_rate_best_other": 0.0714,
+        "argmax_expiry": "2026-01-13",
+        "oi_argmax_expiry": "2026-01-13",
+        "traded_fragments_resolved": 18,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2026-01-06",
+            "contracts_matched": 18,
+            "inside_official_range": 2,
+            "rate": 0.1111,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2026-01-13",
+            "contracts_matched": 18,
+            "inside_official_range": 18,
+            "rate": 1.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 14,
+            "eod_oi_rate": 1.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2026-01-20",
+            "contracts_matched": 18,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2026-01-27",
+            "contracts_matched": 18,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 1,
+            "eod_oi_rate": 0.0714,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2026-02-03",
+            "contracts_matched": 18,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2026-02-24",
+            "contracts_matched": 18,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2026-01-06",
+        "expiry_code": 3,
+        "resolved_expiry": "2026-01-20",
+        "rahul_contracts": 18,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0556,
+        "eod_oi_rate_resolved": 1.0,
+        "eod_oi_rate_best_other": 0.0,
+        "argmax_expiry": "2026-01-20",
+        "oi_argmax_expiry": "2026-01-20",
+        "traded_fragments_resolved": 18,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2026-01-06",
+            "contracts_matched": 18,
+            "inside_official_range": 1,
+            "rate": 0.0556,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2026-01-13",
+            "contracts_matched": 18,
+            "inside_official_range": 1,
+            "rate": 0.0556,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2026-01-20",
+            "contracts_matched": 18,
+            "inside_official_range": 18,
+            "rate": 1.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 14,
+            "eod_oi_rate": 1.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2026-01-27",
+            "contracts_matched": 18,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2026-02-03",
+            "contracts_matched": 18,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2026-02-24",
+            "contracts_matched": 18,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2026-07-15",
+        "expiry_code": 1,
+        "resolved_expiry": "2026-07-21",
+        "rahul_contracts": 50,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0,
+        "eod_oi_rate_resolved": 1.0,
+        "eod_oi_rate_best_other": 0.1429,
+        "argmax_expiry": "2026-07-21",
+        "oi_argmax_expiry": "2026-07-21",
+        "traded_fragments_resolved": 50,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2026-07-21",
+            "contracts_matched": 50,
+            "inside_official_range": 50,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 42,
+            "eod_oi_rate": 1.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2026-07-28",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 6,
+            "eod_oi_rate": 0.1429,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2026-08-04",
+            "contracts_matched": 48,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 2,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2026-08-11",
+            "contracts_matched": 46,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 4,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2026-08-18",
+            "contracts_matched": 11,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 39,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2026-08-25",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2026-07-15",
+        "expiry_code": 2,
+        "resolved_expiry": "2026-07-28",
+        "rahul_contracts": 50,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.12,
+        "eod_oi_rate_resolved": 1.0,
+        "eod_oi_rate_best_other": 0.1667,
+        "argmax_expiry": "2026-07-28",
+        "oi_argmax_expiry": "2026-07-28",
+        "traded_fragments_resolved": 50,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2026-07-21",
+            "contracts_matched": 50,
+            "inside_official_range": 6,
+            "rate": 0.12,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 7,
+            "eod_oi_rate": 0.1667,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2026-07-28",
+            "contracts_matched": 50,
+            "inside_official_range": 50,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 42,
+            "eod_oi_rate": 1.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2026-08-04",
+            "contracts_matched": 48,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 2,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2026-08-11",
+            "contracts_matched": 46,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 4,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2026-08-18",
+            "contracts_matched": 11,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 39,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2026-08-25",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2026-07-15",
+        "expiry_code": 3,
+        "resolved_expiry": "2026-08-04",
+        "rahul_contracts": 22,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.1818,
+        "eod_oi_rate_resolved": 0.9286,
+        "eod_oi_rate_best_other": 0.1429,
+        "argmax_expiry": "2026-08-04",
+        "oi_argmax_expiry": "2026-08-04",
+        "traded_fragments_resolved": 22,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2026-07-21",
+            "contracts_matched": 22,
+            "inside_official_range": 2,
+            "rate": 0.0909,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2026-07-28",
+            "contracts_matched": 22,
+            "inside_official_range": 4,
+            "rate": 0.1818,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2026-08-04",
+            "contracts_matched": 22,
+            "inside_official_range": 22,
+            "rate": 1.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 13,
+            "eod_oi_rate": 0.9286,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2026-08-11",
+            "contracts_matched": 22,
+            "inside_official_range": 2,
+            "rate": 0.0909,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2026-08-18",
+            "contracts_matched": 4,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 18,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2026-08-25",
+            "contracts_matched": 22,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 2,
+            "eod_oi_rate": 0.1429,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2026-07-24",
+        "expiry_code": 1,
+        "resolved_expiry": "2026-07-28",
+        "rahul_contracts": 50,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.0,
+        "eod_oi_rate_resolved": 0.9762,
+        "eod_oi_rate_best_other": 0.0,
+        "argmax_expiry": "2026-07-28",
+        "oi_argmax_expiry": "2026-07-28",
+        "traded_fragments_resolved": 50,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2026-07-28",
+            "contracts_matched": 50,
+            "inside_official_range": 50,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 41,
+            "eod_oi_rate": 0.9762,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2026-08-04",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2026-08-11",
+            "contracts_matched": 49,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 1,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2026-08-18",
+            "contracts_matched": 45,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 5,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2026-08-25",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2026-09-01",
+            "contracts_matched": 13,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 37,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2026-07-24",
+        "expiry_code": 2,
+        "resolved_expiry": "2026-08-04",
+        "rahul_contracts": 50,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.12,
+        "eod_oi_rate_resolved": 0.9762,
+        "eod_oi_rate_best_other": 0.0952,
+        "argmax_expiry": "2026-08-04",
+        "oi_argmax_expiry": "2026-08-04",
+        "traded_fragments_resolved": 50,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2026-07-28",
+            "contracts_matched": 50,
+            "inside_official_range": 6,
+            "rate": 0.12,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2026-08-04",
+            "contracts_matched": 50,
+            "inside_official_range": 50,
+            "rate": 1.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 41,
+            "eod_oi_rate": 0.9762,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2026-08-11",
+            "contracts_matched": 49,
+            "inside_official_range": 1,
+            "rate": 0.0204,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 1,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2026-08-18",
+            "contracts_matched": 45,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 5,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2026-08-25",
+            "contracts_matched": 50,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 4,
+            "eod_oi_rate": 0.0952,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2026-09-01",
+            "contracts_matched": 13,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 42,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 37,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      },
+      {
+        "trade_date": "2026-07-24",
+        "expiry_code": 3,
+        "resolved_expiry": "2026-08-11",
+        "rahul_contracts": 22,
+        "range_rate_resolved": 1.0,
+        "range_rate_best_other": 0.1818,
+        "eod_oi_rate_resolved": 1.0,
+        "eod_oi_rate_best_other": 0.1429,
+        "argmax_expiry": "2026-08-11",
+        "oi_argmax_expiry": "2026-08-11",
+        "traded_fragments_resolved": 22,
+        "stale_only_resolved": 0,
+        "stale_outside_range_resolved": 0,
+        "official_untraded_resolved": 0,
+        "agrees_with_calendar": true,
+        "by_rank": [
+          {
+            "rank": 1,
+            "expiry_date": "2026-07-28",
+            "contracts_matched": 22,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 2,
+            "expiry_date": "2026-08-04",
+            "contracts_matched": 22,
+            "inside_official_range": 4,
+            "rate": 0.1818,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 3,
+            "expiry_date": "2026-08-11",
+            "contracts_matched": 22,
+            "inside_official_range": 22,
+            "rate": 1.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 14,
+            "eod_oi_rate": 1.0,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 4,
+            "expiry_date": "2026-08-18",
+            "contracts_matched": 20,
+            "inside_official_range": 2,
+            "rate": 0.1,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 2,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 5,
+            "expiry_date": "2026-08-25",
+            "contracts_matched": 22,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 2,
+            "eod_oi_rate": 0.1429,
+            "official_untraded": 0,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          },
+          {
+            "rank": 6,
+            "expiry_date": "2026-09-01",
+            "contracts_matched": 9,
+            "inside_official_range": 0,
+            "rate": 0.0,
+            "eod_oi_eligible": 14,
+            "eod_oi_within_tolerance": 0,
+            "eod_oi_rate": 0.0,
+            "official_untraded": 13,
+            "stale_only": 0,
+            "stale_outside_range": 0
+          }
+        ]
+      }
+    ],
+    "passed": true
+  },
+  "senthil_expiries": {
+    "option_members": 1402,
+    "filename_expiries": 60,
+    "filename_trade_dates": 245,
+    "filename_expiry_trade_date_pairs": 1402,
+    "bundled_expiry_csv_entries": 60,
+    "filename_not_in_bundled": [],
+    "bundled_not_in_filename": [],
+    "bundled_matches_filenames_exactly": true,
+    "bundled_csv_role": "cross-check only; never used as NSE authority and never seeded into data/reference/nifty_expiries.csv",
+    "pairs_listed_by_nse_on_their_trade_date": 1402,
+    "pairs_not_listed_by_nse": [],
+    "filename_expiries_confirmed_settled_by_nse": [
+      "2024-01-04",
+      "2024-01-11",
+      "2024-01-18",
+      "2024-01-25",
+      "2024-02-01",
+      "2024-02-08",
+      "2024-02-15",
+      "2024-02-22",
+      "2024-02-29",
+      "2024-03-07",
+      "2024-03-14",
+      "2024-03-21",
+      "2024-03-28",
+      "2024-04-04",
+      "2024-04-10",
+      "2024-04-18",
+      "2024-04-25",
+      "2024-05-02",
+      "2024-05-09",
+      "2024-05-16",
+      "2024-05-23",
+      "2024-05-30",
+      "2024-06-06",
+      "2024-06-13",
+      "2024-06-20",
+      "2024-06-27",
+      "2024-07-04",
+      "2024-07-11",
+      "2024-07-18",
+      "2024-07-25",
+      "2024-08-01",
+      "2024-08-08",
+      "2024-08-14",
+      "2024-08-22",
+      "2024-08-29",
+      "2024-09-05",
+      "2024-09-12",
+      "2024-09-19",
+      "2024-09-26",
+      "2024-10-03",
+      "2024-10-10",
+      "2024-10-17",
+      "2024-10-24",
+      "2024-10-31",
+      "2024-11-07",
+      "2024-11-14",
+      "2024-11-21",
+      "2024-11-28",
+      "2024-12-05",
+      "2024-12-12",
+      "2024-12-19",
+      "2024-12-26",
+      "2025-01-02",
+      "2025-01-09",
+      "2025-01-16",
+      "2025-01-23",
+      "2025-01-30",
+      "2025-03-27",
+      "2025-06-26"
+    ],
+    "filename_expiries_listed_but_migrated": [
+      "2025-12-24"
+    ],
+    "filename_expiries_outside_official_coverage": [],
+    "passed": true
+  },
+  "gates": {
+    "official_provenance_complete": true,
+    "independent_recheck": true,
+    "calendar_structure": true,
+    "reference_csv_no_duplicates_or_conflicts": true,
+    "every_rahul_trade_date_resolves_codes_1_2_3": true,
+    "september_2025_regression": true,
+    "circular_realignments_confirmed": true,
+    "holidays_consistent": true,
+    "flat_csv_agrees_with_listings": true,
+    "official_fingerprints_match_every_pair": true,
+    "rollover_no_contradictions": true,
+    "senthil_expiries_confirmed": true
+  },
+  "findings": [
+    {
+      "level": "CONFIRMED",
+      "topic": "source/provenance",
+      "statement": "656 official NSE F&O UDiFF bhavcopies and 308 official 404s cover every calendar date 2024-01-01..2026-08-21; each retrieval has URL, HTTP status, timestamp, byte count and SHA256.",
+      "evidence": "{\"not_a_trading_day\": 308, \"ok\": 656}"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "source/independent_recheck",
+      "statement": "Every ledger date was re-retrieved from NSE (964 dates): 656/656 trading-day archives are byte-identical (SHA256) and 656 re-parse to identical listings; 308 non-trading days were re-confirmed as 404. Failures: none.",
+      "evidence": "rechecked 2026-12-16T09:24:29+00:00..2026-12-16T09:41:38+00:00"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "calendar/structure",
+      "statement": "656 trade-date listings are ascending, duplicate-free and never list an expiry before their trade date. 138 distinct NIFTY expiries settled in 2024-01-01..2026-08-21. Reference CSV: 168 rows, 0 duplicate dates, 0 verified/status conflicts.",
+      "evidence": "{\"listed_beyond_coverage\": 18, \"listed_then_migrated\": 12, \"settled\": 138}"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "calendar/september_2025",
+      "statement": "25-SEP-2025 was a listed NIFTY contract expiry from 2024-09-27 to 2025-07-31 and never settled (settled=False); 30-SEP-2025 was first listed on 2025-08-01 and settled (True). The two were never listed on the same trade date (True), and the contract count carried across the handover is {'2025-07-31': {'2025-09-25': 198}, '2025-08-01': {'2025-09-30': 198}}. This is exactly NSE/FAOP/68747's realignment at July 31, 2025 EOD. Trade dates 10/17/24/25-SEP-2025 now resolve codes 1-3 to the regression values for both resolvers.",
+      "evidence": "{\"2025-09-10\": [\"2025-09-16\", \"2025-09-23\", \"2025-09-30\"], \"2025-09-17\": [\"2025-09-23\", \"2025-09-30\", \"2025-10-07\"], \"2025-09-24\": [\"2025-09-30\", \"2025-10-07\", \"2025-10-14\"], \"2025-09-25\": [\"2025-09-30\", \"2025-10-07\", \"2025-10-14\"]}"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "calendar/circular_realignments",
+      "statement": "12/12 NSE-circular realignments (NSE/FAOP/68747, NSE/FAOP/71876) appear in the bhavcopies exactly at the documented cut-over: old expiry last listed on the cut-over day, new expiry listed and old absent on the next trade date; 12 keep an identical contract count across the handover. No migrated date ever settled.",
+      "evidence": "[\"2025-09-25->2025-09-30\", \"2025-12-24->2025-12-30\", \"2026-03-26->2026-03-31\", \"2026-06-25->2026-06-30\", \"2026-12-31->2026-12-29\", \"2027-06-24->2027-06-29\", \"2027-12-30->2027-12-28\", \"2028-06-29->2028-06-27\", \"2028-12-28->2028-12-26\", \"2029-06-28->2029-06-26\", \"2029-12-27->2029-12-24\", \"2026-03-31->2026-03-30\"]"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "calendar/holidays",
+      "statement": "38/39 weekday non-trading days are NSE F&O trading holidays in a located NSE circular; no circular holiday has a bhavcopy except the Muhurat sessions ['2024-11-01', '2025-10-21']; no settled expiry falls on a holiday; no Rahul trade date is a non-trading day. Weekend sessions: ['2024-01-20', '2024-03-02', '2024-05-18', '2025-02-01', '2026-02-01'].",
+      "evidence": "404 without a located circular: ['2024-01-22']"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "calendar/rahul_coverage",
+      "statement": "387/387 Rahul trade dates resolve all three expiry codes (code1 < code2 < code3, none before the trade date); 15,504,535/15,504,535 option observations (100.0%) resolve.",
+      "evidence": "failures=[]"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "calendar/flat_csv_agrees",
+      "statement": "The flat reference calendar (settled expiries + machine-derived coverage) agrees with the per-trade-date listings on 1161/1161 Rahul (trade_date, code) pairs.",
+      "evidence": "disagreements=[]"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "calendar/phase1_errors",
+      "statement": "Replaying the Phase-1 manual calendar reproduces its 63/387 coverage. Where it did answer, it was wrong on 21 of 218 (trade_date, code) pairs, all caused by the phantom 25-SEP-2025.",
+      "evidence": "[\"2025-09-10\", \"2025-09-11\", \"2025-09-12\", \"2025-09-15\", \"2025-09-16\", \"2025-09-17\", \"2025-09-18\", \"2025-09-19\", \"2025-09-22\", \"2025-09-23\", \"2025-09-24\", \"2025-09-25\"]"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "rahul/expiry_code_semantics",
+      "statement": "On 1161/1161 (trade_date, code) pairs across all 387 Rahul trade dates, both independent fingerprints -- traded (volume > 0) daily high/low inside NSE's official traded range, and 15:29 open interest within 10% of NSE's end-of-day OI -- peak at the expiry the calendar resolves, out of the first 6 listed expiries. Median containment rate: resolved 1.0 vs best other 0.0741; median OI-match rate: resolved 0.9762 vs best other 0.0476.",
+      "evidence": "53,876 fragments; disagreements=[]"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "rahul/stale_zero_volume_prices",
+      "statement": "478 Rahul contract fragments (resolved expiry) have no traded minute that day; 385 of them carry prices outside NSE's official traded range for that contract and day, i.e. a close carried from an earlier session. Zero-volume bars are therefore not prices and must never feed pricing or IV. They were excluded from range scoring (not from OI scoring).",
+      "evidence": "229 further fragments map to contracts NSE reports as untraded that day (official high/low 0)"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "rahul/rollover_continuity",
+      "statement": "Fixed-strike continuity across 386 consecutive day pairs: of 1158 code transitions, 1107 agree with the calendar's prediction, 9 agree weakly, 42 lack boundary-spanning fragments, and 0 contradict it. Codes shift by one on all 82 post-expiry days (0 with a contradiction).",
+      "evidence": "median overnight price gap: same contract 0.1001, other code 0.5168"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "rahul/straddle_measurements",
+      "statement": "ATM straddle rises strictly with expiry_code on 690/690 (date, minute) probes; 12/12 supplied Phase-1 straddle values reproduce within 0.25. On the 82 days the calendar says code 1 expires, its 15:29 straddle is a median 0.1636 of its 09:15 value (other days 0.8662).",
+      "evidence": "{\"0\": 24.05, \"1\": 140.35, \"2\": 196.65, \"3\": 246.5, \"4\": 204.3, \"5\": 258.7, \"6\": 303.7, \"7\": 262.0}"
+    },
+    {
+      "level": "INFERRED",
+      "topic": "rahul/straddle_interpretation",
+      "statement": "Straddle ordering and expiry-day decay are consistent with code N = Nth upcoming listed expiry but cannot by themselves pin which expiry; the date mapping rests on the official containment and open-interest fingerprints above.",
+      "evidence": "necessary, not sufficient"
+    },
+    {
+      "level": "CONFIRMED",
+      "topic": "senthil/expiries",
+      "statement": "1402/1402 Senthil (expiry, trade date) filename pairs are officially listed by NSE on that trade date. Of its 60 distinct expiries, 59 settled and 1 (['2025-12-24']) were genuinely listed in 2024 but later realigned, so they never settled on that date.",
+      "evidence": "not listed: []"
+    },
+    {
+      "level": "UNRESOLVED",
+      "topic": "identity/realigned_contracts",
+      "statement": "A contract's expiry_date can change during its life (NSE/FAOP/68747 realigned ['2025-12-24'] at 2025-07-31 EOD). Canonical identity (expiry_date, strike, option_type) is therefore correct per trade date but not continuous across a realignment; any cross-period join must map old->new via data/reference/nse_expiry_realignments.csv. No Rahul code 1-3 contract is affected: the settled-only flat calendar agrees with the listings on every Rahul pair.",
+      "evidence": "Senthil 2024 files carry the pre-realignment date, as NSE listed it at the time"
+    },
+    {
+      "level": "INFERRED",
+      "topic": "rahul/code_definition",
+      "statement": "expiry_code N = the Nth-nearest NIFTY index-option expiry *listed by NSE on that trade date* (expiry day itself counts as code 1). This includes monthly/quarterly contracts when they are among the nearest three, follows holiday-shifted and realigned dates, and rolls forward the trading day after each expiry. The vendor does not document this; it is established empirically on this download only.",
+      "evidence": "see rahul/expiry_code_semantics and rahul/rollover_continuity"
+    },
+    {
+      "level": "UNRESOLVED",
+      "topic": "rahul/intraday_identity",
+      "statement": "Official NSE data is end-of-day: fragments are verified via daily high/low and end-of-day OI, not minute by minute. A vendor error confined to individual minutes would not be detected by these checks.",
+      "evidence": "no official minute-level NIFTY option source was used"
+    },
+    {
+      "level": "UNRESOLVED",
+      "topic": "calendar/holiday_circular_gap",
+      "statement": "['2024-01-22'] is an official NSE 404 (no bhavcopy) but its F&O holiday circular was not located; it is not a Rahul or Senthil trade date issue because neither dataset has rows on it.",
+      "evidence": "secondary sources report a special closure on 2024-01-22"
+    },
+    {
+      "level": "UNRESOLVED",
+      "topic": "calendar/beyond_coverage",
+      "statement": "18 listed expiries lie after the last acquired trade date and are verified=false until their settlement is observed. None is needed by the Rahul archive.",
+      "evidence": "extend with `python -m data.nse_acquire --from <next> --to <today>`"
+    }
+  ]
+}

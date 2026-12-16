@@ -18,12 +18,18 @@ data/audit/*
 *.db
 *.sqlite
 
+# Official NSE download cache: regenerable from the URLs + SHA256 in
+# data/reference/nse_udiff_provenance.csv, so it is never committed.
+data/reference/nse_udiff_cache/
+
 # Bulk CSVs are ignored, but the small committed reference calendar is kept.
 *.csv
 !data/reference/*.csv
 
 # --- python -----------------------------------------------------------------
+# Project venv and any preserved/broken backups of it (e.g. .venv.broken-*).
 .venv/
+.venv*/
 venv/
 env/
 __pycache__/
@@ -48,6 +54,11 @@ credentials/
 secrets/
 kaggle.json
 .kaggle/
+
+# --- temporary files (atomic writers use *.tmp) -----------------------------
+*.tmp
+*.log
+tmp/
 
 # --- caches / editors / os --------------------------------------------------
 .cache/

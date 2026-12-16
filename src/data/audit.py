@@ -412,6 +412,8 @@ def audit_calendar(calendar: ExpiryCalendar, rahul_trade_dates: Iterable[date]) 
         "overlapping_september_pair_present": (
             date(2025, 9, 25) in set(verified) and date(2025, 9, 30) in set(verified)
         ),
+        "coverage_machine_derived": bool(windows)
+        and all(w["basis"] == "nse_udiff_fo_bhavcopy" for w in windows),
     }
 
 
@@ -491,20 +493,34 @@ def build_findings(
             f"{senthil['sample_totals']['zero_open_interest_pct']}% zero-OI.",
             "measured by data.validation.StreamValidator",
         ),
-        Finding(
-            "CONFIRMED",
-            "calendar/september_transition",
-            "The verified calendar contains both 2025-09-25 and 2025-09-30, so the "
-            "September 2025 transition really does carry overlapping expiries.",
-            f"september expiries: {calendar_audit['september_2025_transition_expiries']}",
+        (
+            Finding(
+                "UNRESOLVED",
+                "calendar/september_transition",
+                "The verified calendar contains both 2025-09-25 and 2025-09-30 as settled "
+                "expiries. Official NSE bhavcopies and NSE/FAOP/68747 show 25-SEP-2025 was "
+                "realigned to 30-SEP-2025 at 2025-07-31 EOD, so this calendar is wrong.",
+                f"september expiries: {calendar_audit['september_2025_transition_expiries']}",
+            )
+            if calendar_audit["overlapping_september_pair_present"]
+            else Finding(
+                "CONFIRMED",
+                "calendar/september_transition",
+                "The verified calendar's September 2025 expiries are "
+                f"{calendar_audit['september_2025_transition_expiries']}. 2025-09-25 is not a "
+                "settled expiry: the contract was realigned to 2025-09-30 at 2025-07-31 EOD "
+                "(NSE/FAOP/68747), so the two were never live together. See "
+                "reports/expiry_calendar_audit.md.",
+                "official NSE F&O UDiFF bhavcopies 2025-07-31 and 2025-08-01",
+            )
         ),
         Finding(
             "CONFIRMED",
             "calendar/coverage",
-            f"Only {calendar_audit['rahul_trade_dates_resolvable_codes_1_2_3']} of "
+            f"{calendar_audit['rahul_trade_dates_resolvable_codes_1_2_3']} of "
             f"{calendar_audit['rahul_trade_dates_total']} Rahul trading days "
             f"({calendar_audit['rahul_trade_dates_resolvable_pct']}%) can have all three "
-            "expiry codes resolved against the verified calendar; the rest fail closed.",
+            "expiry codes resolved against the verified calendar; any others fail closed.",
             f"coverage windows: {calendar_audit['coverage_windows']}",
         ),
     ]
@@ -627,20 +643,42 @@ def build_findings(
             "phase. Canonical bars from this source have spot = None.",
             "2024/2024Nifty/Nifty-<MONTH>.csv holds datetime,open,high,low,close,volume",
         ),
-        Finding(
-            "INFERRED",
-            "calendar/completeness_assertion",
-            "The coverage windows assert that the manual NSE listing was read contiguously "
-            "over those ranges. That assertion is operator-supplied, not machine-verified; "
-            "if the manual listing skipped a date, resolution inside a window could be wrong.",
-            f"windows: {calendar_audit['coverage_windows']}",
+        (
+            Finding(
+                "CONFIRMED",
+                "calendar/completeness",
+                "Coverage windows are machine-derived from official NSE bhavcopies: every "
+                "calendar date inside a window has either an official listing or an official "
+                "404. No operator assertion is involved.",
+                f"windows: {calendar_audit['coverage_windows']}",
+            )
+            if calendar_audit["coverage_machine_derived"]
+            else Finding(
+                "INFERRED",
+                "calendar/completeness_assertion",
+                "The coverage windows assert that the manual NSE listing was read contiguously "
+                "over those ranges. That assertion is operator-supplied, not machine-verified; "
+                "if the manual listing skipped a date, resolution inside a window could be wrong.",
+                f"windows: {calendar_audit['coverage_windows']}",
+            )
         ),
-        Finding(
-            "UNRESOLVED",
-            "calendar/authoritative_source",
-            "A complete authoritative NSE expiry calendar for 2024-2026 has not been acquired. "
-            "Until it is, expiry-code resolution is limited to the verified coverage windows.",
-            "20 verified expiries, all in 2025",
+        (
+            Finding(
+                "CONFIRMED",
+                "calendar/authoritative_source",
+                f"{calendar_audit['verified_expiry_count']} verified expiries come from official "
+                "NSE F&O UDiFF bhavcopies with per-retrieval provenance "
+                "(data/reference/nse_udiff_provenance.csv).",
+                "see reports/expiry_calendar_audit.md",
+            )
+            if calendar_audit["coverage_machine_derived"]
+            else Finding(
+                "UNRESOLVED",
+                "calendar/authoritative_source",
+                "A complete authoritative NSE expiry calendar has not been acquired. Until it "
+                "is, expiry-code resolution is limited to the verified coverage windows.",
+                f"{calendar_audit['verified_expiry_count']} verified expiries",
+            )
         ),
         Finding(
             "UNRESOLVED",
@@ -660,10 +698,15 @@ def build_findings(
             "requires an independent 2024 or 2025 reference source",
         ),
         Finding(
-            "UNRESOLVED",
+            "CONFIRMED"
+            if calendar_audit["rahul_trade_dates_resolvable_codes_1_2_3"]
+            == calendar_audit["rahul_trade_dates_total"]
+            else "UNRESOLVED",
             "rahul/full_chain_coverage",
-            "Because expiry codes resolve only inside the coverage windows, the majority of "
-            "the 15.5M-row archive cannot yet be promoted to canonical bars.",
+            "Every Rahul trading day resolves all three expiry codes."
+            if calendar_audit["rahul_trade_dates_resolvable_codes_1_2_3"]
+            == calendar_audit["rahul_trade_dates_total"]
+            else "Some Rahul trading days cannot resolve every expiry code and fail closed.",
             f"resolvable trading days: {calendar_audit['rahul_trade_dates_resolvable_codes_1_2_3']}"
             f"/{calendar_audit['rahul_trade_dates_total']}",
         ),
@@ -712,7 +755,13 @@ def render_markdown(payload: dict[str, Any]) -> str:
         "| Question | Answer |",
         "| --- | --- |",
         "| Safe for NSE-verified dates inside a coverage window? | yes — resolution is a lookup |",
-        "| Safe for the entire Rahul dataset? | **no** — outside the windows it fails closed |",
+        "| Safe for the entire Rahul dataset? | "
+        + (
+            "yes — every trading day resolves codes 1-3 |"
+            if payload["calendar"]["rahul_trade_dates_resolvable_codes_1_2_3"]
+            == payload["calendar"]["rahul_trade_dates_total"]
+            else "**no** — outside the windows it fails closed |"
+        ),
         "",
         "## Key measurements",
         "",
