@@ -5,18 +5,22 @@ Single source of truth for future sessions. Read this instead of relying on chat
 - **Phases completed:** Phase 1 (data foundation), Phase 2a (authoritative NSE expiry calendar,
   commit `44a86b5`, pushed), Phase 2b (canonical Parquet stores, quality flags, profiling,
   hedging-feasibility study; committed as `feat: build and validate canonical NIFTY options
-  datasets`, not pushed).
-- **Reports:** `reports/phase2b_dataset_profile.{json,md}` (all Phase-2b numbers below),
+  datasets`, not pushed), Phase 3 (European pricing models, analytical Greeks, numerical
+  validation, independent review; committed as `feat: implement European option pricing, Greeks
+  and numerical validation`, not pushed).
+- **Reports:** `reports/pricing_model_validation.{json,md}` + `reports/figures/pricing/` (Phase 3,
+  §10), `reports/phase2b_dataset_profile.{json,md}` (all Phase-2b numbers below),
   `reports/expiry_calendar_audit.{json,md}`, `reports/data_foundation_audit.{json,md}`.
-- **Next phase:** Phase 3, defined at the bottom of this file.
+- **Next phase:** Phase 4 (historical implied volatility), defined at the bottom of this file.
 
 ---
 
 ## 1. Objective and ground rules
 
 NIFTY options pricing, implied volatility and dynamic delta hedging (15 / 30 / 60-minute and
-daily rebalancing) on 1-minute historical data. No Black-Scholes, Greeks, IV solver, Monte Carlo,
-binomial pricing or hedging exists yet. Every phase leaves the repo resumable from this file.
+daily rebalancing) on 1-minute historical data. Pricing models and Greeks exist (Phase 3); no IV
+solver, volatility surface or hedging exists yet. Every phase leaves the repo resumable from this
+file.
 
 ## 2. Data sources
 
@@ -186,6 +190,21 @@ No futures exist; the hedge instrument is the index (spot).
 8. `processed_audit.py` overlaps `dataset_profile.py` (counts, duplicates, OHLC). It is kept as
    the small writer-level integrity audit used by the store unit tests; merging would only move
    code between tests and the report, with no clear benefit.
+9. Pricing time is ACT/365F calendar time to a 15:30 IST expiry instant (a modelling convention;
+   NSE's settlement-price methodology is not modelled). The expiry-day 15:29 bar has T = 0
+   (Senthil 2,482 + Rahul 1,838 `iv_candidate` rows) and no IV. Rahul's 84 extra 15:30 bars on
+   expiry days complete after the expiry instant and are refused by `bars_time_to_expiry`
+   (all are outside the regular window, so no `iv_candidate` is affected).
+10. No historical risk-free rate or dividend-yield series is in the repository; Phase 3 used
+    labelled synthetic inputs only.
+11. Published pricing references come from QuantLib's test suite at a pinned commit (cited there to
+    Haug 1998); the book itself was not consulted. Two published entries (1.8734) are one unit high
+    in their last digit, established by quadrature. An earlier draft used values recalled from
+    memory; they were replaced (a recalled vega example had wrong inputs, r = 0.105 / b = 0.0695
+    instead of r = 0.10 / q = 0).
+12. The in-sample control-variate estimator is biased O(1/n): measured -4.1 points (13% of one
+    run's SD) at n = 100, below 5% of SD for n >= 1,000. It stays the default; `pilot_samples`
+    gives an unbiased estimator at a 5-24% RMSE cost.
 
 ## 8. Repository map
 
@@ -206,6 +225,15 @@ src/data/dataset_profile.py    profile + continuity + feasibility -> reports/pha
 src/data/query.py              fixed-contract minute history (option + spot)
 src/data/processed_audit.py    store integrity audit used by the writer tests
 src/data/audit.py, validation.py   Phase 1
+src/pricing/conventions.py     notation, ACT/365F time to expiry, bar availability, units
+src/pricing/black_scholes.py   BSM prices, d1/d2, intrinsic, limits, input validation
+src/pricing/greeks.py          analytical delta/gamma/vega/theta/rho + unit conversions
+src/pricing/binomial.py        CRR tree (European, O(N) memory)
+src/pricing/monte_carlo.py     exact-GBM MC: standard, antithetic, control variate
+src/pricing/validation.py      bounds, parity, quadrature reference, finite-difference Greeks
+src/pricing/references.py      published QuantLib/Haug values with provenance
+src/pricing/experiments.py     numerical study -> reports/pricing_model_validation.json
+src/pricing/report.py          figures + reports/pricing_model_validation.md
 ```
 
 ## 9. Reproduce
@@ -223,26 +251,82 @@ holidays, Rahul trade dates). A fresh clone with no local data runs all syntheti
 tests skip with the missing input named in the reason. The Rahul build fails closed, naming the
 missing probe file.
 
-Validation state (2026-12-16): `pytest` 357 passed, 0 failed, 0 skipped; both stores rebuilt
-twice with all 1,040 Parquet files byte-identical; raw archive SHA256 unchanged;
-`data.expiry_audit` all gates pass.
+Validation state (2026-12-16, Phase 2b): `pytest` 357 passed, 0 failed, 0 skipped; both stores
+rebuilt twice with all 1,040 Parquet files byte-identical; raw archive SHA256 unchanged;
+`data.expiry_audit` all gates pass. Phase 3: see §10.
 
 ```
-.venv/bin/pip install -e ".[dev,store]"
+.venv/bin/pip install -e ".[dev,store,pricing,figures]"
 .venv/bin/python -m pytest
 PYTHONPATH=src .venv/bin/python -m data.build_store rahul      # needs the probe cache
 PYTHONPATH=src .venv/bin/python -m data.build_store senthil
 PYTHONPATH=src .venv/bin/python -m data.dataset_profile
 PYTHONPATH=src .venv/bin/python -m data.query rahul 2025-09-30 24800 CE --from 2025-09-22 --to 2025-09-30
+PYTHONPATH=src .venv/bin/python -m pricing.experiments   # ~10 min with 12 workers
+PYTHONPATH=src .venv/bin/python -m pricing.experiments --only reproducibility,benchmarks,greek_review,price_precision,coverage,maturity_census,dataset,throughput,cv_bias
+PYTHONPATH=src .venv/bin/python -m pricing.report
 ```
 
-Environment: project `.venv`, Python 3.14.10, pytest 9.2.0, pyarrow 26.0.1, numpy 2.5.5. The old
+Environment: project `.venv`, Python 3.14.10, pytest 9.2.0, pyarrow 26.0.1, numpy 2.5.5, scipy
+1.18.1, matplotlib 3.11.2, mpmath 1.4.1 (scipy/matplotlib/mpmath added in Phase 3). The old
 broken venv is kept, git-ignored, as `.venv.broken-py3.13-20261216/`.
 
-## 10. Recommended Phase 3
+## 10. Phase 3 results (`reports/pricing_model_validation.md`)
 
-Black-Scholes pricing and implied-volatility solving on `iv_candidate` rows, acting only on bar t
-at t+1 minute, with documented rate/dividend assumptions and arbitrage-bound checks; start with
-Senthil (full chains) and Rahul ≤ 1-day horizons; report IV-solve failure rates per moneyness/DTE
-bucket. Hedging (Phase 4) must use prospective entries, report broken as well as complete paths,
-and quantify the survivorship bias of §6.
+Conventions (`src/pricing/conventions.py`): S, K in index points; T in years, ACT/365F between
+timezone-aware instants; r, q continuous decimals; sigma decimal. Expiry instant =
+point-in-time `expiry_date` at 15:30 IST (configurable; per-date overrides). Bar valued at label +
+1 minute. Premium per unit in index points; contract value = premium x lot size (input, never
+hard-coded). T = 0 -> intrinsic; sigma = 0 -> discounted forward payoff; invalid inputs raise.
+Greek units: per 1.00 vol / per year / per 1.00 rate internally, with explicit per-point /
+per-day helpers; Greeks are `NaN` at the expiry kink.
+
+Measured (synthetic S = 24,000, r = 6.5%, q = 1.2%; seeded, deterministic unless stated):
+
+* Published values: 54 QuantLib/Haug values (43 prices, 11 Greek values incl. derived elasticity,
+  theta/day, dividend rho), pinned commit `0bfbd2d3`, file SHA-256 `2ba32c18...`: 52 within half a
+  unit of the 4th decimal, 54 within QuantLib's 1e-4; the 2 exceptions (published 1.8734) round to
+  1.8733 by quadrature. Vega at QuantLib line 420 = 18.93577734961786 exactly as supplied. Task
+  benchmark 10.450583572186 / 5.573526022257 (|diff| 1.4e-11 / 4.3e-11). Max |BSM - quadrature|
+  5.7e-12 points over 250 grid contracts; parity residual <= 4.3e-12; 0 bound violations.
+* Greeks vs a 50-digit (mpmath) reference over 600 contracts: max relative error 3.4e-14 (price
+  7.8e-12). Central finite differences reach 5.9e-3 (gamma) only where the Greek is tiny relative
+  to the option value; those errors are FD rounding (FD vs reference shows the same error).
+  Float64 price relative error <= 1.3e-11 down to prices of 1e-30 points (Phase-4 readiness).
+* CRR: N x |error| bounded (max ~179 on the subset); RMSE over 250 grid contracts
+  1.05 / 0.20 / 0.055 points at N = 100 / 500 / 2000; not monotone (|error| rose in 29 of 210 step
+  comparisons); ATM errors alternate sign with N's parity (390 of 390 consecutive N).
+* MC (200 seeds x 30 contracts x n = 1e3..1e6; 6,000 runs per method and n): RMSE slope -0.50
+  (median; rare-event / degenerate contract-method pairs excluded by a fixed rule and listed).
+  Degenerate runs 3.0-13.4%; conditional coverage 92.1-95.4%; coverage is consistent with 95%
+  (Wilson) for >= 1,000 expected informative paths and 83-92% below 100. SE calibration
+  (mean SE / empirical SD) 0.98-1.02. ATM 30-day call RMSE at n = 1e6: 0.61 (standard), 0.46
+  (antithetic), 0.29 (control variate) points.
+* Control-variate bias (3 contracts x n = 100..100,000, up to 200,000 paired seeds): in-sample bias
+  O(1/n), significant in 12/12 cells, 13% of one SD at n = 100, <= 4.2% at n >= 1,000; pilot
+  (n/10) unbiased but RMSE +5-24%; exact-coefficient estimator unbiased (|t| <= 2.2).
+* Performance (i7-13620H, single process): measured 13.1 M prices/s and 5.4 M price + 5 Greeks/s
+  on a 1 M batch (162 B/option peak); measured end to end over all partitions 12.0 s (Senthil)
+  and 4.8 s (Rahul) wall incl. read, flags and maturity; 7.5 s for 40.5 M rows is an
+  extrapolation of pricing only. No IV solver exists, so no IV runtime is claimed.
+* Dataset: all 40,491,907 `iv_candidate` rows priced with illustrative sigma/r/q (not estimates):
+  0 NaN Greeks, 0 bound violations, 6,760 realigned Senthil rows priced to their point-in-time
+  expiry. Independent census: 4,320 rows with T = 0 (exactly the expiry-day 15:29 bars), 0 with
+  T < 0, **40,487,587 with T > 0**.
+* Reproducibility: re-running the seeded sections reproduced 4,418 stored values bit-identically.
+
+Validation state (2026-12-16, Phase 3): `pytest` 522 passed (357 existing + 165 pricing), 0
+failed, 0 skipped; `src/data/` unchanged. Mutation check: 9 deliberately injected bugs (missing
+e^{-qT} in delta, theta q-term sign, put rho, control-variate mean without q, antithetic pairs
+treated as i.i.d., pilot outside the budget, pilot coefficient ignored, CRR ignoring q, bar
+valued at its label) were each caught by the suite.
+
+## 11. Recommended Phase 4
+
+Historical implied volatility on `iv_candidate` rows with the Phase-3 engine: bar t valued at
+t + 1 minute, maturity from `bars_time_to_expiry`; first obtain documented risk-free rate and
+dividend-yield inputs (or a put-call-parity-implied forward per expiry and minute) instead of
+assumptions; reject quotes outside `validation.price_bounds` and T = 0 bars before solving; report
+IV-solve failure rates by moneyness/DTE bucket; start with Senthil (full chains) and Rahul
+<= 1-day horizons. Hedging (Phase 5) must use prospective entries, report broken as well as
+complete paths, and quantify the survivorship bias of §6.

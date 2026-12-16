@@ -2,11 +2,12 @@
 
 Research stack for NIFTY index options built on 1-minute historical data.
 
-> **Status: data phases complete (Phase 1 foundation, Phase 2a NSE expiry calendar, Phase 2b
-> canonical Parquet stores + validation).** There is deliberately no pricing model, no
-> implied-volatility solver, no Greeks and no hedging logic yet. See
-> [PROJECT_STATUS.md](PROJECT_STATUS.md) for the full state and the next phase, and
-> [reports/phase2b_dataset_profile.md](reports/phase2b_dataset_profile.md) for every measured number.
+> **Status: Phase 3 complete (European pricing models and analytical Greeks), on top of the data
+> phases (Phase 1 foundation, Phase 2a NSE expiry calendar, Phase 2b canonical Parquet stores).**
+> There is deliberately no implied-volatility solver, volatility surface or hedging logic yet. See
+> [PROJECT_STATUS.md](PROJECT_STATUS.md) for the full state and the next phase,
+> [reports/pricing_model_validation.md](reports/pricing_model_validation.md) for the pricing-model
+> validation and [reports/phase2b_dataset_profile.md](reports/phase2b_dataset_profile.md) for the data.
 
 ## Data
 
@@ -103,6 +104,48 @@ ds = open_store("data/processed/senthil")
 print(ds.count_rows())                           # 55190760
 ```
 
+## Pricing models (Phase 3)
+
+`src/pricing/` implements European option pricing on a continuously dividend-paying index, directly
+from the equations (SciPy only for the normal CDF and, in validation, quadrature):
+
+| module | contents |
+| --- | --- |
+| `conventions` | notation; ACT/365F time to expiry between timezone-aware instants; expiry instant = point-in-time `expiry_date` at 15:30 IST (configurable, per-date overrides); bar valued at label + 1 minute; premium vs contract value |
+| `black_scholes` | `price`, `call_price`, `put_price`, `d1_d2`, `forward`, `intrinsic_value`; scalar or vectorised; zero-maturity and zero-volatility limits; invalid inputs raise |
+| `greeks` | `greeks()` (price + delta, gamma, vega, theta, rho in one pass) and per-Greek functions; internal units per 1.00 vol / per year / per 1.00 rate with `vega_per_vol_point`, `theta_per_calendar_day`, `rho_per_rate_point`; `NaN` at the expiry kink |
+| `binomial` | Cox-Ross-Rubinstein tree, O(N) memory, risk-neutral probability checked |
+| `monte_carlo` | exact-GBM terminal sampling: standard, antithetic (pair-level SE), control variate (`e^{-rT} S_T`, known mean `S e^{-qT}`; coefficient in-sample, from an independent pilot, or fixed); SE, 95% CI, seed, runtime; batched |
+| `validation` | no-arbitrage bounds, put-call parity residual, quadrature reference price, finite-difference Greeks |
+| `references` | published values from QuantLib's European option tests (pinned commit, SHA-256; cited there to Haug 1998) |
+| `experiments`, `report` | numerical study -> `reports/pricing_model_validation.{json,md}`, `reports/figures/pricing/` |
+
+```python
+from pricing.black_scholes import price          # PYTHONPATH=src
+from pricing.greeks import greeks, vega_per_vol_point
+
+price(100, 100, 1.0, 0.05, 0.0, 0.20, "call")    # 10.450583572185565
+g = greeks(24000, 24000, 30 / 365, 0.065, 0.012, 0.15, "CE")   # dict: price, delta, gamma, vega, theta, rho
+vega_per_vol_point(g["vega"])                     # index points per 1 vol point
+```
+
+```bash
+.venv/bin/pip install -e ".[dev,store,pricing,figures]"
+PYTHONPATH=src .venv/bin/python -m pricing.experiments   # ~10 min, 12 workers -> reports/pricing_model_validation.json
+PYTHONPATH=src .venv/bin/python -m pricing.experiments --only reproducibility,benchmarks,greek_review,price_precision,coverage,maturity_census,dataset,throughput,cv_bias
+                                                          # review sections (~10 min), merged into the JSON
+PYTHONPATH=src .venv/bin/python -m pricing.report        # figures + reports/pricing_model_validation.md
+.venv/bin/python -m pytest tests/test_pricing_*.py       # pricing tests (dataset test skips without the stores)
+```
+
+Validation is against independent references: 54 published values from QuantLib's test suite
+(52 within half a unit of their 4th decimal; the 2 others are published one unit high, shown by
+quadrature), the task benchmark, quadrature of the lognormal payoff integral, a 50-digit (mpmath)
+reference for every Greek (float64 Greeks agree to <= 3.4e-14 relative), finite differences, the
+BSM PDE, the binomial-sum closed form and seeded statistical tests. Agreement of the tree and Monte Carlo with Black-Scholes measures numerical
+error under shared assumptions; it is not evidence that the model prices NIFTY options well. All
+experiment inputs (S = 24,000, r = 6.5%, q = 1.2%, volatilities) are synthetic and labelled.
+
 ## Expiry calendar (Phase 2a)
 
 Expiries come only from NSE's own F&O UDiFF bhavcopies: 656 files + 308 official 404s cover every
@@ -124,3 +167,9 @@ exists anywhere.
 * No futures in either archive; any hedge instrument must be the index itself or synthetic.
 * Verification against NSE is end-of-day; individual minute bars are vendor data.
 * Senthil (2024) and Rahul (2025-26) do not overlap.
+* Pricing time is ACT/365F calendar time to a 15:30 IST expiry instant (a convention, not NSE's
+  settlement methodology): the expiry-day 15:29 bar has T = 0 (4,320 `iv_candidate` rows across
+  both stores, leaving 40,487,587 with T > 0) and has no implied volatility; nights and weekends
+  count as volatility time.
+* No historical risk-free rates or dividend yields are in the repository yet; the pricing
+  experiments use labelled synthetic inputs only.
