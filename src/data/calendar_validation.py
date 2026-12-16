@@ -234,13 +234,18 @@ def scan_rahul_for_probes(
 
 
 def load_official_contracts(
-    trade_date: date, cache_dir: Path, ledger: dict[str, dict[str, str]] | None = None
+    trade_date: date,
+    cache_dir: Path,
+    ledger: dict[str, dict[str, str]] | None = None,
+    import_dir: Path | None = None,
 ) -> tuple[list[ContractRow], dict[str, Any]]:
     """Per-contract official rows for one probe date, cached on disk.
 
     When ``ledger`` (the provenance CSV keyed by ISO trade date) is given, a
-    fresh download must be byte-identical (SHA256) to the archive the expiry
-    listing was distilled from; otherwise the probe refuses to use it.
+    fresh archive must be byte-identical (SHA256) to the one the expiry listing
+    was distilled from; otherwise the probe refuses to use it.  With
+    ``import_dir`` the official ``BhavCopy_NSE_FO_0_0_0_<YYYYMMDD>_F_0000.csv.zip``
+    is read from that local directory instead of being downloaded.
     """
     import csv as _csv
 
@@ -279,7 +284,12 @@ def load_official_contracts(
             ]
         return rows, {"trade_date": trade_date.isoformat(), "status": "cached", "path": str(path)}
 
-    payload, provenance = download_bhavcopy(trade_date)
+    if import_dir is not None:
+        from .nse_acquire import import_bhavcopy
+
+        payload, provenance = import_bhavcopy(trade_date, Path(import_dir))
+    else:
+        payload, provenance = download_bhavcopy(trade_date)
     if payload is None:
         raise NseSourceError(
             f"probe date {trade_date}: official bhavcopy unavailable ({provenance.status})"
@@ -562,6 +572,7 @@ def check_official_range_containment(
     min_rate: float = 0.60,
     ledger: dict[str, dict[str, str]] | None = None,
     detail_dates: Iterable[date] = (),
+    import_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Decisive check: Rahul daily aggregates must match the *right* expiry.
 
@@ -590,7 +601,7 @@ def check_official_range_containment(
         by_day[key[0]].append((key, agg))
 
     for trade_date in sorted(by_day):
-        rows, prov = load_official_contracts(trade_date, cache_dir, ledger)
+        rows, prov = load_official_contracts(trade_date, cache_dir, ledger, import_dir)
         provenance.append(prov)
         official = {(r.expiry_date, r.strike, r.option_type): r for r in rows}
         listing = calendar.listing_for(trade_date)

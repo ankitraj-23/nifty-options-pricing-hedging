@@ -312,3 +312,33 @@ def test_every_rahul_trade_date_resolves_all_three_codes():
     for day in codes:
         resolved = [cal.resolve_expiry_code(day, c) for c in (1, 2, 3)]
         assert resolved == sorted(set(resolved)) and resolved[0] >= day
+
+
+# ------------------------------------------------ offline probe-cache rebuild
+
+
+def test_probe_cache_can_be_rebuilt_offline_from_local_official_files(tmp_path, make_udiff_zip, udiff_rows):
+    import hashlib
+
+    from data.calendar_validation import load_official_contracts
+    from data.nse_udiff import NseSourceError
+
+    payload = make_udiff_zip(udiff_rows)
+    local = tmp_path / "official"
+    local.mkdir()
+    (local / "BhavCopy_NSE_FO_0_0_0_20250102_F_0000.csv.zip").write_bytes(payload)
+    good = {"2025-01-02": {"sha256": hashlib.sha256(payload).hexdigest()}}
+    rows, prov = load_official_contracts(D(2025, 1, 2), tmp_path / "probes", good, import_dir=local)
+    assert len(rows) == 4 and prov["sha256_matches_ledger"] is True
+    assert (tmp_path / "probes" / "nifty_contracts_20250102.csv").exists()
+
+    with pytest.raises(NseSourceError, match="does not match the provenance ledger"):
+        load_official_contracts(D(2025, 1, 2), tmp_path / "probes2", {"2025-01-02": {"sha256": "x"}},
+                                import_dir=local)
+
+
+def test_rahul_build_fails_closed_without_the_probe_cache(tmp_path):
+    from data.build_store import load_official_contract_sets
+
+    with pytest.raises(SystemExit, match="run `python -m data.expiry_audit`"):
+        load_official_contract_sets([D(2025, 1, 2)], tmp_path / "missing")

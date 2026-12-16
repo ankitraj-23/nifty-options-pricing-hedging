@@ -28,12 +28,19 @@ import csv
 import io
 import re
 import zipfile
+from collections import Counter
 from datetime import date, datetime, time
 from pathlib import Path
 from typing import Iterator
 
-from .errors import MalformedFilenameError, MalformedRowError, SchemaError
+from .errors import (
+    MalformedFilenameError,
+    MalformedRowError,
+    SchemaError,
+    classify_rejection,
+)
 from .schema import CanonicalBar, SourceMeta, normalize_option_type, normalize_strike
+from .spot_index import SPOT_SOURCE_INDEX, SPOT_SOURCE_MISSING, SpotIndex
 from .timeutils import in_session, ist_from_local, to_utc
 
 SOURCE_NAME = "senthil"
@@ -149,11 +156,24 @@ class SenthilReader:
         *,
         strict: bool = True,
         enforce_session: bool = True,
+        spot_index: SpotIndex | None = None,
     ) -> None:
+        """``spot_index`` is optional and defaults to off, preserving the
+        Phase-1 behaviour of ``spot = None`` for this source.  When supplied,
+        spot is joined on ``trade_date + exact minute`` only -- never
+        forward-filled -- and every bar records how spot was obtained (or that
+        it was not) in ``meta.spot_source``.
+        """
         self.zip_path = Path(zip_path)
         self.strict = strict
         self.enforce_session = enforce_session
+        self.spot_index = spot_index
         self.rows_skipped_malformed = 0
+        self.malformed_reasons: Counter = Counter()
+        self.malformed_samples: dict[str, list[str]] = {}
+        self.rows_read = 0
+        self.spot_joined = 0
+        self.spot_missing = 0
 
     # ------------------------------------------------------------- inventory
 
@@ -213,10 +233,16 @@ class SenthilReader:
                     f"{member}: unexpected header.\n expected {EXPECTED_HEADER}\n actual   {actual}"
                 )
             for row in reader:
+                self.rows_read += 1
                 try:
                     bar = self._build_bar(row, member, expiry_date, trade_date)
-                except MalformedRowError:
+                except MalformedRowError as exc:
+                    reason = classify_rejection(exc)
                     self.rows_skipped_malformed += 1
+                    self.malformed_reasons[reason] += 1
+                    bucket = self.malformed_samples.setdefault(reason, [])
+                    if len(bucket) < 5:
+                        bucket.append(f"{member}: {exc}"[:500])
                     if self.strict:
                         raise
                     continue
@@ -248,6 +274,17 @@ class SenthilReader:
         timestamp_ist = ist_from_local(trade_date, clock)
         volume = _to_int(row["volume"], "volume")
 
+        spot: float | None = None
+        spot_source: str | None = None
+        if self.spot_index is not None:
+            spot = self.spot_index.close_at(trade_date, clock)
+            if spot is None:
+                self.spot_missing += 1
+                spot_source = SPOT_SOURCE_MISSING
+            else:
+                self.spot_joined += 1
+                spot_source = SPOT_SOURCE_INDEX
+
         return CanonicalBar(
             timestamp_utc=to_utc(timestamp_ist),
             timestamp_ist=timestamp_ist,
@@ -262,8 +299,12 @@ class SenthilReader:
             close=_to_float(row["close"], "close"),
             volume=volume,
             open_interest=_to_int(row["open_interest"], "open_interest"),
-            spot=None,  # not present in this source; index bars live in 2024Nifty/
+            # No spot column in this source; the value, when present, comes
+            # from the bundled 2024Nifty/ index minute bars via an exact-minute
+            # join.  A miss stays null and is labelled, never filled.
+            spot=spot,
             source=SOURCE_NAME,
             tradeable=volume > 0,
-            meta=SourceMeta(source_file=member),
+            meta=SourceMeta(source_file=member, spot_source=spot_source),
         )
+

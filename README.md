@@ -2,135 +2,125 @@
 
 Research stack for NIFTY index options built on 1-minute historical data.
 
-> **Status: Phase 1 (data foundation) and the authoritative expiry calendar are complete.**
-> There is deliberately no pricing model, no implied-volatility solver, no Greeks and no hedging
-> logic in this repository yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the full state and
-> the exact next phase.
+> **Status: data phases complete (Phase 1 foundation, Phase 2a NSE expiry calendar, Phase 2b
+> canonical Parquet stores + validation).** There is deliberately no pricing model, no
+> implied-volatility solver, no Greeks and no hedging logic yet. See
+> [PROJECT_STATUS.md](PROJECT_STATUS.md) for the full state and the next phase, and
+> [reports/phase2b_dataset_profile.md](reports/phase2b_dataset_profile.md) for every measured number.
 
-## Purpose
+## Data
 
-Phase 1 builds the durable layer everything later depends on: one canonical representation of
-an option bar, two streaming readers that never extract or fully load their multi-gigabyte
-archives, an expiry calendar that refuses to guess, and an audit that measures the data rather
-than trusting claims about it.
-
-## Data provenance
-
-| Source | Kaggle | Coverage | Notes |
+| Source | Kaggle | Coverage | Canonical rows |
 | --- | --- | --- | --- |
-| Rahul / Dhan | `rahultr1/nifty-options-weekly-1min-2025-01-01-to-2026-07-25` | 2025-01-01 .. 2026-07-24, 15,504,535 rows | UTC timestamps, ATM-relative labels, supplied IV, spot |
-| Senthil | `senthilkumarvaithi/historical-nifty-options-2024-all-expiries` | 2024, 1,402 per-contract files | IST `HH:MM` clocks, date from filename, no spot |
+| Rahul / Dhan | `rahultr1/nifty-options-weekly-1min-2025-01-01-to-2026-07-25` | 2025-01-01 .. 2026-07-24, 387 days, 3 nearest expiries, ATM±10 strikes | 15,324,047 of 15,504,535 |
+| Senthil | `senthilkumarvaithi/historical-nifty-options-2024-all-expiries` | 2024, 245 days, 1,402 expiry×day files, full strike chains, + index minute bars | 55,190,760 of 55,487,070 |
 
-Raw archives live under `data/raw/`, are **never modified or extracted**, and are **not
-committed**. The two sources are treated as independent; nothing about Senthil's semantics is
-assumed to match Rahul's.
+17,224 unique physical contracts in total (7,031 Rahul + 10,579 Senthil − 386 seen in both: 2025
+expiries that Senthil already traded in 2024).
 
-## Known data limitations
+Raw archives live in `data/raw/`, are **never modified or extracted**, and are **not committed**
+(their SHA256 is checked before and after every build). Processed Parquet lives in
+`data/processed/` (git-ignored, ~0.75 GB). **Neither archive contains NIFTY futures**; Senthil's
+index bars are spot (volume always 0), Rahul has options only.
 
-**Zero-volume / stale bars.** 13.78% of Rahul rows and ~36% of a typical Senthil file have
-`volume == 0`. These bars simply repeat the previous close: they are quotes, not trades.
-They are **kept** (dropping them would silently distort minute grids) and flagged
-`tradeable=False`. Any later backtest must not treat them as executable. Checked against NSE's official
-daily ranges, the carried price can be days old: of 478 Rahul contract-days with only
-zero-volume minutes, 385 lie outside that day's official traded range. Never use them as prices
-or IV inputs.
-
-**Supplied IV is not canonical.** The Rahul `iv` column contains zeros and other invalid
-values (3.13% of rows are ≤ 0), and its pricing convention is undocumented. It is preserved
-only as `meta.source_iv` and must never be used as ground-truth volatility. Phase 3 will
-solve IV from prices.
-
-**Contract identity is fixed, labels are not.** `strike_relative` (`ATM`, `ATM±1..±10`) is an
-ATM-*relative label*, and spot moves: all 21 labels in the archive map to many different
-physical strikes (`ATM` alone spans 108). Canonical identity is therefore
+## The canonical store
 
 ```
-contract_id = (expiry_date, strike, option_type)
+data/processed/<source>/trade_date=YYYY-MM-DD/part-00000.parquet     canonical rows, one sorted file per day
+data/processed/<source>/_quarantine/reason=<why>/trade_date=.../      rows read but not canonical
+data/processed/<source>/_manifest.json                                written last; its absence = incomplete
 ```
 
-and `strike_relative` is metadata that structurally cannot participate in identity.
+Columns: `timestamp_utc, timestamp_ist, trade_date, expiry_date, contract_expiry, dte, strike,
+option_type, open, high, low, close, volume, open_interest, spot, source, tradeable` plus
+non-canonical `meta_*` (ATM label, vendor IV, expiry code, spot source, vendor spot, source file).
+Bars are labelled by **minute start** (09:15 … 15:29 IST) in both sources.
 
-**Expiry resolution comes from NSE's own end-of-day files and fails closed.** Rahul stores only
-`expiry_code ∈ {1,2,3}`. For each trade date, NSE's F&O UDiFF bhavcopy lists every live NIFTY
-index-option expiry; sorted ascending, that listing *is* the 1st/2nd/3rd upcoming expiry. 656
-bhavcopies + 308 official 404s cover every calendar date 2024-01-01 .. 2026-08-21, each with URL
-and SHA256 (`data/reference/nse_udiff_provenance.csv`), and all 964 were independently
-re-retrieved byte-identical (`data/reference/nse_udiff_verification.csv`).
+**Contract identity** is `(contract_expiry, strike, option_type)` — never the ATM label.
+`expiry_date` is **point-in-time**: the expiry NSE listed on that trade date, the only one that
+may be used to price that observation. `contract_expiry` is **retrospective**: the expiry the
+same contract finally settled on, following NSE realignments
+(`data/reference/nse_expiry_realignments.csv`), used only to follow a contract across days. The
+one realigned case in the data is Senthil's December-2025 quarterly: 6,760 rows dated 2024 with
+`expiry_date=2025-12-24`, `contract_expiry=2025-12-30`, DTE measured to 2025-12-24.
 
-No weekday rule is correct: NIFTY moved from Thursday to Tuesday expiries (NSE/FAOP/68747),
-holidays move individual expiries (Monday 20-OCT-2025, Monday 30-MAR-2026, Monday 13-APR-2026),
-and existing contracts were **realigned** mid-life. In particular **25-SEP-2025 was never an
-expiry**: it was a listed contract date until 31-JUL-2025 EOD, when NSE realigned it to
-30-SEP-2025. The two were never live together. (The Phase-1 manual calendar listed both and
-resolved 24-SEP-2025 code 1 to 25-SEP; that is corrected.)
+**Spot.** Senthil: exact-minute join to the bundled index bars (100% matched; never filled).
+Rahul: `spot` is the per-minute consensus (median vendor spot over traded rows — all traded rows
+agree within 0.0085%); the vendor's own value is kept in `meta_source_spot`. Validated on all
+387 days against NSE's put-call-parity forward (within ±0.5%).
 
-Result: **all 387 Rahul trading days resolve all three expiry codes, and all 15,504,535 option
-rows resolve** (Phase 1: 63 days, 3,320,270 rows). Resolution outside official coverage still
-raises `InsufficientCalendarError`; there is no weekday-arithmetic fallback anywhere.
+**Quarantine, never silent deletion.** `raw = canonical + quarantined + rejected` holds exactly
+for both sources (70,991,605 = 70,514,807 + 476,798 + 0). Rahul quarantine (180,488 rows, all
+zero-volume): another index's rows mixed into the file (`foreign_underlying`, 39,798 — this is the
+whole 10,800–67,100 "extreme strike" range), contracts NSE did not list that day (2,782), and
+same-key duplicates (137,908). Senthil quarantine (296,310): same-key duplicates in 12 files on
+2024-04-18/19 whose values conflict with no evidence to choose.
 
-**Contract identity across realignments.** A contract's `expiry_date` can change during its
-life (Senthil's 2024 files carry `2025-12-24`, later realigned to `2025-12-30`). Identity
-`(expiry_date, strike, option_type)` is correct per trade date; joins across a realignment must
-map old → new via `data/reference/nse_expiry_realignments.csv`. No Rahul code 1-3 contract is
-affected.
-
-**Other limitations.** Official NSE data is end-of-day, so Rahul is verified per day (range and
-open interest), not per minute. Senthil (2024) and Rahul (2025-26) do not overlap, so no
-bar-level cross-source check is possible. The earlier note that the Rahul archive ends
-2026-07-14 is wrong: a full pass measures 2026-07-24.
-
-## Layout
-
-```
-data/raw/         immutable source archives (git-ignored)
-data/reference/   official NSE expiry listings, calendar, provenance, circulars (committed)
-data/reference/nse_udiff_cache/   distilled listings + probe rows (git-ignored, regenerable)
-data/processed/   canonical store (Phase 2, git-ignored)
-data/audit/       per-partition manifests (Phase 2)
-src/data/         schema, timeutils, readers, calendar, NSE acquisition, validation, audits
-tests/            pytest suite
-reports/          data_foundation_audit.{json,md}, expiry_calendar_audit.{json,md}
-```
+**Quality flags** (`data.quality`, computed at read time, never stored): `valid_price`,
+`has_volume`, `spot_valid`, `in_regular_window`, `stale_suspect` (zero volume or vendor spot off
+consensus), `at_tick_floor`, `volume_overflow_suspect`, and the *preliminary*
+`iv_candidate` / `backtest_candidate`. Zero-volume bars repeat an earlier close (sometimes days
+old) and are kept for the minute grid but are never fresh prices. Positive volume is a necessary,
+not sufficient, condition for an execution.
 
 ## Usage
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"   # calendar: stdlib + pytest
-.venv/bin/pip install -e ".[store]"                           # Parquet store work: pyarrow, numpy
+python3 -m venv .venv && .venv/bin/pip install -e ".[dev,store]"
 #   tested with Python 3.14.10, pytest 9.2.0, pyarrow 26.0.1, numpy 2.5.5
 
-.venv/bin/python -m pytest                                # full suite
+.venv/bin/python -m pytest                                   # full suite
 
-# Expiry calendar: acquire -> re-verify -> build -> audit
-PYTHONPATH=src .venv/bin/python -m data.nse_acquire --from 2024-01-01 --to 2026-08-21
-PYTHONPATH=src .venv/bin/python -m data.nse_acquire --from 2024-01-01 --to 2026-08-21 --verify
-PYTHONPATH=src .venv/bin/python -m data.build_calendar --rescan-rahul
-PYTHONPATH=src .venv/bin/python -m data.expiry_audit      # ~40 s + ~7 min first-run downloads
+PYTHONPATH=src .venv/bin/python -m data.build_store rahul     # ~6 min, ~0.9 GB peak RSS
+PYTHONPATH=src .venv/bin/python -m data.build_store senthil   # ~13 min, ~1.0 GB peak RSS
+PYTHONPATH=src .venv/bin/python -m data.dataset_profile       # ~5 min -> reports/phase2b_dataset_profile.*
+PYTHONPATH=src .venv/bin/python -m data.expiry_audit          # calendar audit (uses the local NSE cache)
 
-PYTHONPATH=src .venv/bin/python -m data.audit             # Phase-1 real-data audit (~60 s)
+# one physical contract's minute history, option + spot, across days
+PYTHONPATH=src .venv/bin/python -m data.query rahul 2025-09-30 24800 CE --from 2025-09-22 --to 2025-09-30
 ```
 
-If NSE is unreachable, the calendar still builds from the git-ignored cache
-(`data/reference/nse_udiff_cache/`) — and the committed `data/reference/nse_expiry_listings.csv`
-alone is enough for `ListedExpiryCalendar`. To rebuild the cache offline, save the official
-`BhavCopy_NSE_FO_0_0_0_<YYYYMMDD>_F_0000.csv.zip` files in a directory and run
-`python -m data.nse_acquire --from ... --to ... --import-dir DIR`; each import records the SHA256
-of the exact local bytes, which can be compared with the committed ledger. A missing local file
-is recorded as an error, never as a holiday.
-
-`PYTHONPATH=src` is required because the repository root also contains a `data/` directory.
+Local inputs (git-ignored): the two Kaggle zips in `data/raw/`, and for the Rahul build one
+official contract list per Rahul trade date in `data/reference/nse_udiff_cache/probes/`. Those are
+created by `python -m data.expiry_audit` (downloads NSE bhavcopies and checks each SHA256 against
+the committed ledger) or offline by `python -m data.expiry_audit --import-dir DIR` from saved
+official `BhavCopy_NSE_FO_0_0_0_<YYYYMMDD>_F_0000.csv.zip` files. The build never downloads and
+fails closed, naming any missing file. Without local data, all synthetic tests run and real-data
+tests skip with the missing input in the reason. Rebuilds are atomic (staging → partial →
+rename) and byte-identical.
 
 ```python
-from data.expiry_calendar import ListedExpiryCalendar
-from data.rahul_reader import RahulReader
+import datetime as dt
+from data.query import contract_history          # PYTHONPATH=src
 
-calendar = ListedExpiryCalendar.from_csv()    # official per-trade-date NSE listings
-reader = RahulReader("data/raw/rahul/....zip", calendar)   # fails closed by default
+t = contract_history("rahul", dt.date(2025, 9, 30), 24800, "CE",
+                     start=dt.date(2025, 9, 22), end=dt.date(2025, 9, 30))
+fresh = t.filter(t["iv_candidate"])              # traded, non-stale, valid price and spot
+print(t.num_rows, fresh.num_rows)               # 2624 2506 (7 days; vendor label ATM-10 -> ATM+4)
 
-for bar in reader.iter_bars(limit=1000):      # streams; never extracts the CSV
-    print(bar.contract_id, bar.timestamp_ist, bar.close, bar.tradeable)
+from data.canonical_store import open_store      # any pyarrow.dataset query, quarantine excluded
+ds = open_store("data/processed/senthil")
+print(ds.count_rows())                           # 55190760
 ```
 
-Every check the audit makes is reproducible: `reports/data_foundation_audit.md` separates
-findings into CONFIRMED, INFERRED and UNRESOLVED, and nothing is asserted about NSE data that
-was not actually observed.
+## Expiry calendar (Phase 2a)
+
+Expiries come only from NSE's own F&O UDiFF bhavcopies: 656 files + 308 official 404s cover every
+calendar date 2024-01-01 .. 2026-08-21, each with URL and SHA256, all independently re-retrieved
+byte-identical. 25-SEP-2025 was never an expiry (realigned to 30-SEP-2025 at 31-JUL-2025 EOD,
+NSE/FAOP/68747). All 387 Rahul days resolve expiry codes 1–3, confirmed on 1,161/1,161
+(date, code) pairs by NSE's official daily ranges and open interest
+([reports/expiry_calendar_audit.md](reports/expiry_calendar_audit.md)). No weekday arithmetic
+exists anywhere.
+
+## Known limitations (details in PROJECT_STATUS.md)
+
+* Rahul follows only ATM±10 strikes of the 3 nearest expiries: 39.75% of contracts that expire
+  inside the archive disappear before their last trading day. Of 2,306 prospective 5-day entries,
+  974 break after entry; complete paths are a calm-market survivor subsample (median |spot move|
+  complete vs broken 0.58% vs 1.66%). Senthil: 256 of 1,470 break (0.92% vs 1.41%).
+* Spot and option bars are start-labelled: information in bar t may be acted on at t+1 minute
+  at the earliest (this includes Rahul's per-minute spot consensus).
+* No futures in either archive; any hedge instrument must be the index itself or synthetic.
+* Verification against NSE is end-of-day; individual minute bars are vendor data.
+* Senthil (2024) and Rahul (2025-26) do not overlap.

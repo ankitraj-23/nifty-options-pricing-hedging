@@ -30,12 +30,13 @@ from __future__ import annotations
 import csv
 import io
 import zipfile
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Iterator, Literal
 
-from .errors import ExpiryCalendarError, MalformedRowError, SchemaError
+from .errors import ExpiryCalendarError, MalformedRowError, SchemaError, classify_rejection
 from .expiry_calendar import ExpiryCalendar
 from .schema import CanonicalBar, SourceMeta, normalize_option_type, normalize_strike
 from .timeutils import parse_utc_timestamp, to_ist
@@ -72,6 +73,17 @@ class ReaderStats:
     rows_skipped_unresolved_expiry: int = 0
     rows_skipped_malformed: int = 0
     unresolved_trade_dates: set[date] = field(default_factory=set)
+    #: Phase 2: rejected rows are classified, not just counted, so the build
+    #: manifest can reconcile rows_read == bars_emitted + every rejection reason.
+    malformed_reasons: Counter = field(default_factory=Counter)
+    malformed_samples: dict[str, list[str]] = field(default_factory=dict)
+
+    def record_malformed(self, reason: str, detail: str) -> None:
+        self.rows_skipped_malformed += 1
+        self.malformed_reasons[reason] += 1
+        bucket = self.malformed_samples.setdefault(reason, [])
+        if len(bucket) < 5:
+            bucket.append(detail[:500])
 
     def as_dict(self) -> dict[str, object]:
         return {
@@ -79,8 +91,18 @@ class ReaderStats:
             "bars_emitted": self.bars_emitted,
             "rows_skipped_unresolved_expiry": self.rows_skipped_unresolved_expiry,
             "rows_skipped_malformed": self.rows_skipped_malformed,
+            "malformed_reasons": dict(sorted(self.malformed_reasons.items())),
+            "malformed_samples": {k: v for k, v in sorted(self.malformed_samples.items())},
             "unresolved_trade_dates": sorted(d.isoformat() for d in self.unresolved_trade_dates),
         }
+
+    def reconciles(self) -> bool:
+        """Every row read must be accounted for exactly once."""
+        return self.rows_read == (
+            self.bars_emitted
+            + self.rows_skipped_unresolved_expiry
+            + self.rows_skipped_malformed
+        )
 
 
 def _to_float(value: str, field_name: str) -> float:
@@ -156,8 +178,8 @@ class RahulReader:
                 self.stats.rows_read += 1
                 try:
                     bar = self._build_bar(row, expiry_cache)
-                except MalformedRowError:
-                    self.stats.rows_skipped_malformed += 1
+                except MalformedRowError as exc:
+                    self.stats.record_malformed(classify_rejection(exc), f"row {self.stats.rows_read}: {exc}")
                     if self.strict:
                         raise
                     continue

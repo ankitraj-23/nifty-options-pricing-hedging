@@ -99,6 +99,9 @@ class SourceMeta:
     source_iv: float | None = None
     expiry_code: int | None = None
     source_file: str | None = None
+    #: How ``spot`` was obtained, or why it is absent.  Recorded explicitly so a
+    #: null spot is never mistaken for a value and never forward-filled.
+    spot_source: str | None = None
 
     def is_empty(self) -> bool:
         return all(v is None for v in asdict(self).values())
@@ -182,6 +185,7 @@ class CanonicalBar:
                     "meta_source_iv": self.meta.source_iv,
                     "meta_expiry_code": self.meta.expiry_code,
                     "meta_source_file": self.meta.source_file,
+                    "meta_spot_source": self.meta.spot_source,
                 }
             )
         return row

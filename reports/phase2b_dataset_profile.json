@@ -1,0 +1,1395 @@
+{
+  "sources": {
+    "rahul": {
+      "manifest": {
+        "store_format_version": "canonical-parquet-v2",
+        "built_at_utc": "2026-12-16T11:07:07+00:00",
+        "rows": 15324047,
+        "partitions": 387,
+        "files": 387,
+        "elapsed_seconds": 346.7,
+        "stream_seconds": 287.4,
+        "peak_rss_mb": 911.9,
+        "bytes_on_disk": 306783308,
+        "expiry_authority": "nse_udiff_fo_bhavcopy"
+      },
+      "reconciliation": {
+        "raw_rows_read": 15504535,
+        "canonical_rows": 15324047,
+        "quarantined_rows": 180488,
+        "rejected_malformed_rows": 0,
+        "formula": "raw_rows_read == canonical_rows + quarantined_rows + rejected_malformed_rows",
+        "reconciles": true,
+        "stored_canonical_rows_measured": 15324047,
+        "stored_quarantined_rows_measured": 180488,
+        "measured_reconciles": true
+      },
+      "quarantine": {
+        "by_reason": {
+          "contract_not_listed_by_nse": 2782,
+          "duplicate_conflict_unresolved": 81509,
+          "duplicate_conflict_untraded": 54582,
+          "duplicate_identical": 1817,
+          "foreign_underlying": 39798
+        },
+        "total": 180488,
+        "strike_range": [
+          10800.0,
+          67100.0
+        ]
+      },
+      "profile": {
+        "canonical_rows": 15324047,
+        "trading_days": 387,
+        "first_trade_date": "2025-01-01",
+        "last_trade_date": "2026-07-24",
+        "unique_contracts": 7031,
+        "unique_expiries_point_in_time": 85,
+        "unique_expiries_contract": 85,
+        "ce_rows": 7658357,
+        "pe_rows": 7665690,
+        "first_timestamp_utc": "2025-01-01T03:45:00Z",
+        "last_timestamp_utc": "2026-07-24T09:59:00Z",
+        "flag_counts": {
+          "valid_price": 15324047,
+          "invalid_ohlc": 0,
+          "has_volume": 13368157,
+          "spot_valid": 15324047,
+          "in_regular_window": 15323327,
+          "expired": 0,
+          "source_spot_deviates": 2190,
+          "stale_suspect": 1955890,
+          "at_tick_floor": 18737,
+          "volume_overflow_suspect": 0,
+          "iv_candidate": 13348810,
+          "backtest_candidate": 13367437
+        },
+        "flag_pct": {
+          "valid_price": 100.0,
+          "invalid_ohlc": 0.0,
+          "has_volume": 87.2365,
+          "spot_valid": 100.0,
+          "in_regular_window": 99.9953,
+          "expired": 0.0,
+          "source_spot_deviates": 0.0143,
+          "stale_suspect": 12.7635,
+          "at_tick_floor": 0.1223,
+          "volume_overflow_suspect": 0.0,
+          "iv_candidate": 87.1102,
+          "backtest_candidate": 87.2318
+        },
+        "zero_volume_pct": 12.7634,
+        "zero_volume_rows_with_flat_ohlc_pct": 100.0,
+        "missing_spot_rows": 0,
+        "missing_spot_pct": 0.0,
+        "duplicate_key_rows": 0,
+        "invalid_price_rows": 0,
+        "exclusive_status": {
+          "invalid_price": 0,
+          "missing_spot": 0,
+          "outside_regular_window": 720,
+          "expired": 0,
+          "zero_volume": 1955890,
+          "source_spot_deviates": 0,
+          "at_tick_floor": 18627,
+          "iv_candidate": 13348810
+        },
+        "exclusive_status_sums_to_rows": true,
+        "dte_distribution": {
+          "0": 1291500,
+          "1": 1181200,
+          "2": 551313,
+          "3": 535419,
+          "4": 692984,
+          "5-7": 2949169,
+          "8-14": 4984502,
+          "15-30": 3137960,
+          "31-90": 0,
+          ">90": 0
+        },
+        "dte_quantiles": {
+          "p00": 0.0,
+          "p01": 0.0,
+          "p50": 8.0,
+          "p99": 20.0,
+          "p100": 21.0
+        },
+        "moneyness_K_over_S_minus_1": {
+          "[-1.000,-0.100)": 0,
+          "[-0.100,-0.050)": 1,
+          "[-0.050,-0.020)": 465804,
+          "[-0.020,-0.010)": 3254697,
+          "[-0.010,-0.005)": 1823833,
+          "[-0.005,+0.005)": 4165460,
+          "[+0.005,+0.010)": 1837213,
+          "[+0.010,+0.020)": 3298625,
+          "[+0.020,+0.050)": 477772,
+          "[+0.050,+0.100)": 642,
+          "[+0.100,+10.000)": 0
+        },
+        "strike_over_spot_minus_1_range": [
+          -0.0613,
+          0.0828
+        ],
+        "point_in_time_expiry_violations": [],
+        "point_in_time_expiry_violation_count": 0,
+        "expiry_code_rank_violations": [],
+        "realigned_rows": {},
+        "open_interest": {
+          "null_rows": 0,
+          "zero_rows": 3916,
+          "traded_rows_with_zero_oi": 389
+        },
+        "max_volume_in_a_minute": 107668145,
+        "traded_volume_quantiles": {
+          "p50": 8100.0,
+          "p90": 452400.0,
+          "p99": 33326710.143996,
+          "p100": 107668145.0
+        },
+        "non_standard_session_days": {
+          "2025-01-02": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-01-20": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-02-05": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-02-20": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-02-24": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-02-25": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-02-28": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-03-13": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-03-18": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-04-01": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-04-08": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-04-30": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-05-13": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-05-26": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-06-02": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-07-31": {
+            "minutes": 376,
+            "first_ist": "09:15",
+            "last_ist": "15:30"
+          },
+          "2025-10-21": {
+            "minutes": 105,
+            "first_ist": "13:45",
+            "last_ist": "15:29"
+          },
+          "2026-03-27": {
+            "minutes": 371,
+            "first_ist": "09:19",
+            "last_ist": "15:29"
+          },
+          "2026-04-28": {
+            "minutes": 374,
+            "first_ist": "09:15",
+            "last_ist": "15:29"
+          },
+          "2026-07-20": {
+            "minutes": 373,
+            "first_ist": "09:17",
+            "last_ist": "15:29"
+          }
+        }
+      },
+      "special_sessions": {
+        "muhurat": [
+          "2025-10-21"
+        ],
+        "weekend": [
+          "2025-02-01",
+          "2026-02-01"
+        ]
+      },
+      "storage": {
+        "canonical_bytes": 300849817,
+        "quarantine_bytes": 5909494,
+        "total_bytes": 306783687,
+        "files_measured": 387,
+        "raw_archive_bytes": 339906867
+      },
+      "continuity": {
+        "contracts": 7031,
+        "contracts_observed_at_least_n_trading_days": {
+          "1": 7031,
+          "2": 6240,
+          "3": 5660,
+          "5": 4660
+        },
+        "contracts_with_contiguous_day_runs": 4451,
+        "contracts_expiring_inside_archive": 6863,
+        "of_which_disappear_before_their_last_trading_day": 2728,
+        "permanent_disappearance_pct": 39.75,
+        "contract_days": 52338,
+        "contract_days_with_all_375_minutes": 26891,
+        "contract_days_with_all_375_minutes_pct": 51.38,
+        "missing_minute_share_within_observed_span": {
+          "p50": 0.0,
+          "p90": 0.5,
+          "p99": 0.929078,
+          "mean": 0.1189
+        },
+        "missing_minute_share_of_full_session": {
+          "p50": 0.0,
+          "p90": 0.874667,
+          "p99": 0.994667,
+          "mean": 0.2193
+        }
+      },
+      "hedging_paths": {
+        "H1": {
+          "observed": {
+            "starts": 2322,
+            "entries": 2306,
+            "no_entry": 16,
+            "complete": {
+              "15min": 2016,
+              "30min": 2054,
+              "60min": 2101,
+              "daily": 2198
+            },
+            "complete_pct_of_entries": {
+              "15min": 87.42,
+              "30min": 89.07,
+              "60min": 91.11,
+              "daily": 95.32
+            },
+            "matched_all_four_computed": 2016,
+            "broken_after_entry": 290,
+            "first_break_trading_day_offset": {
+              "0": 290
+            },
+            "truncated_by_expiry": 0,
+            "full_horizon_entries": 2306,
+            "complete_full_horizon": {
+              "15min": 2016,
+              "30min": 2054,
+              "60min": 2101,
+              "daily": 2198
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 2016,
+                "p50": 0.00345,
+                "p90": 0.008938
+              },
+              "broken": {
+                "n": 290,
+                "p50": 0.005988,
+                "p90": 0.015
+              }
+            }
+          },
+          "fresh": {
+            "starts": 2322,
+            "entries": 2306,
+            "no_entry": 16,
+            "complete": {
+              "15min": 2009,
+              "30min": 2060,
+              "60min": 2100,
+              "daily": 2192
+            },
+            "complete_pct_of_entries": {
+              "15min": 87.12,
+              "30min": 89.33,
+              "60min": 91.07,
+              "daily": 95.06
+            },
+            "matched_all_four_computed": 2009,
+            "broken_after_entry": 297,
+            "first_break_trading_day_offset": {
+              "0": 297
+            },
+            "truncated_by_expiry": 0,
+            "full_horizon_entries": 2306,
+            "complete_full_horizon": {
+              "15min": 2009,
+              "30min": 2060,
+              "60min": 2100,
+              "daily": 2192
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 2009,
+                "p50": 0.003482,
+                "p90": 0.00895
+              },
+              "broken": {
+                "n": 297,
+                "p50": 0.005784,
+                "p90": 0.015
+              }
+            }
+          }
+        },
+        "H2": {
+          "observed": {
+            "starts": 2322,
+            "entries": 2306,
+            "no_entry": 16,
+            "complete": {
+              "15min": 1728,
+              "30min": 1764,
+              "60min": 1798,
+              "daily": 1996
+            },
+            "complete_pct_of_entries": {
+              "15min": 74.93,
+              "30min": 76.5,
+              "60min": 77.97,
+              "daily": 86.56
+            },
+            "matched_all_four_computed": 1728,
+            "broken_after_entry": 578,
+            "first_break_trading_day_offset": {
+              "0": 290,
+              "1": 288
+            },
+            "truncated_by_expiry": 170,
+            "full_horizon_entries": 2136,
+            "complete_full_horizon": {
+              "15min": 1558,
+              "30min": 1594,
+              "60min": 1628,
+              "daily": 1826
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 1728,
+                "p50": 0.004779,
+                "p90": 0.0138
+              },
+              "broken": {
+                "n": 578,
+                "p50": 0.009858,
+                "p90": 0.024919
+              }
+            }
+          },
+          "fresh": {
+            "starts": 2322,
+            "entries": 2306,
+            "no_entry": 16,
+            "complete": {
+              "15min": 1725,
+              "30min": 1766,
+              "60min": 1800,
+              "daily": 1997
+            },
+            "complete_pct_of_entries": {
+              "15min": 74.8,
+              "30min": 76.58,
+              "60min": 78.06,
+              "daily": 86.6
+            },
+            "matched_all_four_computed": 1725,
+            "broken_after_entry": 581,
+            "first_break_trading_day_offset": {
+              "0": 297,
+              "1": 284
+            },
+            "truncated_by_expiry": 170,
+            "full_horizon_entries": 2136,
+            "complete_full_horizon": {
+              "15min": 1556,
+              "30min": 1597,
+              "60min": 1631,
+              "daily": 1828
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 1725,
+                "p50": 0.004867,
+                "p90": 0.013653
+              },
+              "broken": {
+                "n": 581,
+                "p50": 0.009726,
+                "p90": 0.024919
+              }
+            }
+          }
+        },
+        "H3": {
+          "observed": {
+            "starts": 2322,
+            "entries": 2306,
+            "no_entry": 16,
+            "complete": {
+              "15min": 1566,
+              "30min": 1594,
+              "60min": 1636,
+              "daily": 1872
+            },
+            "complete_pct_of_entries": {
+              "15min": 67.91,
+              "30min": 69.12,
+              "60min": 70.95,
+              "daily": 81.18
+            },
+            "matched_all_four_computed": 1566,
+            "broken_after_entry": 740,
+            "first_break_trading_day_offset": {
+              "0": 290,
+              "1": 288,
+              "2": 162
+            },
+            "truncated_by_expiry": 336,
+            "full_horizon_entries": 1970,
+            "complete_full_horizon": {
+              "15min": 1242,
+              "30min": 1270,
+              "60min": 1312,
+              "daily": 1544
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 1566,
+                "p50": 0.005488,
+                "p90": 0.014189
+              },
+              "broken": {
+                "n": 740,
+                "p50": 0.01262,
+                "p90": 0.03082
+              }
+            }
+          },
+          "fresh": {
+            "starts": 2322,
+            "entries": 2306,
+            "no_entry": 16,
+            "complete": {
+              "15min": 1563,
+              "30min": 1598,
+              "60min": 1632,
+              "daily": 1870
+            },
+            "complete_pct_of_entries": {
+              "15min": 67.78,
+              "30min": 69.3,
+              "60min": 70.77,
+              "daily": 81.09
+            },
+            "matched_all_four_computed": 1563,
+            "broken_after_entry": 743,
+            "first_break_trading_day_offset": {
+              "0": 297,
+              "1": 284,
+              "2": 162
+            },
+            "truncated_by_expiry": 336,
+            "full_horizon_entries": 1970,
+            "complete_full_horizon": {
+              "15min": 1241,
+              "30min": 1276,
+              "60min": 1310,
+              "daily": 1544
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 1563,
+                "p50": 0.005529,
+                "p90": 0.014593
+              },
+              "broken": {
+                "n": 743,
+                "p50": 0.012246,
+                "p90": 0.030271
+              }
+            }
+          }
+        },
+        "H5": {
+          "observed": {
+            "starts": 2322,
+            "entries": 2306,
+            "no_entry": 16,
+            "complete": {
+              "15min": 1332,
+              "30min": 1356,
+              "60min": 1381,
+              "daily": 1621
+            },
+            "complete_pct_of_entries": {
+              "15min": 57.76,
+              "30min": 58.8,
+              "60min": 59.89,
+              "daily": 70.29
+            },
+            "matched_all_four_computed": 1332,
+            "broken_after_entry": 974,
+            "first_break_trading_day_offset": {
+              "0": 290,
+              "1": 288,
+              "2": 162,
+              "3": 144,
+              "4": 90
+            },
+            "truncated_by_expiry": 670,
+            "full_horizon_entries": 1636,
+            "complete_full_horizon": {
+              "15min": 756,
+              "30min": 780,
+              "60min": 801,
+              "daily": 1009
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 1332,
+                "p50": 0.005806,
+                "p90": 0.01524
+              },
+              "broken": {
+                "n": 974,
+                "p50": 0.01661,
+                "p90": 0.036145
+              }
+            }
+          },
+          "fresh": {
+            "starts": 2322,
+            "entries": 2306,
+            "no_entry": 16,
+            "complete": {
+              "15min": 1320,
+              "30min": 1343,
+              "60min": 1368,
+              "daily": 1617
+            },
+            "complete_pct_of_entries": {
+              "15min": 57.24,
+              "30min": 58.24,
+              "60min": 59.32,
+              "daily": 70.12
+            },
+            "matched_all_four_computed": 1320,
+            "broken_after_entry": 986,
+            "first_break_trading_day_offset": {
+              "0": 297,
+              "1": 284,
+              "2": 162,
+              "3": 156,
+              "4": 87
+            },
+            "truncated_by_expiry": 670,
+            "full_horizon_entries": 1636,
+            "complete_full_horizon": {
+              "15min": 744,
+              "30min": 767,
+              "60min": 788,
+              "daily": 1007
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 1320,
+                "p50": 0.005757,
+                "p90": 0.015051
+              },
+              "broken": {
+                "n": 986,
+                "p50": 0.01661,
+                "p90": 0.035107
+              }
+            }
+          }
+        },
+        "official_trading_days": 387,
+        "official_trading_days_missing_from_data": [],
+        "special_session_windows": {
+          "2025-10-21": [
+            270,
+            374
+          ]
+        }
+      },
+      "lag_alignment": {
+        "days_sampled": 40,
+        "median_corr_by_lag_minutes": {
+          "-2": -0.026,
+          "-1": -0.017,
+          "0": 0.866,
+          "1": 0.062,
+          "2": -0.013
+        },
+        "peak_at_lag_0": true
+      },
+      "profile_seconds": 63.3,
+      "spot_parity_check": {
+        "days_checked": 387,
+        "consensus_minus_forward_over_forward": {
+          "p00": -0.005019,
+          "p01": -0.004296,
+          "p50": -0.000906,
+          "p99": 0.002082,
+          "p100": 0.003087
+        },
+        "days_within_1pct": 387,
+        "worst_days": [
+          [
+            0.005019301764973557,
+            "2026-05-29",
+            23609.3,
+            23728.4
+          ],
+          [
+            0.004562676714113756,
+            "2025-03-25",
+            23605.95,
+            23714.15
+          ],
+          [
+            0.004457266621136438,
+            "2026-06-03",
+            23396.2,
+            23500.95
+          ],
+          [
+            0.0043221156807588855,
+            "2025-04-30",
+            24246.25,
+            24351.5
+          ],
+          [
+            0.004291465564356588,
+            "2025-10-23",
+            25870.3,
+            25981.8
+          ]
+        ],
+        "passed": true
+      },
+      "spot_consensus": {
+        "column_spot": "rahul_minute_consensus",
+        "column_meta_source_spot": "vendor spot_price of the row, unmodified",
+        "minutes": 144864,
+        "minutes_without_traded_row": 50,
+        "rows_unparseable_in_consensus_pass": 0,
+        "max_relative_spread_among_traded_rows": 8.5e-05,
+        "rule": "median of spot_price over rows with volume > 0 in that minute"
+      }
+    },
+    "senthil": {
+      "manifest": {
+        "store_format_version": "canonical-parquet-v2",
+        "built_at_utc": "2026-12-16T11:20:07+00:00",
+        "rows": 55190760,
+        "partitions": 245,
+        "files": 245,
+        "elapsed_seconds": 780.7,
+        "stream_seconds": 745.3,
+        "peak_rss_mb": 1078.6,
+        "bytes_on_disk": 439868392,
+        "expiry_authority": "senthil_filename"
+      },
+      "reconciliation": {
+        "raw_rows_read": 55487070,
+        "canonical_rows": 55190760,
+        "quarantined_rows": 296310,
+        "rejected_malformed_rows": 0,
+        "formula": "raw_rows_read == canonical_rows + quarantined_rows + rejected_malformed_rows",
+        "reconciles": true,
+        "stored_canonical_rows_measured": 55190760,
+        "stored_quarantined_rows_measured": 296310,
+        "measured_reconciles": true
+      },
+      "quarantine": {
+        "by_reason": {
+          "duplicate_conflict_unresolved": 294522,
+          "duplicate_conflict_untraded": 1788
+        },
+        "total": 296310,
+        "strike_range": [
+          19600.0,
+          24500.0
+        ]
+      },
+      "profile": {
+        "canonical_rows": 55190760,
+        "trading_days": 245,
+        "first_trade_date": "2024-01-01",
+        "last_trade_date": "2024-12-31",
+        "unique_contracts": 10579,
+        "unique_expiries_point_in_time": 60,
+        "unique_expiries_contract": 60,
+        "ce_rows": 28306806,
+        "pe_rows": 26883954,
+        "first_timestamp_utc": "2024-01-01T03:45:00Z",
+        "last_timestamp_utc": "2024-12-31T09:59:00Z",
+        "flag_counts": {
+          "valid_price": 55190760,
+          "invalid_ohlc": 0,
+          "has_volume": 27315564,
+          "spot_valid": 55190760,
+          "in_regular_window": 55190760,
+          "expired": 0,
+          "source_spot_deviates": 0,
+          "stale_suspect": 27875196,
+          "at_tick_floor": 260622,
+          "volume_overflow_suspect": 6,
+          "iv_candidate": 27143097,
+          "backtest_candidate": 27315564
+        },
+        "flag_pct": {
+          "valid_price": 100.0,
+          "invalid_ohlc": 0.0,
+          "has_volume": 49.493,
+          "spot_valid": 100.0,
+          "in_regular_window": 100.0,
+          "expired": 0.0,
+          "source_spot_deviates": 0.0,
+          "stale_suspect": 50.507,
+          "at_tick_floor": 0.4722,
+          "volume_overflow_suspect": 0.0,
+          "iv_candidate": 49.1805,
+          "backtest_candidate": 49.493
+        },
+        "zero_volume_pct": 50.507,
+        "zero_volume_rows_with_flat_ohlc_pct": 97.2117,
+        "missing_spot_rows": 0,
+        "missing_spot_pct": 0.0,
+        "duplicate_key_rows": 0,
+        "invalid_price_rows": 0,
+        "exclusive_status": {
+          "invalid_price": 0,
+          "missing_spot": 0,
+          "outside_regular_window": 0,
+          "expired": 0,
+          "zero_volume": 27875196,
+          "source_spot_deviates": 0,
+          "at_tick_floor": 172467,
+          "iv_candidate": 27143097
+        },
+        "exclusive_status_sums_to_rows": true,
+        "dte_distribution": {
+          "0": 3288443,
+          "1": 2878683,
+          "2": 3287575,
+          "3": 2902842,
+          "4": 0,
+          "5-7": 5886380,
+          "8-14": 12200351,
+          "15-30": 17343705,
+          "31-90": 7313863,
+          ">90": 88918
+        },
+        "dte_quantiles": {
+          "p00": 0.0,
+          "p01": 0.0,
+          "p50": 13.0,
+          "p99": 83.0,
+          "p100": 433.0
+        },
+        "moneyness_K_over_S_minus_1": {
+          "[-1.000,-0.100)": 1612727,
+          "[-0.100,-0.050)": 9913525,
+          "[-0.050,-0.020)": 9312807,
+          "[-0.020,-0.010)": 3854332,
+          "[-0.010,-0.005)": 2049470,
+          "[-0.005,+0.005)": 4279898,
+          "[+0.005,+0.010)": 2034006,
+          "[+0.010,+0.020)": 3751888,
+          "[+0.020,+0.050)": 9266389,
+          "[+0.050,+0.100)": 8309676,
+          "[+0.100,+10.000)": 806042
+        },
+        "strike_over_spot_minus_1_range": [
+          -0.3897,
+          0.3237
+        ],
+        "point_in_time_expiry_violations": [],
+        "point_in_time_expiry_violation_count": 0,
+        "expiry_code_rank_violations": [],
+        "realigned_rows": {
+          "2025-12-24->2025-12-30": 6760
+        },
+        "open_interest": {
+          "null_rows": 0,
+          "zero_rows": 7554383,
+          "traded_rows_with_zero_oi": 21684
+        },
+        "max_volume_in_a_minute": 4327390146,
+        "traded_volume_quantiles": {
+          "p50": 1450.0,
+          "p90": 67775.0,
+          "p99": 15166153.722506,
+          "p100": 4327390146.0
+        },
+        "non_standard_session_days": {
+          "2024-12-19": {
+            "minutes": 374,
+            "first_ist": "09:15",
+            "last_ist": "15:29"
+          }
+        }
+      },
+      "special_sessions": {
+        "muhurat": [],
+        "weekend": []
+      },
+      "storage": {
+        "canonical_bytes": 436228849,
+        "quarantine_bytes": 3628783,
+        "total_bytes": 439868772,
+        "files_measured": 245,
+        "raw_archive_bytes": 426217253
+      },
+      "continuity": {
+        "contracts": 10579,
+        "contracts_observed_at_least_n_trading_days": {
+          "1": 10579,
+          "2": 10398,
+          "3": 10220,
+          "5": 9430
+        },
+        "contracts_with_contiguous_day_runs": 9176,
+        "contracts_expiring_inside_archive": 9750,
+        "of_which_disappear_before_their_last_trading_day": 570,
+        "permanent_disappearance_pct": 5.85,
+        "contract_days": 177233,
+        "contract_days_with_all_375_minutes": 74460,
+        "contract_days_with_all_375_minutes_pct": 42.01,
+        "missing_minute_share_within_observed_span": {
+          "p50": 0.005333,
+          "p90": 0.604209,
+          "p99": 0.957219,
+          "mean": 0.1507
+        },
+        "missing_minute_share_of_full_session": {
+          "p50": 0.008,
+          "p90": 0.701333,
+          "p99": 0.986667,
+          "mean": 0.1696
+        }
+      },
+      "hedging_paths": {
+        "H1": {
+          "observed": {
+            "starts": 1494,
+            "entries": 1470,
+            "no_entry": 24,
+            "complete": {
+              "15min": 1374,
+              "30min": 1390,
+              "60min": 1411,
+              "daily": 1451
+            },
+            "complete_pct_of_entries": {
+              "15min": 93.47,
+              "30min": 94.56,
+              "60min": 95.99,
+              "daily": 98.71
+            },
+            "matched_all_four_computed": 1374,
+            "broken_after_entry": 96,
+            "first_break_trading_day_offset": {
+              "0": 96
+            },
+            "truncated_by_expiry": 0,
+            "full_horizon_entries": 1470,
+            "complete_full_horizon": {
+              "15min": 1374,
+              "30min": 1390,
+              "60min": 1411,
+              "daily": 1451
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 1374,
+                "p50": 0.003879,
+                "p90": 0.01152
+              },
+              "broken": {
+                "n": 96,
+                "p50": 0.006574,
+                "p90": 0.015931
+              }
+            }
+          },
+          "fresh": {
+            "starts": 1494,
+            "entries": 1469,
+            "no_entry": 25,
+            "complete": {
+              "15min": 1357,
+              "30min": 1381,
+              "60min": 1397,
+              "daily": 1445
+            },
+            "complete_pct_of_entries": {
+              "15min": 92.38,
+              "30min": 94.01,
+              "60min": 95.1,
+              "daily": 98.37
+            },
+            "matched_all_four_computed": 1357,
+            "broken_after_entry": 112,
+            "first_break_trading_day_offset": {
+              "0": 112
+            },
+            "truncated_by_expiry": 0,
+            "full_horizon_entries": 1469,
+            "complete_full_horizon": {
+              "15min": 1357,
+              "30min": 1381,
+              "60min": 1397,
+              "daily": 1445
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 1357,
+                "p50": 0.003894,
+                "p90": 0.01151
+              },
+              "broken": {
+                "n": 112,
+                "p50": 0.005131,
+                "p90": 0.015842
+              }
+            }
+          }
+        },
+        "H2": {
+          "observed": {
+            "starts": 1494,
+            "entries": 1470,
+            "no_entry": 24,
+            "complete": {
+              "15min": 1312,
+              "30min": 1333,
+              "60min": 1352,
+              "daily": 1410
+            },
+            "complete_pct_of_entries": {
+              "15min": 89.25,
+              "30min": 90.68,
+              "60min": 91.97,
+              "daily": 95.92
+            },
+            "matched_all_four_computed": 1312,
+            "broken_after_entry": 158,
+            "first_break_trading_day_offset": {
+              "0": 96,
+              "1": 62
+            },
+            "truncated_by_expiry": 110,
+            "full_horizon_entries": 1360,
+            "complete_full_horizon": {
+              "15min": 1204,
+              "30min": 1225,
+              "60min": 1244,
+              "daily": 1302
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 1312,
+                "p50": 0.005739,
+                "p90": 0.01564
+              },
+              "broken": {
+                "n": 136,
+                "p50": 0.007857,
+                "p90": 0.023931
+              }
+            }
+          },
+          "fresh": {
+            "starts": 1494,
+            "entries": 1469,
+            "no_entry": 25,
+            "complete": {
+              "15min": 1252,
+              "30min": 1277,
+              "60min": 1297,
+              "daily": 1414
+            },
+            "complete_pct_of_entries": {
+              "15min": 85.23,
+              "30min": 86.93,
+              "60min": 88.29,
+              "daily": 96.26
+            },
+            "matched_all_four_computed": 1252,
+            "broken_after_entry": 217,
+            "first_break_trading_day_offset": {
+              "0": 112,
+              "1": 105
+            },
+            "truncated_by_expiry": 110,
+            "full_horizon_entries": 1359,
+            "complete_full_horizon": {
+              "15min": 1144,
+              "30min": 1169,
+              "60min": 1189,
+              "daily": 1305
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 1252,
+                "p50": 0.005609,
+                "p90": 0.015596
+              },
+              "broken": {
+                "n": 195,
+                "p50": 0.007347,
+                "p90": 0.023931
+              }
+            }
+          }
+        },
+        "H3": {
+          "observed": {
+            "starts": 1494,
+            "entries": 1470,
+            "no_entry": 24,
+            "complete": {
+              "15min": 1270,
+              "30min": 1295,
+              "60min": 1311,
+              "daily": 1379
+            },
+            "complete_pct_of_entries": {
+              "15min": 86.39,
+              "30min": 88.1,
+              "60min": 89.18,
+              "daily": 93.81
+            },
+            "matched_all_four_computed": 1270,
+            "broken_after_entry": 200,
+            "first_break_trading_day_offset": {
+              "0": 96,
+              "1": 62,
+              "2": 42
+            },
+            "truncated_by_expiry": 220,
+            "full_horizon_entries": 1250,
+            "complete_full_horizon": {
+              "15min": 1054,
+              "30min": 1079,
+              "60min": 1095,
+              "daily": 1163
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 1270,
+                "p50": 0.007363,
+                "p90": 0.020243
+              },
+              "broken": {
+                "n": 184,
+                "p50": 0.011882,
+                "p90": 0.025566
+              }
+            }
+          },
+          "fresh": {
+            "starts": 1494,
+            "entries": 1469,
+            "no_entry": 25,
+            "complete": {
+              "15min": 1182,
+              "30min": 1207,
+              "60min": 1230,
+              "daily": 1379
+            },
+            "complete_pct_of_entries": {
+              "15min": 80.46,
+              "30min": 82.16,
+              "60min": 83.73,
+              "daily": 93.87
+            },
+            "matched_all_four_computed": 1182,
+            "broken_after_entry": 287,
+            "first_break_trading_day_offset": {
+              "0": 112,
+              "1": 105,
+              "2": 70
+            },
+            "truncated_by_expiry": 220,
+            "full_horizon_entries": 1249,
+            "complete_full_horizon": {
+              "15min": 967,
+              "30min": 992,
+              "60min": 1015,
+              "daily": 1160
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 1182,
+                "p50": 0.00715,
+                "p90": 0.018865
+              },
+              "broken": {
+                "n": 271,
+                "p50": 0.011272,
+                "p90": 0.026112
+              }
+            }
+          }
+        },
+        "H5": {
+          "observed": {
+            "starts": 1494,
+            "entries": 1470,
+            "no_entry": 24,
+            "complete": {
+              "15min": 1214,
+              "30min": 1237,
+              "60min": 1257,
+              "daily": 1336
+            },
+            "complete_pct_of_entries": {
+              "15min": 82.59,
+              "30min": 84.15,
+              "60min": 85.51,
+              "daily": 90.88
+            },
+            "matched_all_four_computed": 1214,
+            "broken_after_entry": 256,
+            "first_break_trading_day_offset": {
+              "0": 96,
+              "1": 62,
+              "2": 42,
+              "3": 37,
+              "4": 19
+            },
+            "truncated_by_expiry": 434,
+            "full_horizon_entries": 1036,
+            "complete_full_horizon": {
+              "15min": 788,
+              "30min": 811,
+              "60min": 831,
+              "daily": 909
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 1214,
+                "p50": 0.009243,
+                "p90": 0.024494
+              },
+              "broken": {
+                "n": 240,
+                "p50": 0.014069,
+                "p90": 0.032204
+              }
+            }
+          },
+          "fresh": {
+            "starts": 1494,
+            "entries": 1469,
+            "no_entry": 25,
+            "complete": {
+              "15min": 1107,
+              "30min": 1133,
+              "60min": 1147,
+              "daily": 1329
+            },
+            "complete_pct_of_entries": {
+              "15min": 75.36,
+              "30min": 77.13,
+              "60min": 78.08,
+              "daily": 90.47
+            },
+            "matched_all_four_computed": 1107,
+            "broken_after_entry": 362,
+            "first_break_trading_day_offset": {
+              "0": 112,
+              "1": 105,
+              "2": 70,
+              "3": 42,
+              "4": 33
+            },
+            "truncated_by_expiry": 434,
+            "full_horizon_entries": 1035,
+            "complete_full_horizon": {
+              "15min": 686,
+              "30min": 710,
+              "60min": 724,
+              "daily": 899
+            },
+            "abs_log_spot_move": {
+              "complete": {
+                "n": 1107,
+                "p50": 0.008977,
+                "p90": 0.023343
+              },
+              "broken": {
+                "n": 346,
+                "p50": 0.014688,
+                "p90": 0.032204
+              }
+            }
+          }
+        },
+        "official_trading_days": 249,
+        "official_trading_days_missing_from_data": [
+          "2024-01-20",
+          "2024-03-02",
+          "2024-05-18",
+          "2024-11-01"
+        ],
+        "special_session_windows": {}
+      },
+      "lag_alignment": {
+        "days_sampled": 39,
+        "median_corr_by_lag_minutes": {
+          "-2": -0.014,
+          "-1": -0.002,
+          "0": 0.868,
+          "1": 0.047,
+          "2": -0.005
+        },
+        "peak_at_lag_0": true
+      },
+      "profile_seconds": 214.1,
+      "spot_join": {
+        "policy": "trade_date + exact minute; never forward-filled or interpolated",
+        "timestamp_convention": "option and index bars both labelled by minute start (09:15..15:29, 375 bars); lag-0 return correlation verified by the profile",
+        "source": "senthil_index_minute",
+        "missing_label": "missing_index_minute",
+        "missing_policy": "keep the bar, leave spot null, label meta.spot_source",
+        "joined": 55487070,
+        "missing": 0,
+        "coverage_pct": 100.0,
+        "option_trade_dates_without_index_day": []
+      },
+      "index_audit": {
+        "members": [
+          "2024/2024Nifty/Nifty-2024APR.csv",
+          "2024/2024Nifty/Nifty-2024AUG.csv",
+          "2024/2024Nifty/Nifty-2024DEC.csv",
+          "2024/2024Nifty/Nifty-2024FEB.csv",
+          "2024/2024Nifty/Nifty-2024JAN.csv",
+          "2024/2024Nifty/Nifty-2024JUL.csv",
+          "2024/2024Nifty/Nifty-2024JUN.csv",
+          "2024/2024Nifty/Nifty-2024MAR.csv",
+          "2024/2024Nifty/Nifty-2024MAY.csv",
+          "2024/2024Nifty/Nifty-2024NOV.csv",
+          "2024/2024Nifty/Nifty-2024OCT.csv",
+          "2024/2024Nifty/Nifty-2024SEP.csv"
+        ],
+        "rows": 91875,
+        "distinct_minutes": 91875,
+        "duplicate_minutes": 0,
+        "duplicate_examples": [],
+        "invalid_ohlc_rows": 0,
+        "rows_outside_nse_session": 0,
+        "nonzero_volume_rows": 150,
+        "distinct_days": 245,
+        "bars_per_day_histogram": {
+          "375": 245
+        },
+        "first_minute": "2024-01-01 09:15:00",
+        "last_minute": "2024-12-31 15:29:00",
+        "min_close": 21146.3,
+        "max_close": 26273.45,
+        "session_window_assumed": "09:15..15:30 IST"
+      }
+    }
+  },
+  "combined": {
+    "canonical_rows": 70514807,
+    "ce_rows": 35965163,
+    "pe_rows": 34549644,
+    "trading_days": 632,
+    "missing_spot_rows": 0,
+    "duplicate_key_rows": 0,
+    "invalid_price_rows": 0,
+    "unique_physical_contracts": 17224,
+    "contract_overlap": {
+      "per_source": {
+        "rahul": 7031,
+        "senthil": 10579
+      },
+      "union": 17224,
+      "in_both": 386,
+      "rahul_only": 6645,
+      "senthil_only": 10193,
+      "shared_contract_expiries": {
+        "2025-01-02": 68,
+        "2025-01-09": 69,
+        "2025-01-16": 72,
+        "2025-01-23": 48,
+        "2025-01-30": 74,
+        "2025-03-27": 49,
+        "2025-06-26": 4,
+        "2025-12-30": 2
+      }
+    },
+    "raw_rows": 70991605,
+    "quarantined_rows": 476798,
+    "rejected_rows": 0,
+    "iv_candidate_rows": 40491907,
+    "backtest_candidate_rows": 40683001,
+    "zero_volume_rows": 29831086,
+    "storage_bytes": 746652459,
+    "reconciles": true
+  },
+  "futures_data": {
+    "rahul": "options only (option_type CE/PE); no futures rows or columns",
+    "senthil": "option files + 12 NIFTY index (spot) minute files with volume always 0; no futures",
+    "conclusion": "no historical NIFTY futures prices are available in either archive"
+  },
+  "feasibility_definitions": "Minute index ``m`` = minutes after 09:15 IST (0 .. 374 = 09:15 .. 15:29).\n\nGrids\n    15min = {0, 15, ..., 360}; 30min = {0, 30, ..., 360}; 60min = {0, 60, ..., 360};\n    daily = {360} (15:15 IST).  Every 30-, 60-minute and daily point is a\n    15-minute point, and availability of a point does not depend on which grid\n    asks for it, so *complete at 15 min* implies *complete at all four*.  The\n    matched sample is nevertheless computed path by path, not assumed.\n    On an official special session (Muhurat) only grid points inside the\n    session window are used; elsewhere a missing grid point is missing data.\n\nTrading days\n    The official NSE trading days (bhavcopy dates) in the source's span -- not\n    the dataset's own days.  A session the dataset lacks is a missing day, so a\n    path across it is incomplete rather than silently shortened.\n\nAvailability of a grid point for a contract on a day\n    ``observed``: a row with a valid price at that minute and a valid spot.\n    ``fresh``: a traded, non-stale row within the 5 minutes ending at that\n    minute (as-of, never forward) and a valid spot at that minute.\n\nEntry (prospective; uses nothing after the entry minute)\n    At the first grid point of the day's session, rank the **point-in-time**\n    expiries listed in the data at that minute; for rank r and CE/PE pick, among\n    contracts of that expiry available at the entry minute (in the given mode),\n    the strike nearest the entry-minute spot.  Ties -> lower strike.\n\nPath\n    Follow the same physical contract (``contract_expiry, strike, type``) over\n    the next H official trading days, ending early on the contract's actual\n    expiry day (``truncated``).  Complete = every grid point available.\n\nOutcomes per start (day x rank x type)\n    ``no_entry``         no eligible contract or no spot at the entry minute;\n    ``complete``         entered and every grid point available (retrospective);\n    ``broken``           entered but a later grid point unavailable -- the path\n                         became unusable after entry (survivorship risk).\n    Conditioning an analysis on ``complete`` paths is survivorship selection;\n    the report gives the broken share and how the two groups differ.",
+  "profile_seconds": 280.4,
+  "profile_peak_rss_mb": 2585.8
+}

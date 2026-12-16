@@ -532,6 +532,13 @@ def render_markdown(p: dict[str, Any]) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
+        "--import-dir",
+        type=Path,
+        default=None,
+        help="offline: read official BhavCopy_NSE_FO_0_0_0_<YYYYMMDD>_F_0000.csv.zip files from this "
+        "directory to (re)build the probe cache; each must match the ledger SHA256",
+    )
+    parser.add_argument(
         "--skip-official-rows",
         action="store_true",
         help="skip the per-contract official comparison (no network)",
@@ -590,6 +597,7 @@ def main(argv: list[str] | None = None) -> int:
             calendar,
             PROBE_CACHE,
             ledger=ledger,
+            import_dir=args.import_dir,
             detail_dates=set(PROBE_DATES) | set(SEPTEMBER_2025_REGRESSION),
         )
 
