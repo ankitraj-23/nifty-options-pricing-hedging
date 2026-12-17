@@ -2,10 +2,12 @@
 
 Research stack for NIFTY index options built on 1-minute historical data.
 
-> **Status: Phase 4 complete (historical rates, put-call-parity forwards, implied-volatility solver,
-> 40.5 M historical IVs, smile/skew/term-structure/surface analysis), on top of Phase 3 (European
-> pricing models and Greeks) and the data phases (1, 2a, 2b).** There is deliberately no hedging
-> logic yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the full state and the next phase,
+> **Status: Phase 5A complete and independently reviewed (historical dynamic delta hedging on
+> development data only: unhedged, static, daily, 60/30/15-minute index hedges; candidate
+> methodological freeze prepared; holdout not evaluated), on top of Phase 4
+> (historical IVs and surfaces), Phase 3 (European pricing models and Greeks) and the data phases
+> (1, 2a, 2b).** See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the full state,
+> [reports/hedging_development.md](reports/hedging_development.md) for Phase 5A,
 > [reports/implied_volatility_analysis.md](reports/implied_volatility_analysis.md) for Phase 4,
 > [reports/pricing_model_validation.md](reports/pricing_model_validation.md) for the pricing-model
 > validation and [reports/phase2b_dataset_profile.md](reports/phase2b_dataset_profile.md) for the data.
@@ -187,6 +189,55 @@ stored forward delta: `D x (F/S) x delta_fwd` (`iv.delta`). Phase 5 rules are fr
 [reports/phase5_protocol.md](reports/phase5_protocol.md); the holdout (>= 2026-04-01) is partially
 exposed (data-quality inspection only).
 
+## Dynamic delta hedging (Phase 5A, development data only)
+
+`src/hedging/` simulates long NIFTY options (one option per index unit) hedged with a **theoretical,
+fractional position in the price index** (no futures exist in the data; nothing here is an
+executable or profitability result) under the frozen
+[reports/phase5_protocol.md](reports/phase5_protocol.md) (section 6 was added before any hedging
+statistic existed).
+
+| module | contents |
+| --- | --- |
+| `guard` | development-period guard: no date >= 2026-04-01 is loaded, simulated or reported |
+| `market` | per-day minute arrays (spot, option closes, traded/observed masks, reliable IV rows), official calendar |
+| `engine` | prospective entries (ATM/OTM/ITM, expiry rank 1-3, CE/PE), decisions at bar end with IV <= 15 min old (OTM-leg rule), held-type delta `D (F/S) delta_fwd`, next-bar execution, missed rebalances, exits, six strategies, five scenarios |
+| `ledger` | self-financing cash ledger with exact P&L decomposition (vectorised + independent loop version) |
+| `experiment`, `stats`, `report` | development run -> `data/derived/hedging/` (git-ignored); aggregates, paired block bootstrap, break-even costs -> `reports/hedging_development.{json,md}`, `reports/figures/hedging/` |
+| `synthetic` | Black-Scholes synthetic market for model checks -> `reports/hedging_synthetic.json` |
+| `inspect_path`, `reconcile` | one path's ledger; independent recomputation of selected and random paths -> `reports/hedging_reconciliation.json` |
+| `holdout`, `freeze` | protected single holdout evaluation (refuses without confirmation and a reviewer-authorised manifest whose code/config hashes match; **not run**); candidate freeze manifest |
+| `inference`, `identity`, `audit`, `review`, `decompose`, `report_review` | review: multiplicity (Holm, Romano-Wolf), independent P&L identity, accounting/timing audit, sample waterfall, horizons, survivorship, P&L decomposition, influence |
+
+```bash
+PYTHONPATH=src .venv/bin/python -m hedging.synthetic                  # model check (~5 s)
+PYTHONPATH=src .venv/bin/python -m hedging.experiment rahul senthil   # ~2 min, 4 workers, < 0.75 GB per worker
+PYTHONPATH=src .venv/bin/python -m hedging.stats                      # aggregates, bootstrap, multiplicity (~1.5 min)
+PYTHONPATH=src .venv/bin/python -m hedging.reconcile                  # independent reconciliation (~3 min)
+PYTHONPATH=src .venv/bin/python -m hedging.review                     # review analyses (~1 min)
+PYTHONPATH=src .venv/bin/python -m hedging.audit                      # accounting + timing audit (~2 min)
+PYTHONPATH=src .venv/bin/python -m hedging.decompose                  # P&L decomposition (~3 min)
+PYTHONPATH=src .venv/bin/python -m hedging.report                     # figures + markdown
+PYTHONPATH=src .venv/bin/python -m hedging.freeze                     # candidate freeze manifest
+PYTHONPATH=src .venv/bin/python -m hedging.inspect_path rahul 2025-03-04 1 CE ATM --horizon 1 --strategy 15min
+```
+
+Development results (ATM, discounted terminal P&L in index points; gross SD unhedged / static /
+60 / 30 / 15 min): Rahul intraday calls 76.4 / 29.4 / 23.0 / 22.2 / 22.1 (HE of 15 min 0.916);
+Senthil 5-day calls 188.9 / 99.7 / 46.2 / 43.0 / 42.4 (daily 68.2; HE 0.950). After the review's
+multiplicity control (48-cell families, null-centred paired block bootstrap, Holm): going from
+static to hourly rebalancing reduces dispersion significantly in 46 of 48 cells; 30 vs 60 minutes
+in **0** of 48 (19 unadjusted intervals excluded zero; the Phase 5A "20 of 48" does not survive);
+15 vs 30 minutes in none, while 15 minutes has a significantly higher net RMSE than 30 minutes in
+26 of 48 cells at 5 bp and 48 at 10 bp. Exact RMSE break-even in the ATM headline cells: 1.4-4.0 bp
+(15 vs 30; poorly identified) and 1.3-6.3 bp (30 vs 60), one way on hedge notional. Rahul 5-day:
+15 minutes has a higher SD than 30 minutes only because of 6-7 positions held through the
+2026-02-01 Budget session (106% of the variance difference, intraday re-hedging, not the overnight
+gap). Multi-day hedged risk is mostly IV changes and intraday gamma/theta (overnight segments
+17-41% of variance). Rahul multi-day paths are a survivor subsample (5-day ATM call completion
+84%); broken paths' P&L is unidentified. No holdout hedging result exists; the pre-specified
+holdout procedure is in `reports/phase5_protocol.md` §7.4.
+
 ## Expiry calendar (Phase 2a)
 
 Expiries come only from NSE's own F&O UDiFF bhavcopies: 656 files + 308 official 404s cover every
@@ -205,7 +256,8 @@ exists anywhere.
   complete vs broken 0.58% vs 1.66%). Senthil: 256 of 1,470 break (0.92% vs 1.41%).
 * Spot and option bars are start-labelled: information in bar t may be acted on at t+1 minute
   at the earliest (this includes Rahul's per-minute spot consensus).
-* No futures in either archive; any hedge instrument must be the index itself or synthetic.
+* No futures in either archive; Phase 5A hedges with a theoretical fractional index position (a
+  proxy: costs are hypothetical scenarios, nothing is an executable trading result).
 * Verification against NSE is end-of-day; individual minute bars are vendor data.
 * Senthil (2024) and Rahul (2025-26) do not overlap.
 * Pricing time is ACT/365F calendar time to a 15:30 IST expiry instant (a convention, not NSE's

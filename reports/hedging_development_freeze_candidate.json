@@ -1,0 +1,333 @@
+{
+ "manifest_version": "hedging-freeze-v1",
+ "status": "CANDIDATE for independent review - NOT an authorisation to evaluate the holdout",
+ "created_utc": "2026-12-17T05:05:06+00:00",
+ "protocol_version": "phase5_protocol.md \u00a71-5 (frozen 2026-12-16) + \u00a76 Phase 5A specification (2026-12-17)",
+ "protocol_sha256": "4c80b99090fdd22b0539c65f43182b3817448cb982a5585ab97ab80a11537988",
+ "material_hashes": {
+  "src/hedging/__init__.py": "c824394a1002166db292a48754f5c56ccf16557addf4e57389cdb290177f508e",
+  "src/hedging/guard.py": "9ee7a0ae96d29499424e072fad29164d909fa9c9a026f517d62fc950ce8cbb31",
+  "src/hedging/market.py": "c8ca5856679fb4c5082c6519b5982b50032b427c27950351e972a6acd0b0ce50",
+  "src/hedging/engine.py": "fb7b3062e40dc3d098d0e51905e088dee5bdf8f990933c2d6f20e75e1461f779",
+  "src/hedging/ledger.py": "069d42a62388057a0ec6bd12f4ddc6234bcd7c2b2d3b319ab6285dda2eae1d03",
+  "src/hedging/experiment.py": "009569f73ace2a6eb807e18e971044d5a5b880d189d3de63d614f7fc411f9f54",
+  "src/hedging/stats.py": "9117d05e7a6ecef3c829b238670f596569e118c83a779070e3dfb546d1ad417b",
+  "src/hedging/inference.py": "76ce665ff9c8778551e917738dde2a17a6e423f92bf333b3e926c417dd6d3caf",
+  "src/hedging/holdout.py": "84a3ef25c013d485b9429929557ee059129167f6ecb91dc19e4080f9a87632ad",
+  "src/hedging/freeze.py": "07be5429d29ab40ba7773281178b4207e5a54705422fd0ab2ee19416fdb835e8",
+  "src/data/hedging_feasibility.py": "b10227acdb07ffb1a146349ff804bd1a4637da778a83b19c00a1e533de077580",
+  "src/data/quality.py": "2cee6b9ab6ab94eb94776767ec0adf2d6f67333be823a26d60901949ba7b62cb",
+  "src/data/canonical_store.py": "17f31376483ba750d605c90fcc9580ced73126564ddda3d159f9e914b663cee9",
+  "src/data/dataset_profile.py": "c41e1ce1353ee458b58eabf46c56d59bfbe9300440f0165db3b3c3db894cc568",
+  "src/iv/rates.py": "e45f54ace08c2170c36b178032a06a3fe118882ec9a6b67209bae257e3f2c225",
+  "src/iv/build.py": "0185776158489fba3bfc0007d179825bb29acbad67db69429eb3a3067abe604a",
+  "src/iv/review.py": "f082bced4937e715e6d55e66311bb6bf378ec0308080e08e2160b8ad16e0c9b1",
+  "reports/phase5_protocol.md": "4c80b99090fdd22b0539c65f43182b3817448cb982a5585ab97ab80a11537988",
+  "data/reference/rbi_tbill_auctions.csv": "64de8b6611476202951bf68ac9b71cfb70ad0a6a53cca3584a2bed73ec150e97",
+  "data/reference/nse_fo_trading_holidays.csv": "384d23af4ecf8d50df94b8029542ef2c358f40203f9a6a4931a8e7541cc0d2a2",
+  "data/reference/nse_udiff_provenance.csv": "3003b5fcdabc9e8307ef5da12d294752203603221e200eb8586badaf7e640b70"
+ },
+ "config": {
+  "experiment": {
+   "protocol": "phase5_protocol.md \u00a71-5 (frozen 2026-12-16) + \u00a76 Phase 5A specification (2026-12-17)",
+   "holdout_start": "2026-04-01",
+   "exec_window_min": 5,
+   "iv_max_age_min": 15,
+   "moneyness_offset": 0.01,
+   "e2_threshold": 0.015,
+   "ranks": [
+    1,
+    2,
+    3
+   ],
+   "horizons": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "moneyness": [
+    "ATM",
+    "OTM",
+    "ITM"
+   ],
+   "strategies": [
+    "unhedged",
+    "static",
+    "daily",
+    "60min",
+    "30min",
+    "15min"
+   ],
+   "scenarios": [
+    "baseline",
+    "delta_updated",
+    "delta_additive",
+    "zero_financing",
+    "implied_carry",
+    "delta_updated_trading_clock",
+    "iv_fallback"
+   ],
+   "rv_lookback_days": 5,
+   "rv_step_min": 5,
+   "regime_burn_in_days": 40
+  },
+  "max_rank_loaded": 5,
+  "rv": {
+   "lookback_days": 5,
+   "step_min": 5
+  },
+  "costs_bp_one_way_index": [
+   0.0,
+   0.5,
+   1.0,
+   2.0,
+   5.0,
+   10.0
+  ],
+  "option_costs_per_side": [
+   0.0025,
+   0.01
+  ],
+  "bootstrap": {
+   "reps": 2000,
+   "seed": 20261217,
+   "block_rule": "max(5, 2H) distinct entry dates"
+  },
+  "pairs": [
+   [
+    "15min",
+    "30min"
+   ],
+   [
+    "30min",
+    "60min"
+   ],
+   [
+    "60min",
+    "daily"
+   ],
+   [
+    "daily",
+    "static"
+   ],
+   [
+    "15min",
+    "static"
+   ],
+   [
+    "60min",
+    "static"
+   ]
+  ],
+  "es_min_n": 200,
+  "premium_floor": 0.001,
+  "small_n": 100,
+  "multiplicity": {
+   "reps": 10000,
+   "blocks": [
+    5,
+    10,
+    20
+   ],
+   "primary_block": 10,
+   "seed": 20261217,
+   "alpha": 0.05,
+   "families": [
+    [
+     "sd_gross:60min-static",
+     "sd",
+     "60min",
+     "static",
+     0.0,
+     "primary"
+    ],
+    [
+     "sd_gross:30min-60min",
+     "sd",
+     "30min",
+     "60min",
+     0.0,
+     "primary"
+    ],
+    [
+     "sd_gross:15min-30min",
+     "sd",
+     "15min",
+     "30min",
+     0.0,
+     "primary"
+    ],
+    [
+     "rmse_net_5bp:15min-30min",
+     "rmse",
+     "15min",
+     "30min",
+     5.0,
+     "primary"
+    ],
+    [
+     "rmse_net_10bp:15min-30min",
+     "rmse",
+     "15min",
+     "30min",
+     10.0,
+     "primary"
+    ],
+    [
+     "sd_gross:60min-daily",
+     "sd",
+     "60min",
+     "daily",
+     0.0,
+     "secondary"
+    ],
+    [
+     "rmse_net_5bp:30min-60min",
+     "rmse",
+     "30min",
+     "60min",
+     5.0,
+     "secondary"
+    ],
+    [
+     "rmse_net_10bp:30min-60min",
+     "rmse",
+     "30min",
+     "60min",
+     10.0,
+     "secondary"
+    ]
+   ]
+  },
+  "iv_config_digest": "25ddfcd745ff1d52"
+ },
+ "config_hash": "f66e880a3b958c3e8f5a7751bf7a5ae8bd8b23b437d569dbb856ce05418e0b9a",
+ "iv_config_digest": "25ddfcd745ff1d52",
+ "data_boundaries": {
+  "holdout_start": "2026-04-01",
+  "development": {
+   "rahul": {
+    "first": "2025-01-01",
+    "last": "2026-03-30",
+    "official_days": 309
+   },
+   "senthil": {
+    "first": "2024-01-01",
+    "last": "2024-12-31",
+    "official_days": 249
+   }
+  },
+  "holdout": {
+   "source": "rahul",
+   "first": "2026-04-01",
+   "last": "2026-07-24",
+   "official_days": 78
+  },
+  "max_development_exit_date": "2026-03-30"
+ },
+ "selection_rules": {
+  "entry": "first in-session 15-minute grid point (09:15 bar; decision at its end); expiry ranks 1-3 by point-in-time expiry among contracts observed at that bar; ATM = strike nearest the entry-bar spot (ties: lower strike); OTM/ITM = nearest S(1 +/- 1%) strictly on its side",
+  "initiation": "eligible IV within 15 minutes and an option+spot execution bar within 1-5 minutes",
+  "boundary": "paths whose planned days cross 2026-04-01 or the source's last official day are excluded at selection",
+  "exit": "15:15 decision of the H-th official day or the expiry day; liquidation at the first traded option bar within 1-5 minutes, else broken (no P&L)",
+  "e2": "sensitivity: exit when |K/S - 1| > 1.5% at a 15-minute decision"
+ },
+ "transaction_costs": {
+  "index_hedge_bp_one_way": [
+   0.0,
+   0.5,
+   1.0,
+   2.0,
+   5.0,
+   10.0
+  ],
+  "units": "bp of |dh| S per hedge trade incl. initial hedge and final unwind; financed to the exit; break-even rates are one-way bp",
+  "option_per_side_fraction_of_premium": [
+   0.0025,
+   0.01
+  ]
+ },
+ "metrics": {
+  "primary": "SD of discounted terminal P&L per option unit (index points), completed, matched",
+  "secondary": [
+   "mean",
+   "median",
+   "RMSE",
+   "MAE",
+   "p5",
+   "p95",
+   "ES5 (n >= 200)",
+   "HE",
+   "trades",
+   "missed rebalances",
+   "turnover",
+   "cost",
+   "break-even costs"
+  ]
+ },
+ "statistical_methodology": "paired moving-block bootstrap over distinct entry dates with common draws across cells, block 10 trading days (sensitivity 5 and 20), B = 10,000, seed 20261217; null-centred studentised two-sided p-values; Holm within each primary family (8 cells); Romano-Wolf step-down max-T as sensitivity; percentile 95% intervals; per-cell intervals of the frozen design (block max(5, 2H), 2,000 replicates) also reported",
+ "random_seeds": {
+  "bootstrap": 20261217,
+  "multiplicity": 20261217,
+  "reconciliation": 20261217,
+  "synthetic": 20261217
+ },
+ "development_result_hashes": {
+  "reports/hedging_development.json": "c5f9e7a3283c318ee14273a20c3b25da046af02990a87c20a10d60fad7029f89",
+  "reports/hedging_review.json": "d6e5b0553271e40f1e4de726fe18fac9853fdc75f197016a1516d0def631bbd7",
+  "reports/hedging_reconciliation.json": "76d2eacb68563873bad160fe0471278759d05284dbc73231e9674dc1cbdb28e6",
+  "reports/hedging_synthetic.json": "b48978f6116c60c066736cbbc12b2ce21c602a716adf744bb7e6201ced0bf557",
+  "data/derived/hedging/rahul/paths.parquet (local, git-ignored)": "a11d3f80c2edd817d01a56c71db17ca2165c7c9597212db195d95e3a381737fc",
+  "data/derived/hedging/rahul/results.parquet (local, git-ignored)": "76968c8742ff1c3919f302ee417795d4c583ac2667a571e742aab930c4e4ba46",
+  "data/derived/hedging/rahul/run.json (local, git-ignored)": "9b143429d7daf93206d1d727782a238c25a79d0425d0b425975a5a3a6c5dc364",
+  "data/derived/hedging/senthil/paths.parquet (local, git-ignored)": "e92317274e4f109b987f393aa1f760f57180b66361572f9247bc7a130abd69a3",
+  "data/derived/hedging/senthil/results.parquet (local, git-ignored)": "2d54e536812782901ebda0a303405212fc2dd89e0dbc2049252aefa41b2b0d5e",
+  "data/derived/hedging/senthil/run.json (local, git-ignored)": "e5c54feea8be8dd6ea77d9e5af2469d93af10d5bbf3b700852b097f040bf2c73"
+ },
+ "holdout_plan": {
+  "sample": "Rahul trade dates 2026-04-01 .. 2026-07-24 (official NSE days); entries on every holdout day with the frozen selection rule; paths planned on the holdout calendar; paths whose planned exit is after 2026-07-24 are excluded (sample end); development days are never re-entered",
+  "primary_cells": "ATM, baseline exit rule, CE and PE, H = 1, 2, 3, 5 (8 cells), expiry ranks pooled",
+  "primary_metric": "SD of discounted terminal P&L per option unit (index points), completed paths, strategies matched on identical paths",
+  "primary_comparisons": [
+   "SD(60min) - SD(static), gross",
+   "SD(30min) - SD(60min), gross",
+   "SD(15min) - SD(30min), gross",
+   "net RMSE(15min) - net RMSE(30min) at 5 bp and at 10 bp"
+  ],
+  "secondary": [
+   "all 6 cost scenarios (0, 0.5, 1, 2, 5, 10 bp) for every strategy",
+   "break-even costs (RMSE, SD, mean) with paired block-bootstrap intervals",
+   "HE, ES5, mean, RMSE, turnover",
+   "OTM/ITM cells",
+   "E2 exit rule",
+   "full-horizon subset",
+   "sensitivities (delta variants, financing, carry, IV fallback, option costs)",
+   "attrition and survivorship tables"
+  ],
+  "statistics": "paired moving-block bootstrap over distinct entry dates with common draws across cells, block 10 trading days (sensitivity 5 and 20), B = 10,000, seed 20261217; null-centred studentised two-sided p-values; Holm within each primary family (8 cells); Romano-Wolf step-down max-T as sensitivity; percentile 95% intervals; per-cell intervals of the frozen design (block max(5, 2H), 2,000 replicates) also reported",
+  "interpretation": [
+   "A comparison is called a reduction (increase) in a cell only if its Holm-adjusted p < 0.05 with a negative (positive) difference; otherwise it is 'not distinguishable', which is not evidence of equivalence.",
+   "A development finding is called replicated if the point estimate has the development sign in at least 6 of the 8 primary cells and at least 4 of the 8 are Holm-significant in that direction; contradicted if at least 4 are Holm-significant in the opposite direction; otherwise inconclusive.",
+   "No single 'winning' frequency or cost rate is selected; results are reported for every cost scenario. The holdout has 78 trading days (about 8 independent 10-day blocks): low power is expected and stated.",
+   "The holdout is evaluated once; no method, parameter, filter or exclusion is changed after any holdout statistic is seen; any deviation is reported with the fact that holdout results were seen."
+  ]
+ },
+ "outstanding_limitations": [
+  "Theoretical fractional index hedge at the observed minute spot (no futures in the data); not executable.",
+  "Option fills at the last-trade close of a traded minute bar (no quotes, no spreads); option costs are level shifts only.",
+  "Hedge costs are hypothetical one-way bp scenarios, not calibrated NSE charges or impact.",
+  "Financing at the 91-day T-bill rate (flat below 91 days); no dividends in the baseline.",
+  "Completed paths only: broken paths (Rahul 14% of initiated) have unidentified P&L; completion depends on the realised move, so completed-path statistics are conditional on survival.",
+  "Cells are strongly dependent (CE and PE at one strike are near replicas once hedged; horizons overlap); 48 cells are not 48 independent tests.",
+  "Senthil 2024 and Rahul 2025-26 differ in period and vendor; source and period effects are confounded.",
+  "Intraday hedging benefits beyond 30 minutes are not distinguishable from zero on development data; multi-day results are dominated by overnight gaps that intraday rebalancing cannot hedge.",
+  "Holdout: 78 days, partially exposed for data-quality checks before Phase 5 (protocol section 1)."
+ ],
+ "authorisation": {
+  "authorised": false,
+  "reviewer": null,
+  "date": null,
+  "instructions": "A reviewer who approves this candidate copies it to reports/hedging_development_final.json, sets authorised = true, reviewer and date, and commits it. Any later change to a material file or the configuration invalidates the authorisation."
+ }
+}

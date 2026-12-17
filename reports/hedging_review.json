@@ -1,0 +1,5460 @@
+{
+ "review": {
+  "generated_by": "python -m hedging.review",
+  "development_only": true,
+  "sources": {
+   "rahul": {
+    "sample_reconciliation": {
+     "official_development_days": 309,
+     "configurations_per_day": 72,
+     "configuration_definition": "3 expiry ranks x CE/PE x ATM/OTM/ITM x 4 horizons",
+     "potential_configurations": 22248,
+     "path_rows": 22248,
+     "waterfall": [
+      {
+       "step": "potential configurations (official development days x 72)",
+       "n": 22248
+      },
+      {
+       "step": "no contract selected (no_entry)",
+       "n": -144,
+       "by_reason": {
+        "no_contract": 8,
+        "no_spot_at_entry": 72,
+        "no_strike_in_band": 64
+       }
+      },
+      {
+       "step": "selected (contract known at entry)",
+       "n": 22104
+      },
+      {
+       "step": "excluded at dataset boundary (holdout crossing / sample end)",
+       "n": -47,
+       "by_reason": {
+        "excluded_holdout_crossing": 47,
+        "excluded_sample_end": 0
+       }
+      },
+      {
+       "step": "in-sample selected",
+       "n": 22057
+      },
+      {
+       "step": "not initiated",
+       "n": -684,
+       "by_reason": {
+        "no_entry_execution": 230,
+        "no_iv_at_entry": 454
+       }
+      },
+      {
+       "step": "initiated",
+       "n": 21373
+      },
+      {
+       "step": "broken (no exit execution; no P&L)",
+       "n": -3085,
+       "by_reason": {
+        "no_exit_execution": 3085
+       }
+      },
+      {
+       "step": "completed",
+       "n": 18288
+      },
+      {
+       "step": "  of which full planned horizon",
+       "n": 15767
+      },
+      {
+       "step": "  of which shortened by expiry (known at entry)",
+       "n": 2521
+      },
+      {
+       "step": "  of which clean (no missed 15-min rebalance)",
+       "n": 15327
+      }
+     ],
+     "identity_holds": true,
+     "no_entry_by_day": {
+      "2025-01-03": {
+       "no_strike_in_band": 4
+      },
+      "2025-01-29": {
+       "no_strike_in_band": 4
+      },
+      "2025-01-31": {
+       "no_strike_in_band": 4
+      },
+      "2025-02-01": {
+       "no_strike_in_band": 4
+      },
+      "2025-02-28": {
+       "no_strike_in_band": 4
+      },
+      "2025-04-07": {
+       "no_strike_in_band": 8
+      },
+      "2025-05-02": {
+       "no_strike_in_band": 4
+      },
+      "2026-02-03": {
+       "no_contract": 8,
+       "no_strike_in_band": 16
+      },
+      "2026-03-09": {
+       "no_strike_in_band": 4
+      },
+      "2026-03-25": {
+       "no_strike_in_band": 4
+      },
+      "2026-03-27": {
+       "no_spot_at_entry": 72
+      },
+      "2026-03-30": {
+       "no_strike_in_band": 8
+      }
+     },
+     "entry_days_with_any_selection": 308,
+     "distinct": {
+      "initiated_path_rows": 21373,
+      "distinct_entry_positions (date x contract; horizons share one position)": 5343,
+      "distinct_entry_strikes (date x expiry x strike; CE and PE at one strike are near-parity replicas once hedged)": 2996,
+      "distinct_entry_dates": 308,
+      "note": "The 4 horizons of one entry share the same position and its first days; consecutive entries' multi-day windows overlap; strategies are evaluated on identical paths. None of these are independent observations; the bootstrap resamples blocks of entry dates."
+     }
+    },
+    "special_days": {
+     "official_days_missing_from_data": [],
+     "days_without_entry_bar_spot": [
+      {
+       "date": "2026-03-27",
+       "entry_bar": 0,
+       "first_bar_with_spot": 4,
+       "bars_with_spot": 371
+      }
+     ],
+     "muhurat_sessions": [
+      "2025-10-21"
+     ]
+    },
+    "holding_periods": {
+     "1": {
+      "completed": 5028,
+      "completed_full_horizon": 5028,
+      "completed_shortened_by_expiry": 0,
+      "actual_trading_days_held_completed": {
+       "1": 5028
+      },
+      "broken": 323,
+      "broken_full_horizon_planned": 323,
+      "broken_shortened_planned": 0,
+      "excluded_at_boundary": 0,
+      "full_horizon_share_by_rank": {
+       "1": 1.0,
+       "2": 1.0,
+       "3": 1.0
+      }
+     },
+     "2": {
+      "completed": 4620,
+      "completed_full_horizon": 4233,
+      "completed_shortened_by_expiry": 387,
+      "actual_trading_days_held_completed": {
+       "1": 387,
+       "2": 4233
+      },
+      "broken": 724,
+      "broken_full_horizon_planned": 715,
+      "broken_shortened_planned": 9,
+      "excluded_at_boundary": 10,
+      "full_horizon_share_by_rank": {
+       "1": 0.77262,
+       "2": 1.0,
+       "3": 1.0
+      }
+     },
+     "3": {
+      "completed": 4459,
+      "completed_full_horizon": 3721,
+      "completed_shortened_by_expiry": 738,
+      "actual_trading_days_held_completed": {
+       "1": 387,
+       "2": 351,
+       "3": 3721
+      },
+      "broken": 885,
+      "broken_full_horizon_planned": 837,
+      "broken_shortened_planned": 48,
+      "excluded_at_boundary": 10,
+      "full_horizon_share_by_rank": {
+       "1": 0.558084,
+       "2": 1.0,
+       "3": 1.0
+      }
+     },
+     "5": {
+      "completed": 4181,
+      "completed_full_horizon": 2785,
+      "completed_shortened_by_expiry": 1396,
+      "actual_trading_days_held_completed": {
+       "1": 387,
+       "2": 351,
+       "3": 342,
+       "4": 316,
+       "5": 2785
+      },
+      "broken": 1153,
+      "broken_full_horizon_planned": 983,
+      "broken_shortened_planned": 170,
+      "excluded_at_boundary": 27,
+      "full_horizon_share_by_rank": {
+       "1": 0.152294,
+       "2": 0.992625,
+       "3": 1.0
+      }
+     }
+    },
+    "horizon_sensitivity": {
+     "cells": [
+      {
+       "horizon": 1,
+       "option_type": "CE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 873,
+        "n_dates": 307,
+        "sd_gross": {
+         "unhedged": 76.3806,
+         "static": 29.3596,
+         "daily": 29.3596,
+         "60min": 22.968,
+         "30min": 22.2107,
+         "15min": 22.0926
+        },
+        "rmse_net_5bp": {
+         "unhedged": 76.4193,
+         "static": 33.3206,
+         "daily": 33.3206,
+         "60min": 29.0852,
+         "30min": 29.5031,
+         "15min": 30.6434
+        },
+        "mean_gross": {
+         "unhedged": -3.54969,
+         "static": -2.14595,
+         "daily": -2.14595,
+         "60min": -2.19271,
+         "30min": -2.23479,
+         "15min": -1.92074
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -0.801024,
+          0.559657
+         ],
+         "30min-60min": [
+          -1.54363,
+          0.25252
+         ],
+         "60min-static": [
+          -9.05699,
+          -3.66298
+         ]
+        },
+        "he_15min_ci": [
+         0.89534,
+         0.932557
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 873,
+        "n_dates": 307,
+        "sd_gross": {
+         "unhedged": 76.3806,
+         "static": 29.3596,
+         "daily": 29.3596,
+         "60min": 22.968,
+         "30min": 22.2107,
+         "15min": 22.0926
+        },
+        "rmse_net_5bp": {
+         "unhedged": 76.4193,
+         "static": 33.3206,
+         "daily": 33.3206,
+         "60min": 29.0852,
+         "30min": 29.5031,
+         "15min": 30.6434
+        },
+        "mean_gross": {
+         "unhedged": -3.54969,
+         "static": -2.14595,
+         "daily": -2.14595,
+         "60min": -2.19271,
+         "30min": -2.23479,
+         "15min": -1.92074
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -0.801024,
+          0.559657
+         ],
+         "30min-60min": [
+          -1.54363,
+          0.25252
+         ],
+         "60min-static": [
+          -9.05699,
+          -3.66298
+         ]
+        },
+        "he_15min_ci": [
+         0.89534,
+         0.932557
+        ]
+       }
+      },
+      {
+       "horizon": 1,
+       "option_type": "PE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 873,
+        "n_dates": 307,
+        "sd_gross": {
+         "unhedged": 66.7534,
+         "static": 27.3476,
+         "daily": 27.3476,
+         "60min": 21.4485,
+         "30min": 20.9841,
+         "15min": 20.7971
+        },
+        "rmse_net_5bp": {
+         "unhedged": 66.758,
+         "static": 31.139,
+         "daily": 31.139,
+         "60min": 27.7626,
+         "30min": 28.4689,
+         "15min": 29.5385
+        },
+        "mean_gross": {
+         "unhedged": -2.39133,
+         "static": -3.64918,
+         "daily": -3.64918,
+         "60min": -3.73931,
+         "30min": -3.78174,
+         "15min": -3.4653
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -0.989628,
+          0.712276
+         ],
+         "30min-60min": [
+          -1.24694,
+          0.560951
+         ],
+         "60min-static": [
+          -8.58718,
+          -3.07568
+         ]
+        },
+        "he_15min_ci": [
+         0.869699,
+         0.925369
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 873,
+        "n_dates": 307,
+        "sd_gross": {
+         "unhedged": 66.7534,
+         "static": 27.3476,
+         "daily": 27.3476,
+         "60min": 21.4485,
+         "30min": 20.9841,
+         "15min": 20.7971
+        },
+        "rmse_net_5bp": {
+         "unhedged": 66.758,
+         "static": 31.139,
+         "daily": 31.139,
+         "60min": 27.7626,
+         "30min": 28.4689,
+         "15min": 29.5385
+        },
+        "mean_gross": {
+         "unhedged": -2.39133,
+         "static": -3.64918,
+         "daily": -3.64918,
+         "60min": -3.73931,
+         "30min": -3.78174,
+         "15min": -3.4653
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -0.989628,
+          0.712276
+         ],
+         "30min-60min": [
+          -1.24694,
+          0.560951
+         ],
+         "60min-static": [
+          -8.58718,
+          -3.07568
+         ]
+        },
+        "he_15min_ci": [
+         0.869699,
+         0.925369
+        ]
+       }
+      },
+      {
+       "horizon": 2,
+       "option_type": "CE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 814,
+        "n_dates": 297,
+        "sd_gross": {
+         "unhedged": 110.261,
+         "static": 42.2029,
+         "daily": 38.2828,
+         "60min": 29.5453,
+         "30min": 29.3981,
+         "15min": 29.4663
+        },
+        "rmse_net_5bp": {
+         "unhedged": 111.44,
+         "static": 48.1871,
+         "daily": 44.7858,
+         "60min": 40.9565,
+         "30min": 42.5373,
+         "15min": 44.8339
+        },
+        "mean_gross": {
+         "unhedged": -16.6177,
+         "static": -9.72919,
+         "daily": -8.98192,
+         "60min": -9.56461,
+         "30min": -9.52312,
+         "15min": -8.97372
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -0.999849,
+          1.10077
+         ],
+         "30min-60min": [
+          -1.27847,
+          1.20405
+         ],
+         "60min-static": [
+          -15.5055,
+          -9.45363
+         ]
+        },
+        "he_15min_ci": [
+         0.904618,
+         0.946145
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 748,
+        "n_dates": 293,
+        "sd_gross": {
+         "unhedged": 111.175,
+         "static": 40.4025,
+         "daily": 35.9038,
+         "60min": 28.829,
+         "30min": 28.8171,
+         "15min": 29.1583
+        },
+        "rmse_net_5bp": {
+         "unhedged": 112.456,
+         "static": 46.6787,
+         "daily": 42.8343,
+         "60min": 40.7465,
+         "30min": 42.2758,
+         "15min": 44.5966
+        },
+        "mean_gross": {
+         "unhedged": -17.4041,
+         "static": -9.82512,
+         "daily": -9.01191,
+         "60min": -9.92358,
+         "30min": -9.73271,
+         "15min": -9.16774
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -0.548709,
+          1.32488
+         ],
+         "30min-60min": [
+          -0.865019,
+          0.920679
+         ],
+         "60min-static": [
+          -14.5918,
+          -8.54729
+         ]
+        },
+        "he_15min_ci": [
+         0.908225,
+         0.949432
+        ]
+       },
+       "shortened": {
+        "label": "shortened by expiry only",
+        "n": 66,
+        "n_dates": 66,
+        "sd_gross": {
+         "unhedged": 99.6558,
+         "static": 59.2982,
+         "daily": 59.2982,
+         "60min": 36.7229,
+         "30min": 35.4967,
+         "15min": 32.9211
+        },
+        "rmse_net_5bp": {
+         "unhedged": 99.1976,
+         "static": 62.7988,
+         "daily": 62.7988,
+         "60min": 43.265,
+         "30min": 45.3958,
+         "15min": 47.4406
+        },
+        "mean_gross": {
+         "unhedged": -7.70437,
+         "static": -8.64198,
+         "daily": -8.64198,
+         "60min": -5.4963,
+         "30min": -7.14777,
+         "15min": -6.77477
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -6.21761,
+          0.524474
+         ],
+         "30min-60min": [
+          -7.24407,
+          5.56359
+         ],
+         "60min-static": [
+          -33.269,
+          -8.79141
+         ]
+        },
+        "he_15min_ci": [
+         0.793426,
+         0.909818
+        ]
+       }
+      },
+      {
+       "horizon": 2,
+       "option_type": "PE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 817,
+        "n_dates": 297,
+        "sd_gross": {
+         "unhedged": 98.9541,
+         "static": 39.2999,
+         "daily": 35.3961,
+         "60min": 27.3704,
+         "30min": 27.2323,
+         "15min": 27.5389
+        },
+        "rmse_net_5bp": {
+         "unhedged": 98.9867,
+         "static": 44.1338,
+         "daily": 40.7027,
+         "60min": 37.6712,
+         "30min": 39.3218,
+         "15min": 41.6191
+        },
+        "mean_gross": {
+         "unhedged": -4.2935,
+         "static": -8.8066,
+         "daily": -8.14729,
+         "60min": -8.86897,
+         "30min": -8.81847,
+         "15min": -8.24427
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -0.880364,
+          1.69416
+         ],
+         "30min-60min": [
+          -1.19742,
+          0.998605
+         ],
+         "60min-static": [
+          -14.6191,
+          -8.84433
+         ]
+        },
+        "he_15min_ci": [
+         0.899879,
+         0.940883
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 752,
+        "n_dates": 293,
+        "sd_gross": {
+         "unhedged": 100.572,
+         "static": 37.6574,
+         "daily": 33.183,
+         "60min": 26.495,
+         "30min": 26.5297,
+         "15min": 27.0774
+        },
+        "rmse_net_5bp": {
+         "unhedged": 100.573,
+         "static": 42.6277,
+         "daily": 38.7411,
+         "60min": 36.9984,
+         "30min": 38.5534,
+         "15min": 40.8308
+        },
+        "mean_gross": {
+         "unhedged": -3.68996,
+         "static": -8.74669,
+         "daily": -8.03039,
+         "60min": -9.05784,
+         "30min": -8.85066,
+         "15min": -8.27106
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -0.560174,
+          2.06876
+         ],
+         "30min-60min": [
+          -0.718737,
+          0.791814
+         ],
+         "60min-static": [
+          -13.885,
+          -8.20527
+         ]
+        },
+        "he_15min_ci": [
+         0.904694,
+         0.944178
+        ]
+       },
+       "shortened": {
+        "label": "shortened by expiry only",
+        "n": 65,
+        "n_dates": 65,
+        "sd_gross": {
+         "unhedged": 78.1169,
+         "static": 55.2395,
+         "daily": 55.2395,
+         "60min": 36.1782,
+         "30min": 34.5878,
+         "15min": 32.6482
+        },
+        "rmse_net_5bp": {
+         "unhedged": 78.3296,
+         "static": 58.818,
+         "daily": 58.818,
+         "60min": 44.7245,
+         "30min": 47.313,
+         "15min": 49.8406
+        },
+        "mean_gross": {
+         "unhedged": -11.276,
+         "static": -9.49972,
+         "daily": -9.49972,
+         "60min": -6.68387,
+         "30min": -8.44596,
+         "15min": -7.93439
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -5.40844,
+          0.828452
+         ],
+         "30min-60min": [
+          -6.965,
+          4.71484
+         ],
+         "60min-static": [
+          -29.5519,
+          -5.0062
+         ]
+        },
+        "he_15min_ci": [
+         0.667448,
+         0.908877
+        ]
+       }
+      },
+      {
+       "horizon": 3,
+       "option_type": "CE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 801,
+        "n_dates": 295,
+        "sd_gross": {
+         "unhedged": 129.783,
+         "static": 53.5659,
+         "daily": 49.2564,
+         "60min": 35.8886,
+         "30min": 35.8217,
+         "15min": 37.0304
+        },
+        "rmse_net_5bp": {
+         "unhedged": 133.161,
+         "static": 61.5954,
+         "daily": 56.9017,
+         "60min": 50.6008,
+         "30min": 52.7755,
+         "15min": 56.355
+        },
+        "mean_gross": {
+         "unhedged": -30.1539,
+         "static": -17.0086,
+         "daily": -13.1769,
+         "60min": -14.4745,
+         "30min": -14.2346,
+         "15min": -13.2551
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -0.693607,
+          3.59045
+         ],
+         "30min-60min": [
+          -1.08092,
+          1.18967
+         ],
+         "60min-static": [
+          -22.7447,
+          -12.1618
+         ]
+        },
+        "he_15min_ci": [
+         0.879294,
+         0.946899
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 673,
+        "n_dates": 283,
+        "sd_gross": {
+         "unhedged": 132.923,
+         "static": 51.1316,
+         "daily": 47.2709,
+         "60min": 35.3572,
+         "30min": 35.407,
+         "15min": 37.2657
+        },
+        "rmse_net_5bp": {
+         "unhedged": 136.935,
+         "static": 59.903,
+         "daily": 55.1857,
+         "60min": 50.511,
+         "30min": 52.6023,
+         "15min": 56.1259
+        },
+        "mean_gross": {
+         "unhedged": -33.3012,
+         "static": -17.7719,
+         "daily": -12.8918,
+         "60min": -14.8832,
+         "30min": -14.4691,
+         "15min": -13.249
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -0.00136503,
+          4.36661
+         ],
+         "30min-60min": [
+          -0.541514,
+          0.741876
+         ],
+         "60min-static": [
+          -21.4969,
+          -9.50803
+         ]
+        },
+        "he_15min_ci": [
+         0.88017,
+         0.950992
+        ]
+       },
+       "shortened": {
+        "label": "shortened by expiry only",
+        "n": 128,
+        "n_dates": 128,
+        "sd_gross": {
+         "unhedged": 110.828,
+         "static": 64.9704,
+         "daily": 58.794,
+         "60min": 38.6383,
+         "30min": 38.0498,
+         "15min": 35.9104
+        },
+        "rmse_net_5bp": {
+         "unhedged": 111.229,
+         "static": 69.822,
+         "daily": 65.1851,
+         "60min": 51.07,
+         "30min": 53.6765,
+         "15min": 57.5444
+        },
+        "mean_gross": {
+         "unhedged": -13.6062,
+         "static": -12.9949,
+         "daily": -14.6762,
+         "60min": -12.3255,
+         "30min": -13.0012,
+         "15min": -13.2868
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -5.43042,
+          0.755518
+         ],
+         "30min-60min": [
+          -5.53901,
+          5.36595
+         ],
+         "60min-static": [
+          -33.2236,
+          -16.9077
+         ]
+        },
+        "he_15min_ci": [
+         0.839984,
+         0.923309
+        ]
+       }
+      },
+      {
+       "horizon": 3,
+       "option_type": "PE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 805,
+        "n_dates": 295,
+        "sd_gross": {
+         "unhedged": 118.031,
+         "static": 49.6302,
+         "daily": 45.5996,
+         "60min": 33.7147,
+         "30min": 33.6456,
+         "15min": 35.1015
+        },
+        "rmse_net_5bp": {
+         "unhedged": 118.082,
+         "static": 56.2402,
+         "daily": 51.4921,
+         "60min": 46.9841,
+         "30min": 49.1851,
+         "15min": 52.7963
+        },
+        "mean_gross": {
+         "unhedged": -5.41035,
+         "static": -15.1452,
+         "daily": -11.48,
+         "60min": -12.9096,
+         "30min": -12.6609,
+         "15min": -11.6761
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -0.827596,
+          4.39634
+         ],
+         "30min-60min": [
+          -0.983183,
+          0.974354
+         ],
+         "60min-static": [
+          -21.0418,
+          -9.90001
+         ]
+        },
+        "he_15min_ci": [
+         0.86241,
+         0.943706
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 679,
+        "n_dates": 283,
+        "sd_gross": {
+         "unhedged": 120.759,
+         "static": 47.4913,
+         "daily": 44.2276,
+         "60min": 33.1556,
+         "30min": 33.2896,
+         "15min": 35.3968
+        },
+        "rmse_net_5bp": {
+         "unhedged": 120.748,
+         "static": 54.7812,
+         "daily": 50.2756,
+         "60min": 46.7312,
+         "30min": 48.8364,
+         "15min": 52.4475
+        },
+        "mean_gross": {
+         "unhedged": -4.33163,
+         "static": -16.025,
+         "daily": -11.3646,
+         "60min": -13.4026,
+         "30min": -12.9676,
+         "15min": -11.7747
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -0.171612,
+          5.19338
+         ],
+         "30min-60min": [
+          -0.499223,
+          0.77876
+         ],
+         "60min-static": [
+          -20.2896,
+          -7.3046
+         ]
+        },
+        "he_15min_ci": [
+         0.857627,
+         0.948693
+        ]
+       },
+       "shortened": {
+        "label": "shortened by expiry only",
+        "n": 126,
+        "n_dates": 126,
+        "sd_gross": {
+         "unhedged": 102.321,
+         "static": 59.8562,
+         "daily": 52.5734,
+         "60min": 36.6077,
+         "30min": 35.5962,
+         "15min": 33.5965
+        },
+        "rmse_net_5bp": {
+         "unhedged": 102.531,
+         "static": 63.5283,
+         "daily": 57.6071,
+         "60min": 48.3244,
+         "30min": 51.0232,
+         "15min": 54.6374
+        },
+        "mean_gross": {
+         "unhedged": -11.2234,
+         "static": -10.4044,
+         "daily": -12.1016,
+         "60min": -10.2528,
+         "30min": -11.0082,
+         "15min": -11.1446
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -5.13792,
+          0.418619
+         ],
+         "30min-60min": [
+          -5.16729,
+          3.93787
+         ],
+         "60min-static": [
+          -29.2304,
+          -14.1676
+         ]
+        },
+        "he_15min_ci": [
+         0.799624,
+         0.935153
+        ]
+       }
+      },
+      {
+       "horizon": 5,
+       "option_type": "CE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 753,
+        "n_dates": 290,
+        "sd_gross": {
+         "unhedged": 147.37,
+         "static": 64.386,
+         "daily": 59.1569,
+         "60min": 43.3922,
+         "30min": 42.7247,
+         "15min": 46.6446
+        },
+        "rmse_net_5bp": {
+         "unhedged": 154.523,
+         "static": 80.4621,
+         "daily": 71.289,
+         "60min": 65.0336,
+         "30min": 68.0805,
+         "15min": 74.1471
+        },
+        "mean_gross": {
+         "unhedged": -46.7792,
+         "static": -34.8587,
+         "daily": -22.7296,
+         "60min": -23.1403,
+         "30min": -22.8308,
+         "15min": -20.9921
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -0.993145,
+          10.2798
+         ],
+         "30min-60min": [
+          -1.70607,
+          0.839054
+         ],
+         "60min-static": [
+          -29.3785,
+          -9.83212
+         ]
+        },
+        "he_15min_ci": [
+         0.817369,
+         0.947071
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 508,
+        "n_dates": 250,
+        "sd_gross": {
+         "unhedged": 157.073,
+         "static": 59.5969,
+         "daily": 55.2246,
+         "60min": 40.8825,
+         "30min": 40.3474,
+         "15min": 43.6394
+        },
+        "rmse_net_5bp": {
+         "unhedged": 164.809,
+         "static": 79.3671,
+         "daily": 68.6972,
+         "60min": 65.0604,
+         "30min": 68.2161,
+         "15min": 73.6148
+        },
+        "mean_gross": {
+         "unhedged": -50.3846,
+         "static": -38.9226,
+         "daily": -23.3681,
+         "60min": -24.9029,
+         "30min": -24.5295,
+         "15min": -22.748
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          0.0619887,
+          8.25315
+         ],
+         "30min-60min": [
+          -1.39658,
+          0.39302
+         ],
+         "60min-static": [
+          -25.7768,
+          -10.2797
+         ]
+        },
+        "he_15min_ci": [
+         0.873799,
+         0.955769
+        ]
+       },
+       "shortened": {
+        "label": "shortened by expiry only",
+        "n": 245,
+        "n_dates": 243,
+        "sd_gross": {
+         "unhedged": 124.842,
+         "static": 72.7367,
+         "daily": 66.6774,
+         "60min": 48.0644,
+         "30min": 47.1673,
+         "15min": 52.2366
+        },
+        "rmse_net_5bp": {
+         "unhedged": 130.64,
+         "static": 82.6863,
+         "daily": 76.3833,
+         "60min": 64.9781,
+         "30min": 67.7985,
+         "15min": 75.2387
+        },
+        "mean_gross": {
+         "unhedged": -39.3037,
+         "static": -26.4324,
+         "daily": -21.4058,
+         "60min": -19.4855,
+         "30min": -19.3085,
+         "15min": -17.3512
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -3.81119,
+          13.8293
+         ],
+         "30min-60min": [
+          -3.14074,
+          2.29361
+         ],
+         "60min-static": [
+          -38.4111,
+          -6.91529
+         ]
+        },
+        "he_15min_ci": [
+         0.620644,
+         0.930875
+        ]
+       }
+      },
+      {
+       "horizon": 5,
+       "option_type": "PE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 750,
+        "n_dates": 290,
+        "sd_gross": {
+         "unhedged": 130.029,
+         "static": 60.7306,
+         "daily": 56.8515,
+         "60min": 42.0428,
+         "30min": 41.4717,
+         "15min": 46.0394
+        },
+        "rmse_net_5bp": {
+         "unhedged": 131.552,
+         "static": 73.7641,
+         "daily": 65.2556,
+         "60min": 60.1403,
+         "30min": 63.1108,
+         "15min": 69.5224
+        },
+        "mean_gross": {
+         "unhedged": -20.5184,
+         "static": -30.5841,
+         "daily": -18.3475,
+         "60min": -18.9062,
+         "30min": -18.5896,
+         "15min": -16.6721
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -1.1113,
+          11.4602
+         ],
+         "30min-60min": [
+          -1.44774,
+          0.600471
+         ],
+         "60min-static": [
+          -27.7902,
+          -6.62314
+         ]
+        },
+        "he_15min_ci": [
+         0.753491,
+         0.93742
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 507,
+        "n_dates": 251,
+        "sd_gross": {
+         "unhedged": 131.442,
+         "static": 55.6023,
+         "daily": 53.4816,
+         "60min": 38.5984,
+         "30min": 38.1494,
+         "15min": 42.3964
+        },
+        "rmse_net_5bp": {
+         "unhedged": 133.784,
+         "static": 72.0661,
+         "daily": 62.83,
+         "60min": 58.7322,
+         "30min": 61.7686,
+         "15min": 67.6689
+        },
+        "mean_gross": {
+         "unhedged": -25.5939,
+         "static": -34.6343,
+         "daily": -18.951,
+         "60min": -20.5672,
+         "30min": -20.168,
+         "15min": -18.3185
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          0.178282,
+          10.4309
+         ],
+         "30min-60min": [
+          -1.26735,
+          0.454499
+         ],
+         "60min-static": [
+          -24.5287,
+          -7.99604
+         ]
+        },
+        "he_15min_ci": [
+         0.827418,
+         0.943012
+        ]
+       },
+       "shortened": {
+        "label": "shortened by expiry only",
+        "n": 243,
+        "n_dates": 241,
+        "sd_gross": {
+         "unhedged": 126.641,
+         "static": 69.6045,
+         "daily": 63.4074,
+         "60min": 48.3511,
+         "30min": 47.5816,
+         "15min": 52.7682
+        },
+        "rmse_net_5bp": {
+         "unhedged": 126.769,
+         "static": 77.1867,
+         "daily": 70.0464,
+         "60min": 62.977,
+         "30min": 65.8232,
+         "15min": 73.2388
+        },
+        "mean_gross": {
+         "unhedged": -9.92879,
+         "static": -22.1336,
+         "daily": -17.0884,
+         "60min": -15.4407,
+         "30min": -15.2964,
+         "15min": -13.237
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -4.13286,
+          13.9703
+         ],
+         "30min-60min": [
+          -2.57421,
+          1.63458
+         ],
+         "60min-static": [
+          -35.371,
+          -1.89215
+         ]
+        },
+        "he_15min_ci": [
+         0.58868,
+         0.937675
+        ]
+       }
+      }
+     ],
+     "note": "full-horizon = the planned path reaches H trading days before the contract's expiry, which is known at entry (prospective). Sensitivity only; the frozen primary design keeps expiry-shortened paths."
+    },
+    "survivorship": {
+     "variables": {
+      "retrospective_move_tercile": "|ln(S at the planned exit decision / S at the entry decision)|: realised FUTURE move; not available at entry -> retrospective sensitivity only (assumes completion is at random within a tercile)",
+      "prospective_logit": "completion probability from entry-time variables only: dte_days, rank, option_type, moneyness, lagged_rv, log_premium_over_spot, abs_log_moneyness_entry (logistic regression per horizon, pooled over CE/PE and moneyness; feasible prospectively, assumes missing-at-random given these variables)"
+     },
+     "horizons": {
+      "1": {
+       "initiated": 5351,
+       "completed": 5028,
+       "completion_rate": 0.939637,
+       "prospective_model": {
+        "auc_in_sample": 0.770984,
+        "min_p": 0.222893,
+        "share_p_below_0.5": 0.00560643,
+        "share_p_below_0.2": 0.0
+       },
+       "cells": {
+        "CE": {
+         "n_completed": 873,
+         "n_initiated": 899,
+         "unweighted": {
+          "unhedged": 76.3806,
+          "static": 29.3596,
+          "daily": 29.3596,
+          "60min": 22.968,
+          "30min": 22.2107,
+          "15min": 22.0926
+         },
+         "prospective_ipw": {
+          "unhedged": 76.4197,
+          "static": 29.3197,
+          "daily": 29.3197,
+          "60min": 22.9874,
+          "30min": 22.2302,
+          "15min": 22.1144
+         },
+         "prospective_weights": {
+          "n": 873,
+          "ess": 872.697,
+          "min": 1.00499,
+          "p50": 1.02784,
+          "p99": 1.07665,
+          "max": 1.19825,
+          "max_over_mean": 1.16378
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           1.0,
+           0.993289,
+           0.920792
+          ],
+          "weights": {
+           "n": 873,
+           "ess": 871.772,
+           "min": 1.0,
+           "p50": 1.00676,
+           "p99": 1.08602,
+           "max": 1.08602,
+           "max_over_mean": 1.05461
+          },
+          "sd": {
+           "unhedged": 77.7299,
+           "static": 29.6851,
+           "daily": 29.6851,
+           "60min": 23.1181,
+           "30min": 22.3667,
+           "15min": 22.2492
+          },
+          "overlap_note": "lowest tercile completion rate 0.92; paths in that region are represented by fewer survivors"
+         }
+        },
+        "PE": {
+         "n_completed": 873,
+         "n_initiated": 899,
+         "unweighted": {
+          "unhedged": 66.7534,
+          "static": 27.3476,
+          "daily": 27.3476,
+          "60min": 21.4485,
+          "30min": 20.9841,
+          "15min": 20.7971
+         },
+         "prospective_ipw": {
+          "unhedged": 66.9175,
+          "static": 27.3399,
+          "daily": 27.3399,
+          "60min": 21.4717,
+          "30min": 21.0087,
+          "15min": 20.8192
+         },
+         "prospective_weights": {
+          "n": 873,
+          "ess": 872.676,
+          "min": 1.00553,
+          "p50": 1.0275,
+          "p99": 1.08149,
+          "max": 1.21227,
+          "max_over_mean": 1.1768
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           0.993311,
+           0.993243,
+           0.927632
+          ],
+          "weights": {
+           "n": 873,
+           "ess": 872.087,
+           "min": 1.00673,
+           "p50": 1.0068,
+           "p99": 1.07801,
+           "max": 1.07801,
+           "max_over_mean": 1.04684
+          },
+          "sd": {
+           "unhedged": 67.7639,
+           "static": 27.6032,
+           "daily": 27.6032,
+           "60min": 21.5499,
+           "30min": 21.0916,
+           "15min": 20.9081
+          },
+          "overlap_note": "lowest tercile completion rate 0.93; paths in that region are represented by fewer survivors"
+         }
+        }
+       }
+      },
+      "2": {
+       "initiated": 5344,
+       "completed": 4620,
+       "completion_rate": 0.864521,
+       "prospective_model": {
+        "auc_in_sample": 0.728489,
+        "min_p": 0.273536,
+        "share_p_below_0.5": 0.0129117,
+        "share_p_below_0.2": 0.0
+       },
+       "cells": {
+        "CE": {
+         "n_completed": 814,
+         "n_initiated": 898,
+         "unweighted": {
+          "unhedged": 110.261,
+          "static": 42.2029,
+          "daily": 38.2828,
+          "60min": 29.5453,
+          "30min": 29.3981,
+          "15min": 29.4663
+         },
+         "prospective_ipw": {
+          "unhedged": 110.527,
+          "static": 41.9613,
+          "daily": 38.152,
+          "60min": 29.6697,
+          "30min": 29.5313,
+          "15min": 29.6268
+         },
+         "prospective_weights": {
+          "n": 814,
+          "ess": 811.018,
+          "min": 1.00688,
+          "p50": 1.08906,
+          "p99": 1.349,
+          "max": 1.46616,
+          "max_over_mean": 1.33371
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           0.993266,
+           0.983108,
+           0.747541
+          ],
+          "weights": {
+           "n": 814,
+           "ess": 799.922,
+           "min": 1.00678,
+           "p50": 1.01718,
+           "p99": 1.33772,
+           "max": 1.33772,
+           "max_over_mean": 1.21259
+          },
+          "sd": {
+           "unhedged": 117.443,
+           "static": 43.6143,
+           "daily": 39.1145,
+           "60min": 29.6953,
+           "30min": 29.6903,
+           "15min": 29.762
+          },
+          "overlap_note": "lowest tercile completion rate 0.75; paths in that region are represented by fewer survivors"
+         }
+        },
+        "PE": {
+         "n_completed": 817,
+         "n_initiated": 898,
+         "unweighted": {
+          "unhedged": 98.9541,
+          "static": 39.2999,
+          "daily": 35.3961,
+          "60min": 27.3704,
+          "30min": 27.2323,
+          "15min": 27.5389
+         },
+         "prospective_ipw": {
+          "unhedged": 99.4621,
+          "static": 39.1259,
+          "daily": 35.3519,
+          "60min": 27.4549,
+          "30min": 27.3417,
+          "15min": 27.6864
+         },
+         "prospective_weights": {
+          "n": 817,
+          "ess": 813.992,
+          "min": 1.00808,
+          "p50": 1.08398,
+          "p99": 1.35318,
+          "max": 1.48065,
+          "max_over_mean": 1.34965
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           0.986532,
+           0.979798,
+           0.766447
+          ],
+          "weights": {
+           "n": 817,
+           "ess": 805.749,
+           "min": 1.01365,
+           "p50": 1.02062,
+           "p99": 1.30472,
+           "max": 1.30472,
+           "max_over_mean": 1.18703
+          },
+          "sd": {
+           "unhedged": 104.782,
+           "static": 40.6051,
+           "daily": 36.0826,
+           "60min": 27.5197,
+           "30min": 27.4536,
+           "15min": 27.7921
+          },
+          "overlap_note": "lowest tercile completion rate 0.77; paths in that region are represented by fewer survivors"
+         }
+        }
+       }
+      },
+      "3": {
+       "initiated": 5344,
+       "completed": 4459,
+       "completion_rate": 0.834394,
+       "prospective_model": {
+        "auc_in_sample": 0.715762,
+        "min_p": 0.299082,
+        "share_p_below_0.5": 0.0168413,
+        "share_p_below_0.2": 0.0
+       },
+       "cells": {
+        "CE": {
+         "n_completed": 801,
+         "n_initiated": 898,
+         "unweighted": {
+          "unhedged": 129.783,
+          "static": 53.5659,
+          "daily": 49.2564,
+          "60min": 35.8886,
+          "30min": 35.8217,
+          "15min": 37.0304
+         },
+         "prospective_ipw": {
+          "unhedged": 130.271,
+          "static": 53.3182,
+          "daily": 49.2278,
+          "60min": 36.0058,
+          "30min": 35.9591,
+          "15min": 37.1769
+         },
+         "prospective_weights": {
+          "n": 801,
+          "ess": 796.139,
+          "min": 1.00965,
+          "p50": 1.09602,
+          "p99": 1.39617,
+          "max": 1.80469,
+          "max_over_mean": 1.62104
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           1.0,
+           0.959866,
+           0.718543
+          ],
+          "weights": {
+           "n": 801,
+           "ess": 783.832,
+           "min": 1.0,
+           "p50": 1.04181,
+           "p99": 1.39171,
+           "max": 1.39171,
+           "max_over_mean": 1.24138
+          },
+          "sd": {
+           "unhedged": 138.957,
+           "static": 55.4779,
+           "daily": 50.9713,
+           "60min": 36.6604,
+           "30min": 36.7005,
+           "15min": 38.0747
+          },
+          "overlap_note": "lowest tercile completion rate 0.72; paths in that region are represented by fewer survivors"
+         }
+        },
+        "PE": {
+         "n_completed": 805,
+         "n_initiated": 898,
+         "unweighted": {
+          "unhedged": 118.031,
+          "static": 49.6302,
+          "daily": 45.5996,
+          "60min": 33.7147,
+          "30min": 33.6456,
+          "15min": 35.1015
+         },
+         "prospective_ipw": {
+          "unhedged": 118.228,
+          "static": 49.3542,
+          "daily": 45.5951,
+          "60min": 33.7835,
+          "30min": 33.7436,
+          "15min": 35.237
+         },
+         "prospective_weights": {
+          "n": 805,
+          "ess": 800.056,
+          "min": 1.00987,
+          "p50": 1.09763,
+          "p99": 1.40058,
+          "max": 1.81091,
+          "max_over_mean": 1.62459
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           0.993266,
+           0.959732,
+           0.739274
+          ],
+          "weights": {
+           "n": 805,
+           "ess": 791.074,
+           "min": 1.00678,
+           "p50": 1.04196,
+           "p99": 1.35268,
+           "max": 1.35268,
+           "max_over_mean": 1.21259
+          },
+          "sd": {
+           "unhedged": 125.354,
+           "static": 51.2201,
+           "daily": 46.9584,
+           "60min": 34.2453,
+           "30min": 34.2515,
+           "15min": 35.944
+          },
+          "overlap_note": "lowest tercile completion rate 0.74; paths in that region are represented by fewer survivors"
+         }
+        }
+       }
+      },
+      "5": {
+       "initiated": 5334,
+       "completed": 4181,
+       "completion_rate": 0.78384,
+       "prospective_model": {
+        "auc_in_sample": 0.701365,
+        "min_p": 0.332757,
+        "share_p_below_0.5": 0.0290589,
+        "share_p_below_0.2": 0.0
+       },
+       "cells": {
+        "CE": {
+         "n_completed": 753,
+         "n_initiated": 896,
+         "unweighted": {
+          "unhedged": 147.37,
+          "static": 64.386,
+          "daily": 59.1569,
+          "60min": 43.3922,
+          "30min": 42.7247,
+          "15min": 46.6446
+         },
+         "prospective_ipw": {
+          "unhedged": 148.614,
+          "static": 64.0624,
+          "daily": 59.3271,
+          "60min": 43.7907,
+          "30min": 43.1512,
+          "15min": 47.1291
+         },
+         "prospective_weights": {
+          "n": 753,
+          "ess": 743.217,
+          "min": 1.01542,
+          "p50": 1.17102,
+          "p99": 1.70254,
+          "max": 2.0876,
+          "max_over_mean": 1.7555
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           1.0,
+           0.95302,
+           0.571429
+          ],
+          "weights": {
+           "n": 753,
+           "ess": 706.431,
+           "min": 1.0,
+           "p50": 1.0493,
+           "p99": 1.75,
+           "max": 1.75,
+           "max_over_mean": 1.4707
+          },
+          "sd": {
+           "unhedged": 164.768,
+           "static": 68.1836,
+           "daily": 63.5015,
+           "60min": 46.4702,
+           "30min": 45.8698,
+           "15min": 51.183
+          },
+          "overlap_note": "lowest tercile completion rate 0.57; paths in that region are represented by fewer survivors"
+         }
+        },
+        "PE": {
+         "n_completed": 750,
+         "n_initiated": 896,
+         "unweighted": {
+          "unhedged": 130.029,
+          "static": 60.7306,
+          "daily": 56.8515,
+          "60min": 42.0428,
+          "30min": 41.4717,
+          "15min": 46.0394
+         },
+         "prospective_ipw": {
+          "unhedged": 130.725,
+          "static": 60.4403,
+          "daily": 57.1627,
+          "60min": 42.4595,
+          "30min": 41.8867,
+          "15min": 46.5476
+         },
+         "prospective_weights": {
+          "n": 750,
+          "ess": 740.749,
+          "min": 1.01597,
+          "p50": 1.16549,
+          "p99": 1.66938,
+          "max": 2.03198,
+          "max_over_mean": 1.71538
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           0.993243,
+           0.949664,
+           0.572848
+          ],
+          "weights": {
+           "n": 750,
+           "ess": 704.843,
+           "min": 1.0068,
+           "p50": 1.053,
+           "p99": 1.74566,
+           "max": 1.74566,
+           "max_over_mean": 1.46121
+          },
+          "sd": {
+           "unhedged": 143.847,
+           "static": 64.1248,
+           "daily": 60.83,
+           "60min": 44.7734,
+           "30min": 44.1783,
+           "15min": 50.2551
+          },
+          "overlap_note": "lowest tercile completion rate 0.57; paths in that region are represented by fewer survivors"
+         }
+        }
+       }
+      }
+     },
+     "unidentified": "For a broken path the option did not trade in the exit window: its exit value is not observed, so its hedged P&L is not identified. The hedge leg's P&L to the exit decision is observable, but the option leg dominates. No weighting identifies the missing P&L without assuming it is missing at random given the weighting variables; if broken paths have systematically different hedged P&L (large moves -> deep in/out of the money, larger gamma P&L), every completed-path statistic is biased in an unknown direction."
+    },
+    "survivorship_compare": {
+     "H1_CE": {
+      "completed_frozen": {
+       "n": 873,
+       "completion_rate": 0.971079,
+       "sd_gross": {
+        "unhedged": 76.3806,
+        "static": 29.3596,
+        "daily": 29.3596,
+        "60min": 22.968,
+        "30min": 22.2107,
+        "15min": 22.0926
+       }
+      },
+      "full_horizon": {
+       "n": 873,
+       "completion_rate": 0.971079,
+       "sd_gross": {
+        "unhedged": 76.3806,
+        "static": 29.3596,
+        "daily": 29.3596,
+        "60min": 22.968,
+        "30min": 22.2107,
+        "15min": 22.0926
+       }
+      },
+      "E2_prospective_exit": {
+       "n": 875,
+       "completion_rate": 0.973304,
+       "sd_gross": {
+        "unhedged": 75.0888,
+        "static": 29.0557,
+        "daily": 29.0557,
+        "60min": 23.125,
+        "30min": 22.4807,
+        "15min": 22.2091
+       }
+      }
+     },
+     "H1_PE": {
+      "completed_frozen": {
+       "n": 873,
+       "completion_rate": 0.971079,
+       "sd_gross": {
+        "unhedged": 66.7534,
+        "static": 27.3476,
+        "daily": 27.3476,
+        "60min": 21.4485,
+        "30min": 20.9841,
+        "15min": 20.7971
+       }
+      },
+      "full_horizon": {
+       "n": 873,
+       "completion_rate": 0.971079,
+       "sd_gross": {
+        "unhedged": 66.7534,
+        "static": 27.3476,
+        "daily": 27.3476,
+        "60min": 21.4485,
+        "30min": 20.9841,
+        "15min": 20.7971
+       }
+      },
+      "E2_prospective_exit": {
+       "n": 874,
+       "completion_rate": 0.972191,
+       "sd_gross": {
+        "unhedged": 67.4683,
+        "static": 27.2354,
+        "daily": 27.2354,
+        "60min": 21.8108,
+        "30min": 21.4669,
+        "15min": 20.9788
+       }
+      }
+     },
+     "H5_CE": {
+      "completed_frozen": {
+       "n": 753,
+       "completion_rate": 0.840402,
+       "sd_gross": {
+        "unhedged": 147.37,
+        "static": 64.386,
+        "daily": 59.1569,
+        "60min": 43.3922,
+        "30min": 42.7247,
+        "15min": 46.6446
+       }
+      },
+      "full_horizon": {
+       "n": 508,
+       "completion_rate": 0.8,
+       "sd_gross": {
+        "unhedged": 157.073,
+        "static": 59.5969,
+        "daily": 55.2246,
+        "60min": 40.8825,
+        "30min": 40.3474,
+        "15min": 43.6394
+       }
+      },
+      "E2_prospective_exit": {
+       "n": 861,
+       "completion_rate": 0.960938,
+       "sd_gross": {
+        "unhedged": 161.982,
+        "static": 66.6681,
+        "daily": 51.1405,
+        "60min": 40.2491,
+        "30min": 39.4663,
+        "15min": 39.0874
+       }
+      }
+     },
+     "H5_PE": {
+      "completed_frozen": {
+       "n": 750,
+       "completion_rate": 0.837054,
+       "sd_gross": {
+        "unhedged": 130.029,
+        "static": 60.7306,
+        "daily": 56.8515,
+        "60min": 42.0428,
+        "30min": 41.4717,
+        "15min": 46.0394
+       }
+      },
+      "full_horizon": {
+       "n": 507,
+       "completion_rate": 0.798425,
+       "sd_gross": {
+        "unhedged": 131.442,
+        "static": 55.6023,
+        "daily": 53.4816,
+        "60min": 38.5984,
+        "30min": 38.1494,
+        "15min": 42.3964
+       }
+      },
+      "E2_prospective_exit": {
+       "n": 856,
+       "completion_rate": 0.955357,
+       "sd_gross": {
+        "unhedged": 154.081,
+        "static": 62.1102,
+        "daily": 47.0713,
+        "60min": 36.9902,
+        "30min": 36.2732,
+        "15min": 36.1497
+       }
+      }
+     }
+    }
+   },
+   "senthil": {
+    "sample_reconciliation": {
+     "official_development_days": 249,
+     "configurations_per_day": 72,
+     "configuration_definition": "3 expiry ranks x CE/PE x ATM/OTM/ITM x 4 horizons",
+     "potential_configurations": 17928,
+     "path_rows": 17928,
+     "waterfall": [
+      {
+       "step": "potential configurations (official development days x 72)",
+       "n": 17928
+      },
+      {
+       "step": "no contract selected (no_entry)",
+       "n": -288,
+       "by_reason": {
+        "missing_session": 288
+       }
+      },
+      {
+       "step": "selected (contract known at entry)",
+       "n": 17640
+      },
+      {
+       "step": "excluded at dataset boundary (holdout crossing / sample end)",
+       "n": -120,
+       "by_reason": {
+        "excluded_holdout_crossing": 0,
+        "excluded_sample_end": 120
+       }
+      },
+      {
+       "step": "in-sample selected",
+       "n": 17520
+      },
+      {
+       "step": "not initiated",
+       "n": -2665,
+       "by_reason": {
+        "no_entry_execution": 145,
+        "no_iv_at_entry": 2520
+       }
+      },
+      {
+       "step": "initiated",
+       "n": 14855
+      },
+      {
+       "step": "broken (no exit execution; no P&L)",
+       "n": -357,
+       "by_reason": {
+        "missing_session_at_exit": 137,
+        "no_exit_execution": 220
+       }
+      },
+      {
+       "step": "completed",
+       "n": 14498
+      },
+      {
+       "step": "  of which full planned horizon",
+       "n": 12345
+      },
+      {
+       "step": "  of which shortened by expiry (known at entry)",
+       "n": 2153
+      },
+      {
+       "step": "  of which clean (no missed 15-min rebalance)",
+       "n": 12635
+      }
+     ],
+     "identity_holds": true,
+     "no_entry_by_day": {
+      "2024-01-20": {
+       "missing_session": 72
+      },
+      "2024-03-02": {
+       "missing_session": 72
+      },
+      "2024-05-18": {
+       "missing_session": 72
+      },
+      "2024-11-01": {
+       "missing_session": 72
+      }
+     },
+     "entry_days_with_any_selection": 245,
+     "distinct": {
+      "initiated_path_rows": 14855,
+      "distinct_entry_positions (date x contract; horizons share one position)": 3738,
+      "distinct_entry_strikes (date x expiry x strike; CE and PE at one strike are near-parity replicas once hedged)": 1955,
+      "distinct_entry_dates": 245,
+      "note": "The 4 horizons of one entry share the same position and its first days; consecutive entries' multi-day windows overlap; strategies are evaluated on identical paths. None of these are independent observations; the bootstrap resamples blocks of entry dates."
+     }
+    },
+    "special_days": {
+     "official_days_missing_from_data": [
+      "2024-01-20",
+      "2024-03-02",
+      "2024-05-18",
+      "2024-11-01"
+     ],
+     "days_without_entry_bar_spot": [],
+     "muhurat_sessions": [
+      "2024-11-01"
+     ]
+    },
+    "holding_periods": {
+     "1": {
+      "completed": 3704,
+      "completed_full_horizon": 3704,
+      "completed_shortened_by_expiry": 0,
+      "actual_trading_days_held_completed": {
+       "1": 3704
+      },
+      "broken": 35,
+      "broken_full_horizon_planned": 35,
+      "broken_shortened_planned": 0,
+      "excluded_at_boundary": 0,
+      "full_horizon_share_by_rank": {
+       "1": 1.0,
+       "2": 1.0,
+       "3": 1.0
+      }
+     },
+     "2": {
+      "completed": 3618,
+      "completed_full_horizon": 3309,
+      "completed_shortened_by_expiry": 309,
+      "actual_trading_days_held_completed": {
+       "1": 309,
+       "2": 3309
+      },
+      "broken": 105,
+      "broken_full_horizon_planned": 102,
+      "broken_shortened_planned": 3,
+      "excluded_at_boundary": 18,
+      "full_horizon_share_by_rank": {
+       "1": 0.785268,
+       "2": 1.0,
+       "3": 1.0
+      }
+     },
+     "3": {
+      "completed": 3599,
+      "completed_full_horizon": 2980,
+      "completed_shortened_by_expiry": 619,
+      "actual_trading_days_held_completed": {
+       "1": 309,
+       "2": 310,
+       "3": 2980
+      },
+      "broken": 107,
+      "broken_full_horizon_planned": 102,
+      "broken_shortened_planned": 5,
+      "excluded_at_boundary": 36,
+      "full_horizon_share_by_rank": {
+       "1": 0.572514,
+       "2": 1.0,
+       "3": 1.0
+      }
+     },
+     "5": {
+      "completed": 3577,
+      "completed_full_horizon": 2352,
+      "completed_shortened_by_expiry": 1225,
+      "actual_trading_days_held_completed": {
+       "1": 309,
+       "2": 310,
+       "3": 309,
+       "4": 297,
+       "5": 2352
+      },
+      "broken": 110,
+      "broken_full_horizon_planned": 99,
+      "broken_shortened_planned": 11,
+      "excluded_at_boundary": 66,
+      "full_horizon_share_by_rank": {
+       "1": 0.15406,
+       "2": 0.995624,
+       "3": 1.0
+      }
+     }
+    },
+    "horizon_sensitivity": {
+     "cells": [
+      {
+       "horizon": 1,
+       "option_type": "CE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 655,
+        "n_dates": 245,
+        "sd_gross": {
+         "unhedged": 82.3199,
+         "static": 30.5845,
+         "daily": 30.5845,
+         "60min": 25.4499,
+         "30min": 23.5976,
+         "15min": 22.8996
+        },
+        "rmse_net_5bp": {
+         "unhedged": 82.3508,
+         "static": 33.28,
+         "daily": 33.28,
+         "60min": 30.497,
+         "30min": 30.0108,
+         "15min": 30.3675
+        },
+        "mean_gross": {
+         "unhedged": -3.92736,
+         "static": -0.587532,
+         "daily": -0.587532,
+         "60min": -2.1134,
+         "30min": -2.39074,
+         "15min": -2.02213
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -2.11393,
+          0.373448
+         ],
+         "30min-60min": [
+          -3.49808,
+          -0.665134
+         ],
+         "60min-static": [
+          -8.99276,
+          -1.36319
+         ]
+        },
+        "he_15min_ci": [
+         0.899904,
+         0.941017
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 655,
+        "n_dates": 245,
+        "sd_gross": {
+         "unhedged": 82.3199,
+         "static": 30.5845,
+         "daily": 30.5845,
+         "60min": 25.4499,
+         "30min": 23.5976,
+         "15min": 22.8996
+        },
+        "rmse_net_5bp": {
+         "unhedged": 82.3508,
+         "static": 33.28,
+         "daily": 33.28,
+         "60min": 30.497,
+         "30min": 30.0108,
+         "15min": 30.3675
+        },
+        "mean_gross": {
+         "unhedged": -3.92736,
+         "static": -0.587532,
+         "daily": -0.587532,
+         "60min": -2.1134,
+         "30min": -2.39074,
+         "15min": -2.02213
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -2.11393,
+          0.373448
+         ],
+         "30min-60min": [
+          -3.49808,
+          -0.665134
+         ],
+         "60min-static": [
+          -8.99276,
+          -1.36319
+         ]
+        },
+        "he_15min_ci": [
+         0.899904,
+         0.941017
+        ]
+       }
+      },
+      {
+       "horizon": 1,
+       "option_type": "PE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 626,
+        "n_dates": 245,
+        "sd_gross": {
+         "unhedged": 84.2302,
+         "static": 34.1484,
+         "daily": 34.1484,
+         "60min": 27.4887,
+         "30min": 25.4806,
+         "15min": 25.1335
+        },
+        "rmse_net_5bp": {
+         "unhedged": 84.1639,
+         "static": 37.278,
+         "daily": 37.278,
+         "60min": 33.1598,
+         "30min": 32.7027,
+         "15min": 33.4808
+        },
+        "mean_gross": {
+         "unhedged": -0.401422,
+         "static": -3.58546,
+         "daily": -3.58546,
+         "60min": -5.30124,
+         "30min": -5.58038,
+         "15min": -5.1266
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -1.39678,
+          0.725097
+         ],
+         "30min-60min": [
+          -3.77551,
+          -0.566368
+         ],
+         "60min-static": [
+          -10.8032,
+          -2.60728
+         ]
+        },
+        "he_15min_ci": [
+         0.878609,
+         0.931903
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 626,
+        "n_dates": 245,
+        "sd_gross": {
+         "unhedged": 84.2302,
+         "static": 34.1484,
+         "daily": 34.1484,
+         "60min": 27.4887,
+         "30min": 25.4806,
+         "15min": 25.1335
+        },
+        "rmse_net_5bp": {
+         "unhedged": 84.1639,
+         "static": 37.278,
+         "daily": 37.278,
+         "60min": 33.1598,
+         "30min": 32.7027,
+         "15min": 33.4808
+        },
+        "mean_gross": {
+         "unhedged": -0.401422,
+         "static": -3.58546,
+         "daily": -3.58546,
+         "60min": -5.30124,
+         "30min": -5.58038,
+         "15min": -5.1266
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -1.39678,
+          0.725097
+         ],
+         "30min-60min": [
+          -3.77551,
+          -0.566368
+         ],
+         "60min-static": [
+          -10.8032,
+          -2.60728
+         ]
+        },
+        "he_15min_ci": [
+         0.878609,
+         0.931903
+        ]
+       }
+      },
+      {
+       "horizon": 2,
+       "option_type": "CE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 635,
+        "n_dates": 240,
+        "sd_gross": {
+         "unhedged": 122.535,
+         "static": 52.3662,
+         "daily": 47.6998,
+         "60min": 34.5456,
+         "30min": 32.4006,
+         "15min": 32.1163
+        },
+        "rmse_net_5bp": {
+         "unhedged": 122.876,
+         "static": 54.8883,
+         "daily": 50.4915,
+         "60min": 41.693,
+         "30min": 41.6743,
+         "15min": 43.1804
+        },
+        "mean_gross": {
+         "unhedged": -10.3647,
+         "static": -4.20569,
+         "daily": -3.46117,
+         "60min": -5.84008,
+         "30min": -6.27397,
+         "15min": -5.69892
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -2.56539,
+          2.0634
+         ],
+         "30min-60min": [
+          -4.88137,
+          -0.168215
+         ],
+         "60min-static": [
+          -25.561,
+          -10.0173
+         ]
+        },
+        "he_15min_ci": [
+         0.909458,
+         0.949974
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 583,
+        "n_dates": 239,
+        "sd_gross": {
+         "unhedged": 124.529,
+         "static": 51.9742,
+         "daily": 46.8291,
+         "60min": 32.6619,
+         "30min": 31.1759,
+         "15min": 31.4205
+        },
+        "rmse_net_5bp": {
+         "unhedged": 124.886,
+         "static": 54.6104,
+         "daily": 49.7759,
+         "60min": 40.3932,
+         "30min": 40.7839,
+         "15min": 42.7085
+        },
+        "mean_gross": {
+         "unhedged": -10.7513,
+         "static": -4.43191,
+         "daily": -3.62099,
+         "60min": -5.96537,
+         "30min": -6.19261,
+         "15min": -5.65287
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -1.85544,
+          2.36204
+         ],
+         "30min-60min": [
+          -3.72584,
+          0.164985
+         ],
+         "60min-static": [
+          -27.0346,
+          -11.6932
+         ]
+        },
+        "he_15min_ci": [
+         0.914595,
+         0.954699
+        ]
+       },
+       "shortened": {
+        "label": "shortened by expiry only",
+        "n": 52,
+        "n_dates": 52,
+        "sd_gross": {
+         "unhedged": 98.3149,
+         "static": 57.0583,
+         "daily": 57.0583,
+         "60min": 51.5692,
+         "30min": 44.2488,
+         "15min": 39.4448
+        },
+        "rmse_net_5bp": {
+         "unhedged": 97.5516,
+         "static": 57.9122,
+         "daily": 57.9122,
+         "60min": 54.1707,
+         "30min": 50.5955,
+         "15min": 48.1561
+        },
+        "mean_gross": {
+         "unhedged": -6.03057,
+         "static": -1.66942,
+         "daily": -1.66942,
+         "60min": -4.4354,
+         "30min": -7.18613,
+         "15min": -6.21517
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -11.542,
+          0.673894
+         ],
+         "30min-60min": [
+          -14.891,
+          -2.12724
+         ],
+         "60min-static": [
+          -16.3432,
+          6.22381
+         ]
+        },
+        "he_15min_ci": [
+         0.734992,
+         0.902004
+        ]
+       }
+      },
+      {
+       "horizon": 2,
+       "option_type": "PE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 612,
+        "n_dates": 241,
+        "sd_gross": {
+         "unhedged": 130.804,
+         "static": 55.1006,
+         "daily": 52.8707,
+         "60min": 38.5097,
+         "30min": 36.3071,
+         "15min": 36.9215
+        },
+        "rmse_net_5bp": {
+         "unhedged": 130.775,
+         "static": 57.7991,
+         "daily": 55.4954,
+         "60min": 45.3051,
+         "30min": 45.3528,
+         "15min": 47.5666
+        },
+        "mean_gross": {
+         "unhedged": -4.5089,
+         "static": -6.1772,
+         "daily": -5.35093,
+         "60min": -8.01106,
+         "30min": -8.51961,
+         "15min": -7.77457
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -1.8374,
+          2.95203
+         ],
+         "30min-60min": [
+          -5.17203,
+          -0.0983163
+         ],
+         "60min-static": [
+          -22.3068,
+          -9.88613
+         ]
+        },
+        "he_15min_ci": [
+         0.89252,
+         0.950285
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 561,
+        "n_dates": 240,
+        "sd_gross": {
+         "unhedged": 133.308,
+         "static": 54.7462,
+         "daily": 52.2918,
+         "60min": 37.6189,
+         "30min": 36.0347,
+         "15min": 36.766
+        },
+        "rmse_net_5bp": {
+         "unhedged": 133.265,
+         "static": 57.4335,
+         "daily": 54.8988,
+         "60min": 44.3189,
+         "30min": 44.6465,
+         "15min": 46.8634
+        },
+        "mean_gross": {
+         "unhedged": -4.49784,
+         "static": -6.19799,
+         "daily": -5.2966,
+         "60min": -7.80193,
+         "30min": -8.09835,
+         "15min": -7.48083
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -1.89657,
+          3.1921
+         ],
+         "30min-60min": [
+          -4.0652,
+          0.315001
+         ],
+         "60min-static": [
+          -22.9393,
+          -10.8912
+         ]
+        },
+        "he_15min_ci": [
+         0.895984,
+         0.954284
+        ]
+       },
+       "shortened": {
+        "label": "shortened by expiry only",
+        "n": 51,
+        "n_dates": 51,
+        "sd_gross": {
+         "unhedged": 100.231,
+         "static": 59.4366,
+         "daily": 59.4366,
+         "60min": 47.6061,
+         "30min": 39.2609,
+         "15min": 38.823
+        },
+        "rmse_net_5bp": {
+         "unhedged": 99.3515,
+         "static": 61.6784,
+         "daily": 61.6784,
+         "60min": 54.9982,
+         "30min": 52.4989,
+         "15min": 54.7076
+        },
+        "mean_gross": {
+         "unhedged": -4.6305,
+         "static": -5.94855,
+         "daily": -5.94855,
+         "60min": -10.3115,
+         "30min": -13.1534,
+         "15min": -11.0057
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -3.19457,
+          2.25821
+         ],
+         "30min-60min": [
+          -15.85,
+          -3.00426
+         ],
+         "60min-static": [
+          -19.4761,
+          -3.8021
+         ]
+        },
+        "he_15min_ci": [
+         0.756678,
+         0.90101
+        ]
+       }
+      },
+      {
+       "horizon": 3,
+       "option_type": "CE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 628,
+        "n_dates": 242,
+        "sd_gross": {
+         "unhedged": 148.455,
+         "static": 69.603,
+         "daily": 56.5053,
+         "60min": 40.0057,
+         "30min": 36.9806,
+         "15min": 36.6061
+        },
+        "rmse_net_5bp": {
+         "unhedged": 149.099,
+         "static": 71.8155,
+         "daily": 59.6691,
+         "60min": 49.4357,
+         "30min": 49.6693,
+         "15min": 52.0159
+        },
+        "mean_gross": {
+         "unhedged": -15.0517,
+         "static": -5.58112,
+         "daily": -5.27907,
+         "60min": -8.80423,
+         "30min": -9.55861,
+         "15min": -8.7958
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -3.01097,
+          2.33636
+         ],
+         "30min-60min": [
+          -7.19511,
+          -0.130126
+         ],
+         "60min-static": [
+          -42.9938,
+          -17.2498
+         ]
+        },
+        "he_15min_ci": [
+         0.920703,
+         0.952776
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 525,
+        "n_dates": 238,
+        "sd_gross": {
+         "unhedged": 153.094,
+         "static": 70.7164,
+         "daily": 55.912,
+         "60min": 37.8818,
+         "30min": 36.2251,
+         "15min": 36.4269
+        },
+        "rmse_net_5bp": {
+         "unhedged": 153.899,
+         "static": 73.1049,
+         "daily": 59.4283,
+         "60min": 48.4853,
+         "30min": 49.5471,
+         "15min": 52.2087
+        },
+        "mean_gross": {
+         "unhedged": -17.0781,
+         "static": -6.3316,
+         "daily": -5.95364,
+         "60min": -9.49207,
+         "30min": -9.85915,
+         "15min": -8.91787
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -2.35647,
+          3.00293
+         ],
+         "30min-60min": [
+          -4.66043,
+          0.563526
+         ],
+         "60min-static": [
+          -46.0026,
+          -21.009
+         ]
+        },
+        "he_15min_ci": [
+         0.926752,
+         0.957289
+        ]
+       },
+       "shortened": {
+        "label": "shortened by expiry only",
+        "n": 103,
+        "n_dates": 103,
+        "sd_gross": {
+         "unhedged": 122.231,
+         "static": 63.8102,
+         "daily": 59.6032,
+         "60min": 49.5089,
+         "30min": 40.7707,
+         "15min": 37.6821
+        },
+        "rmse_net_5bp": {
+         "unhedged": 121.728,
+         "static": 64.8458,
+         "daily": 60.8819,
+         "60min": 54.0205,
+         "30min": 50.2875,
+         "15min": 51.0218
+        },
+        "mean_gross": {
+         "unhedged": -4.72302,
+         "static": -1.75589,
+         "daily": -1.84076,
+         "60min": -5.29825,
+         "30min": -8.02671,
+         "15min": -8.17364
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -6.93031,
+          0.675013
+         ],
+         "30min-60min": [
+          -17.5272,
+          -2.17176
+         ],
+         "60min-static": [
+          -30.2071,
+          1.54346
+         ]
+        },
+        "he_15min_ci": [
+         0.843185,
+         0.945655
+        ]
+       }
+      },
+      {
+       "horizon": 3,
+       "option_type": "PE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 609,
+        "n_dates": 243,
+        "sd_gross": {
+         "unhedged": 161.116,
+         "static": 68.7919,
+         "daily": 61.3686,
+         "60min": 42.6505,
+         "30min": 39.6017,
+         "15min": 40.476
+        },
+        "rmse_net_5bp": {
+         "unhedged": 161.02,
+         "static": 71.2147,
+         "daily": 63.8641,
+         "60min": 51.4327,
+         "30min": 51.7589,
+         "15min": 54.9875
+        },
+        "mean_gross": {
+         "unhedged": -3.44947,
+         "static": -7.18936,
+         "daily": -6.52886,
+         "60min": -10.4144,
+         "30min": -11.2306,
+         "15min": -10.3178
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -2.48542,
+          4.30724
+         ],
+         "30min-60min": [
+          -7.18894,
+          -0.231401
+         ],
+         "60min-static": [
+          -38.1209,
+          -14.2594
+         ]
+        },
+        "he_15min_ci": [
+         0.887039,
+         0.965782
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 506,
+        "n_dates": 238,
+        "sd_gross": {
+         "unhedged": 167.926,
+         "static": 69.4943,
+         "daily": 61.4654,
+         "60min": 41.6273,
+         "30min": 39.7823,
+         "15min": 40.9356
+        },
+        "rmse_net_5bp": {
+         "unhedged": 167.79,
+         "static": 71.9489,
+         "daily": 64.0044,
+         "60min": 50.7338,
+         "30min": 51.609,
+         "15min": 54.7866
+        },
+        "mean_gross": {
+         "unhedged": -3.15491,
+         "static": -7.65708,
+         "daily": -6.85517,
+         "60min": -10.8014,
+         "30min": -11.2752,
+         "15min": -10.2609
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -2.62966,
+          4.93194
+         ],
+         "30min-60min": [
+          -4.95697,
+          0.606995
+         ],
+         "60min-static": [
+          -40.6921,
+          -16.2878
+         ]
+        },
+        "he_15min_ci": [
+         0.892949,
+         0.970312
+        ]
+       },
+       "shortened": {
+        "label": "shortened by expiry only",
+        "n": 103,
+        "n_dates": 103,
+        "sd_gross": {
+         "unhedged": 122.945,
+         "static": 65.509,
+         "daily": 61.1642,
+         "60min": 47.5339,
+         "30min": 38.8929,
+         "15min": 38.3281
+        },
+        "rmse_net_5bp": {
+         "unhedged": 122.445,
+         "static": 67.4925,
+         "daily": 63.1703,
+         "60min": 54.7365,
+         "30min": 52.4889,
+         "15min": 55.9637
+        },
+        "mean_gross": {
+         "unhedged": -4.89652,
+         "static": -4.8916,
+         "daily": -4.92586,
+         "60min": -8.51348,
+         "30min": -11.0115,
+         "15min": -10.5973
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -2.94937,
+          2.05721
+         ],
+         "30min-60min": [
+          -17.293,
+          -1.73884
+         ],
+         "60min-static": [
+          -31.8779,
+          -4.58536
+         ]
+        },
+        "he_15min_ci": [
+         0.843269,
+         0.939906
+        ]
+       }
+      },
+      {
+       "horizon": 5,
+       "option_type": "CE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 629,
+        "n_dates": 242,
+        "sd_gross": {
+         "unhedged": 188.907,
+         "static": 99.7222,
+         "daily": 68.1675,
+         "60min": 46.2129,
+         "30min": 42.9769,
+         "15min": 42.3786
+        },
+        "rmse_net_5bp": {
+         "unhedged": 189.15,
+         "static": 101.127,
+         "daily": 72.0469,
+         "60min": 59.7637,
+         "30min": 61.5634,
+         "15min": 65.2402
+        },
+        "mean_gross": {
+         "unhedged": -12.1963,
+         "static": -5.23932,
+         "daily": -7.6522,
+         "60min": -12.9202,
+         "30min": -14.3147,
+         "15min": -13.3397
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -2.9457,
+          2.11205
+         ],
+         "30min-60min": [
+          -7.47966,
+          -0.342275
+         ],
+         "60min-static": [
+          -73.533,
+          -35.3054
+         ]
+        },
+        "he_15min_ci": [
+         0.935865,
+         0.961719
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 424,
+        "n_dates": 236,
+        "sd_gross": {
+         "unhedged": 205.6,
+         "static": 101.226,
+         "daily": 68.3233,
+         "60min": 44.0664,
+         "30min": 43.1407,
+         "15min": 43.6441
+        },
+        "rmse_net_5bp": {
+         "unhedged": 205.488,
+         "static": 102.622,
+         "daily": 71.8945,
+         "60min": 58.9951,
+         "30min": 62.0391,
+         "15min": 65.9718
+        },
+        "mean_gross": {
+         "unhedged": -7.30708,
+         "static": -5.27937,
+         "daily": -6.31626,
+         "60min": -13.5847,
+         "30min": -14.3852,
+         "15min": -12.9967
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -1.97545,
+          3.61451
+         ],
+         "30min-60min": [
+          -2.42168,
+          0.73015
+         ],
+         "60min-static": [
+          -78.3218,
+          -36.9459
+         ]
+        },
+        "he_15min_ci": [
+         0.941394,
+         0.967217
+        ]
+       },
+       "shortened": {
+        "label": "shortened by expiry only",
+        "n": 205,
+        "n_dates": 204,
+        "sd_gross": {
+         "unhedged": 148.5,
+         "static": 96.7815,
+         "daily": 67.9272,
+         "60min": 50.449,
+         "30min": 42.7409,
+         "15min": 39.7274
+        },
+        "rmse_net_5bp": {
+         "unhedged": 149.808,
+         "static": 97.9617,
+         "daily": 72.3612,
+         "60min": 61.3228,
+         "30min": 60.5677,
+         "15min": 63.7005
+        },
+        "mean_gross": {
+         "unhedged": -22.3085,
+         "static": -5.15648,
+         "daily": -10.4153,
+         "60min": -11.5459,
+         "30min": -14.1689,
+         "15min": -14.0493
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -5.82875,
+          -0.308177
+         ],
+         "30min-60min": [
+          -16.9557,
+          -1.20353
+         ],
+         "60min-static": [
+          -67.642,
+          -26.3852
+         ]
+        },
+        "he_15min_ci": [
+         0.897357,
+         0.95361
+        ]
+       }
+      },
+      {
+       "horizon": 5,
+       "option_type": "PE",
+       "moneyness": "ATM",
+       "all_completed": {
+        "label": "all completed (frozen)",
+        "n": 607,
+        "n_dates": 241,
+        "sd_gross": {
+         "unhedged": 210.519,
+         "static": 95.4269,
+         "daily": 69.6585,
+         "60min": 47.3624,
+         "30min": 43.7719,
+         "15min": 43.1706
+        },
+        "rmse_net_5bp": {
+         "unhedged": 210.547,
+         "static": 97.0909,
+         "daily": 72.378,
+         "60min": 59.9228,
+         "30min": 61.4912,
+         "15min": 65.2316
+        },
+        "mean_gross": {
+         "unhedged": -9.22114,
+         "static": -7.22602,
+         "daily": -8.62901,
+         "60min": -13.9718,
+         "30min": -15.4278,
+         "15min": -14.2884
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -3.14563,
+          1.9859
+         ],
+         "30min-60min": [
+          -7.84732,
+          -0.539147
+         ],
+         "60min-static": [
+          -65.3006,
+          -33.1822
+         ]
+        },
+        "he_15min_ci": [
+         0.93252,
+         0.972851
+        ]
+       },
+       "full_horizon": {
+        "label": "full horizon only",
+        "n": 403,
+        "n_dates": 234,
+        "sd_gross": {
+         "unhedged": 222.612,
+         "static": 95.1675,
+         "daily": 69.6702,
+         "60min": 46.0784,
+         "30min": 44.4818,
+         "15min": 44.651
+        },
+        "rmse_net_5bp": {
+         "unhedged": 222.952,
+         "static": 96.6965,
+         "daily": 71.8166,
+         "60min": 59.0905,
+         "30min": 61.4856,
+         "15min": 65.111
+        },
+        "mean_gross": {
+         "unhedged": -16.5651,
+         "static": -7.19981,
+         "daily": -7.07287,
+         "60min": -14.6441,
+         "30min": -15.5107,
+         "15min": -13.9979
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -2.43962,
+          3.18576
+         ],
+         "30min-60min": [
+          -3.60187,
+          0.599009
+         ],
+         "60min-static": [
+          -65.643,
+          -33.2739
+         ]
+        },
+        "he_15min_ci": [
+         0.929635,
+         0.975301
+        ]
+       },
+       "shortened": {
+        "label": "shortened by expiry only",
+        "n": 204,
+        "n_dates": 203,
+        "sd_gross": {
+         "unhedged": 183.972,
+         "static": 96.172,
+         "daily": 69.7043,
+         "60min": 49.8916,
+         "30min": 42.4418,
+         "15min": 40.1861
+        },
+        "rmse_net_5bp": {
+         "unhedged": 183.597,
+         "static": 97.8654,
+         "daily": 73.4746,
+         "60min": 61.5338,
+         "30min": 61.5021,
+         "15min": 65.4692
+        },
+        "mean_gross": {
+         "unhedged": 5.28668,
+         "static": -7.27781,
+         "daily": -11.7032,
+         "60min": -12.6437,
+         "30min": -15.2639,
+         "15min": -14.8622
+        },
+        "d_sd_gross_ci": {
+         "15min-30min": [
+          -5.13262,
+          0.455501
+         ],
+         "30min-60min": [
+          -16.6521,
+          -0.941298
+         ],
+         "60min-static": [
+          -65.9259,
+          -28.1504
+         ]
+        },
+        "he_15min_ci": [
+         0.919448,
+         0.970957
+        ]
+       }
+      }
+     ],
+     "note": "full-horizon = the planned path reaches H trading days before the contract's expiry, which is known at entry (prospective). Sensitivity only; the frozen primary design keeps expiry-shortened paths."
+    },
+    "survivorship": {
+     "variables": {
+      "retrospective_move_tercile": "|ln(S at the planned exit decision / S at the entry decision)|: realised FUTURE move; not available at entry -> retrospective sensitivity only (assumes completion is at random within a tercile)",
+      "prospective_logit": "completion probability from entry-time variables only: dte_days, rank, option_type, moneyness, lagged_rv, log_premium_over_spot, abs_log_moneyness_entry (logistic regression per horizon, pooled over CE/PE and moneyness; feasible prospectively, assumes missing-at-random given these variables)"
+     },
+     "horizons": {
+      "1": {
+       "initiated": 3739,
+       "completed": 3704,
+       "completion_rate": 0.990639,
+       "prospective_model": {
+        "auc_in_sample": 0.777746,
+        "min_p": 0.857777,
+        "share_p_below_0.5": 0.0,
+        "share_p_below_0.2": 0.0
+       },
+       "cells": {
+        "CE": {
+         "n_completed": 655,
+         "n_initiated": 656,
+         "unweighted": {
+          "unhedged": 82.3199,
+          "static": 30.5845,
+          "daily": 30.5845,
+          "60min": 25.4499,
+          "30min": 23.5976,
+          "15min": 22.8996
+         },
+         "prospective_ipw": {
+          "unhedged": 82.2484,
+          "static": 30.5468,
+          "daily": 30.5468,
+          "60min": 25.4185,
+          "30min": 23.5704,
+          "15min": 22.8738
+         },
+         "prospective_weights": {
+          "n": 655,
+          "ess": 654.997,
+          "min": 1.0,
+          "p50": 1.00445,
+          "p99": 1.00783,
+          "max": 1.00888,
+          "max_over_mean": 1.00477
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           1.0,
+           1.0,
+           0.995413
+          ],
+          "weights": {
+           "n": 655,
+           "ess": 654.997,
+           "min": 1.0,
+           "p50": 1.0,
+           "p99": 1.00461,
+           "max": 1.00461,
+           "max_over_mean": 1.00308
+          },
+          "sd": {
+           "unhedged": 82.3509,
+           "static": 30.5822,
+           "daily": 30.5822,
+           "60min": 25.4383,
+           "30min": 23.5866,
+           "15min": 22.8895
+          },
+          "overlap_note": "lowest tercile completion rate 1.00; paths in that region are represented by fewer survivors"
+         }
+        },
+        "PE": {
+         "n_completed": 626,
+         "n_initiated": 629,
+         "unweighted": {
+          "unhedged": 84.2302,
+          "static": 34.1484,
+          "daily": 34.1484,
+          "60min": 27.4887,
+          "30min": 25.4806,
+          "15min": 25.1335
+         },
+         "prospective_ipw": {
+          "unhedged": 84.1453,
+          "static": 34.1111,
+          "daily": 34.1111,
+          "60min": 27.4599,
+          "30min": 25.455,
+          "15min": 25.1082
+         },
+         "prospective_weights": {
+          "n": 626,
+          "ess": 625.999,
+          "min": 1.0,
+          "p50": 1.0023,
+          "p99": 1.00441,
+          "max": 1.00483,
+          "max_over_mean": 1.0027
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           1.0,
+           0.995261,
+           0.990521
+          ],
+          "weights": {
+           "n": 626,
+           "ess": 625.991,
+           "min": 1.0,
+           "p50": 1.00476,
+           "p99": 1.00957,
+           "max": 1.00957,
+           "max_over_mean": 1.00475
+          },
+          "sd": {
+           "unhedged": 84.3282,
+           "static": 34.1615,
+           "daily": 34.1615,
+           "60min": 27.4888,
+           "30min": 25.4798,
+           "15min": 25.1344
+          },
+          "overlap_note": "lowest tercile completion rate 0.99; paths in that region are represented by fewer survivors"
+         }
+        }
+       }
+      },
+      "2": {
+       "initiated": 3723,
+       "completed": 3618,
+       "completion_rate": 0.971797,
+       "prospective_model": {
+        "auc_in_sample": 0.785483,
+        "min_p": 0.818008,
+        "share_p_below_0.5": 0.0,
+        "share_p_below_0.2": 0.0
+       },
+       "cells": {
+        "CE": {
+         "n_completed": 635,
+         "n_initiated": 653,
+         "unweighted": {
+          "unhedged": 122.535,
+          "static": 52.3662,
+          "daily": 47.6998,
+          "60min": 34.5456,
+          "30min": 32.4006,
+          "15min": 32.1163
+         },
+         "prospective_ipw": {
+          "unhedged": 122.916,
+          "static": 52.2902,
+          "daily": 47.6275,
+          "60min": 34.4532,
+          "30min": 32.3677,
+          "15min": 32.1412
+         },
+         "prospective_weights": {
+          "n": 635,
+          "ess": 634.532,
+          "min": 1.0,
+          "p50": 1.02686,
+          "p99": 1.10022,
+          "max": 1.18326,
+          "max_over_mean": 1.14648
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           1.0,
+           0.981395,
+           0.981308
+          ],
+          "weights": {
+           "n": 635,
+           "ess": 634.95,
+           "min": 1.0,
+           "p50": 1.01896,
+           "p99": 1.01905,
+           "max": 1.01905,
+           "max_over_mean": 1.00637
+          },
+          "sd": {
+           "unhedged": 122.778,
+           "static": 52.4046,
+           "daily": 47.7278,
+           "60min": 34.559,
+           "30min": 32.4109,
+           "15min": 32.1295
+          },
+          "overlap_note": "lowest tercile completion rate 0.98; paths in that region are represented by fewer survivors"
+         }
+        },
+        "PE": {
+         "n_completed": 612,
+         "n_initiated": 627,
+         "unweighted": {
+          "unhedged": 130.804,
+          "static": 55.1006,
+          "daily": 52.8707,
+          "60min": 38.5097,
+          "30min": 36.3071,
+          "15min": 36.9215
+         },
+         "prospective_ipw": {
+          "unhedged": 130.862,
+          "static": 55.0562,
+          "daily": 52.8092,
+          "60min": 38.4583,
+          "30min": 36.2933,
+          "15min": 36.9297
+         },
+         "prospective_weights": {
+          "n": 612,
+          "ess": 611.814,
+          "min": 1.0,
+          "p50": 1.01654,
+          "p99": 1.06592,
+          "max": 1.12258,
+          "max_over_mean": 1.10019
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           1.0,
+           0.985577,
+           0.990385
+          ],
+          "weights": {
+           "n": 612,
+           "ess": 611.978,
+           "min": 1.0,
+           "p50": 1.00971,
+           "p99": 1.01463,
+           "max": 1.01463,
+           "max_over_mean": 1.00641
+          },
+          "sd": {
+           "unhedged": 130.803,
+           "static": 55.0631,
+           "daily": 52.8364,
+           "60min": 38.4978,
+           "30min": 36.2905,
+           "15min": 36.9039
+          },
+          "overlap_note": "lowest tercile completion rate 0.99; paths in that region are represented by fewer survivors"
+         }
+        }
+       }
+      },
+      "3": {
+       "initiated": 3706,
+       "completed": 3599,
+       "completion_rate": 0.971128,
+       "prospective_model": {
+        "auc_in_sample": 0.754875,
+        "min_p": 0.826611,
+        "share_p_below_0.5": 0.0,
+        "share_p_below_0.2": 0.0
+       },
+       "cells": {
+        "CE": {
+         "n_completed": 628,
+         "n_initiated": 650,
+         "unweighted": {
+          "unhedged": 148.455,
+          "static": 69.603,
+          "daily": 56.5053,
+          "60min": 40.0057,
+          "30min": 36.9806,
+          "15min": 36.6061
+         },
+         "prospective_ipw": {
+          "unhedged": 148.3,
+          "static": 69.3214,
+          "daily": 56.2558,
+          "60min": 39.787,
+          "30min": 36.8394,
+          "15min": 36.5079
+         },
+         "prospective_weights": {
+          "n": 628,
+          "ess": 627.447,
+          "min": 1.0,
+          "p50": 1.03042,
+          "p99": 1.12144,
+          "max": 1.14214,
+          "max_over_mean": 1.10415
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           0.99061,
+           0.986047,
+           0.957944
+          ],
+          "weights": {
+           "n": 628,
+           "ess": 627.862,
+           "min": 1.00948,
+           "p50": 1.01415,
+           "p99": 1.0439,
+           "max": 1.0439,
+           "max_over_mean": 1.02114
+          },
+          "sd": {
+           "unhedged": 149.393,
+           "static": 69.9175,
+           "daily": 56.7263,
+           "60min": 40.0419,
+           "30min": 37.0188,
+           "15min": 36.666
+          },
+          "overlap_note": "lowest tercile completion rate 0.96; paths in that region are represented by fewer survivors"
+         }
+        },
+        "PE": {
+         "n_completed": 609,
+         "n_initiated": 624,
+         "unweighted": {
+          "unhedged": 161.116,
+          "static": 68.7919,
+          "daily": 61.3686,
+          "60min": 42.6505,
+          "30min": 39.6017,
+          "15min": 40.476
+         },
+         "prospective_ipw": {
+          "unhedged": 161.023,
+          "static": 68.5438,
+          "daily": 61.1838,
+          "60min": 42.5075,
+          "30min": 39.515,
+          "15min": 40.4239
+         },
+         "prospective_weights": {
+          "n": 609,
+          "ess": 608.723,
+          "min": 1.0,
+          "p50": 1.02221,
+          "p99": 1.08594,
+          "max": 1.11008,
+          "max_over_mean": 1.08292
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           0.990196,
+           1.0,
+           0.975728
+          ],
+          "weights": {
+           "n": 609,
+           "ess": 608.938,
+           "min": 1.0,
+           "p50": 1.0099,
+           "p99": 1.02488,
+           "max": 1.02488,
+           "max_over_mean": 1.01323
+          },
+          "sd": {
+           "unhedged": 161.76,
+           "static": 68.9766,
+           "daily": 61.5349,
+           "60min": 42.6847,
+           "30min": 39.6449,
+           "15min": 40.5415
+          },
+          "overlap_note": "lowest tercile completion rate 0.98; paths in that region are represented by fewer survivors"
+         }
+        }
+       }
+      },
+      "5": {
+       "initiated": 3687,
+       "completed": 3577,
+       "completion_rate": 0.970165,
+       "prospective_model": {
+        "auc_in_sample": 0.739863,
+        "min_p": 0.845817,
+        "share_p_below_0.5": 0.0,
+        "share_p_below_0.2": 0.0
+       },
+       "cells": {
+        "CE": {
+         "n_completed": 629,
+         "n_initiated": 646,
+         "unweighted": {
+          "unhedged": 188.907,
+          "static": 99.7222,
+          "daily": 68.1675,
+          "60min": 46.2129,
+          "30min": 42.9769,
+          "15min": 42.3786
+         },
+         "prospective_ipw": {
+          "unhedged": 188.942,
+          "static": 99.5884,
+          "daily": 68.0633,
+          "60min": 46.0905,
+          "30min": 42.9133,
+          "15min": 42.3542
+         },
+         "prospective_weights": {
+          "n": 629,
+          "ess": 628.791,
+          "min": 1.0,
+          "p50": 1.02934,
+          "p99": 1.06051,
+          "max": 1.07095,
+          "max_over_mean": 1.04375
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           1.0,
+           0.995261,
+           0.95814
+          ],
+          "weights": {
+           "n": 629,
+           "ess": 628.769,
+           "min": 1.0,
+           "p50": 1.00476,
+           "p99": 1.04369,
+           "max": 1.04369,
+           "max_over_mean": 1.02736
+          },
+          "sd": {
+           "unhedged": 190.33,
+           "static": 100.255,
+           "daily": 68.3268,
+           "60min": 46.2181,
+           "30min": 43.0261,
+           "15min": 42.4403
+          },
+          "overlap_note": "lowest tercile completion rate 0.96; paths in that region are represented by fewer survivors"
+         }
+        },
+        "PE": {
+         "n_completed": 607,
+         "n_initiated": 620,
+         "unweighted": {
+          "unhedged": 210.519,
+          "static": 95.4269,
+          "daily": 69.6585,
+          "60min": 47.3624,
+          "30min": 43.7719,
+          "15min": 43.1706
+         },
+         "prospective_ipw": {
+          "unhedged": 210.5,
+          "static": 95.2363,
+          "daily": 69.5289,
+          "60min": 47.2617,
+          "30min": 43.7166,
+          "15min": 43.1294
+         },
+         "prospective_weights": {
+          "n": 607,
+          "ess": 606.85,
+          "min": 1.0,
+          "p50": 1.02568,
+          "p99": 1.05273,
+          "max": 1.05879,
+          "max_over_mean": 1.03565
+         },
+         "retrospective_move_tercile": {
+          "completion_by_tercile": [
+           1.0,
+           0.995098,
+           0.966019
+          ],
+          "weights": {
+           "n": 607,
+           "ess": 606.858,
+           "min": 1.0,
+           "p50": 1.00493,
+           "p99": 1.03518,
+           "max": 1.03518,
+           "max_over_mean": 1.02171
+          },
+          "sd": {
+           "unhedged": 212.015,
+           "static": 95.7803,
+           "daily": 69.6622,
+           "60min": 47.3141,
+           "30min": 43.7591,
+           "15min": 43.1404
+          },
+          "overlap_note": "lowest tercile completion rate 0.97; paths in that region are represented by fewer survivors"
+         }
+        }
+       }
+      }
+     },
+     "unidentified": "For a broken path the option did not trade in the exit window: its exit value is not observed, so its hedged P&L is not identified. The hedge leg's P&L to the exit decision is observable, but the option leg dominates. No weighting identifies the missing P&L without assuming it is missing at random given the weighting variables; if broken paths have systematically different hedged P&L (large moves -> deep in/out of the money, larger gamma P&L), every completed-path statistic is biased in an unknown direction."
+    },
+    "survivorship_compare": {
+     "H1_CE": {
+      "completed_frozen": {
+       "n": 655,
+       "completion_rate": 0.998476,
+       "sd_gross": {
+        "unhedged": 82.3199,
+        "static": 30.5845,
+        "daily": 30.5845,
+        "60min": 25.4499,
+        "30min": 23.5976,
+        "15min": 22.8996
+       }
+      },
+      "full_horizon": {
+       "n": 655,
+       "completion_rate": 0.998476,
+       "sd_gross": {
+        "unhedged": 82.3199,
+        "static": 30.5845,
+        "daily": 30.5845,
+        "60min": 25.4499,
+        "30min": 23.5976,
+        "15min": 22.8996
+       }
+      },
+      "E2_prospective_exit": {
+       "n": 656,
+       "completion_rate": 1.0,
+       "sd_gross": {
+        "unhedged": 80.2254,
+        "static": 30.9705,
+        "daily": 30.9705,
+        "60min": 26.0392,
+        "30min": 24.3356,
+        "15min": 23.6081
+       }
+      }
+     },
+     "H1_PE": {
+      "completed_frozen": {
+       "n": 626,
+       "completion_rate": 0.995231,
+       "sd_gross": {
+        "unhedged": 84.2302,
+        "static": 34.1484,
+        "daily": 34.1484,
+        "60min": 27.4887,
+        "30min": 25.4806,
+        "15min": 25.1335
+       }
+      },
+      "full_horizon": {
+       "n": 626,
+       "completion_rate": 0.995231,
+       "sd_gross": {
+        "unhedged": 84.2302,
+        "static": 34.1484,
+        "daily": 34.1484,
+        "60min": 27.4887,
+        "30min": 25.4806,
+        "15min": 25.1335
+       }
+      },
+      "E2_prospective_exit": {
+       "n": 627,
+       "completion_rate": 0.99682,
+       "sd_gross": {
+        "unhedged": 82.182,
+        "static": 32.7129,
+        "daily": 32.7129,
+        "60min": 26.9389,
+        "30min": 25.0814,
+        "15min": 24.7622
+       }
+      }
+     },
+     "H5_CE": {
+      "completed_frozen": {
+       "n": 629,
+       "completion_rate": 0.973684,
+       "sd_gross": {
+        "unhedged": 188.907,
+        "static": 99.7222,
+        "daily": 68.1675,
+        "60min": 46.2129,
+        "30min": 42.9769,
+        "15min": 42.3786
+       }
+      },
+      "full_horizon": {
+       "n": 424,
+       "completion_rate": 0.963636,
+       "sd_gross": {
+        "unhedged": 205.6,
+        "static": 101.226,
+        "daily": 68.3233,
+        "60min": 44.0664,
+        "30min": 43.1407,
+        "15min": 43.6441
+       }
+      },
+      "E2_prospective_exit": {
+       "n": 642,
+       "completion_rate": 0.993808,
+       "sd_gross": {
+        "unhedged": 159.396,
+        "static": 62.7978,
+        "daily": 54.037,
+        "60min": 43.2885,
+        "30min": 39.5979,
+        "15min": 37.877
+       }
+      }
+     },
+     "H5_PE": {
+      "completed_frozen": {
+       "n": 607,
+       "completion_rate": 0.979032,
+       "sd_gross": {
+        "unhedged": 210.519,
+        "static": 95.4269,
+        "daily": 69.6585,
+        "60min": 47.3624,
+        "30min": 43.7719,
+        "15min": 43.1706
+       }
+      },
+      "full_horizon": {
+       "n": 403,
+       "completion_rate": 0.97343,
+       "sd_gross": {
+        "unhedged": 222.612,
+        "static": 95.1675,
+        "daily": 69.6702,
+        "60min": 46.0784,
+        "30min": 44.4818,
+        "15min": 44.651
+       }
+      },
+      "E2_prospective_exit": {
+       "n": 617,
+       "completion_rate": 0.995161,
+       "sd_gross": {
+        "unhedged": 164.552,
+        "static": 65.2457,
+        "daily": 56.6977,
+        "60min": 44.9736,
+        "30min": 41.4751,
+        "15min": 39.8498
+       }
+      }
+     }
+    }
+   }
+  },
+  "influence": [
+   {
+    "source": "rahul",
+    "horizon": 2,
+    "option_type": "CE",
+    "comparison": "SD(15min) - SD(30min) gross",
+    "n": 814,
+    "full_sample_diff": 0.068,
+    "leave_one_entry_date_out": {
+     "range": [
+      -0.163,
+      0.284
+     ],
+     "most_influential": [
+      {
+       "date": "2026-01-30",
+       "diff_without": -0.163,
+       "change": -0.231
+      },
+      {
+       "date": "2025-05-15",
+       "diff_without": 0.284,
+       "change": 0.216
+      },
+      {
+       "date": "2025-05-14",
+       "diff_without": 0.247,
+       "change": 0.179
+      },
+      {
+       "date": "2025-07-30",
+       "diff_without": 0.198,
+       "change": 0.13
+      },
+      {
+       "date": "2025-05-28",
+       "diff_without": -0.049,
+       "change": -0.117
+      }
+     ]
+    },
+    "leave_one_market_day_out": {
+     "range": [
+      -0.201,
+      0.47
+     ],
+     "most_influential": [
+      {
+       "date": "2025-05-15",
+       "diff_without": 0.47,
+       "change": 0.402
+      },
+      {
+       "date": "2026-02-01",
+       "diff_without": -0.201,
+       "change": -0.269
+      },
+      {
+       "date": "2026-01-30",
+       "diff_without": -0.165,
+       "change": -0.233
+      },
+      {
+       "date": "2025-01-21",
+       "diff_without": -0.139,
+       "change": -0.207
+      },
+      {
+       "date": "2025-05-14",
+       "diff_without": 0.252,
+       "change": 0.184
+      }
+     ]
+    },
+    "paths_spanning_budget_day": 2,
+    "diff_without_budget_day_paths": -0.201,
+    "label": "post hoc; the Budget session stays in every primary result"
+   },
+   {
+    "source": "rahul",
+    "horizon": 2,
+    "option_type": "PE",
+    "comparison": "SD(15min) - SD(30min) gross",
+    "n": 817,
+    "full_sample_diff": 0.307,
+    "leave_one_entry_date_out": {
+     "range": [
+      -0.044,
+      0.497
+     ],
+     "most_influential": [
+      {
+       "date": "2026-01-30",
+       "diff_without": -0.044,
+       "change": -0.351
+      },
+      {
+       "date": "2026-02-01",
+       "diff_without": 0.108,
+       "change": -0.199
+      },
+      {
+       "date": "2025-05-15",
+       "diff_without": 0.497,
+       "change": 0.19
+      },
+      {
+       "date": "2025-05-14",
+       "diff_without": 0.447,
+       "change": 0.14
+      },
+      {
+       "date": "2025-07-30",
+       "diff_without": 0.398,
+       "change": 0.091
+      }
+     ]
+    },
+    "leave_one_market_day_out": {
+     "range": [
+      -0.248,
+      0.641
+     ],
+     "most_influential": [
+      {
+       "date": "2026-02-01",
+       "diff_without": -0.248,
+       "change": -0.554
+      },
+      {
+       "date": "2026-01-30",
+       "diff_without": -0.045,
+       "change": -0.352
+      },
+      {
+       "date": "2025-05-15",
+       "diff_without": 0.641,
+       "change": 0.335
+      },
+      {
+       "date": "2026-02-02",
+       "diff_without": 0.108,
+       "change": -0.199
+      },
+      {
+       "date": "2025-05-14",
+       "diff_without": 0.439,
+       "change": 0.133
+      }
+     ]
+    },
+    "paths_spanning_budget_day": 2,
+    "diff_without_budget_day_paths": -0.248,
+    "label": "post hoc; the Budget session stays in every primary result"
+   },
+   {
+    "source": "rahul",
+    "horizon": 3,
+    "option_type": "CE",
+    "comparison": "SD(15min) - SD(30min) gross",
+    "n": 801,
+    "full_sample_diff": 1.209,
+    "leave_one_entry_date_out": {
+     "range": [
+      0.271,
+      1.396
+     ],
+     "most_influential": [
+      {
+       "date": "2026-02-01",
+       "diff_without": 0.271,
+       "change": -0.937
+      },
+      {
+       "date": "2026-01-29",
+       "diff_without": 0.998,
+       "change": -0.211
+      },
+      {
+       "date": "2025-05-15",
+       "diff_without": 1.396,
+       "change": 0.187
+      },
+      {
+       "date": "2025-05-14",
+       "diff_without": 1.381,
+       "change": 0.172
+      },
+      {
+       "date": "2025-07-30",
+       "diff_without": 1.334,
+       "change": 0.126
+      }
+     ]
+    },
+    "leave_one_market_day_out": {
+     "range": [
+      -0.04,
+      1.582
+     ],
+     "most_influential": [
+      {
+       "date": "2026-02-01",
+       "diff_without": -0.04,
+       "change": -1.249
+      },
+      {
+       "date": "2026-02-02",
+       "diff_without": 0.193,
+       "change": -1.016
+      },
+      {
+       "date": "2026-02-03",
+       "diff_without": 0.285,
+       "change": -0.924
+      },
+      {
+       "date": "2025-05-15",
+       "diff_without": 1.582,
+       "change": 0.373
+      },
+      {
+       "date": "2026-01-30",
+       "diff_without": 0.932,
+       "change": -0.276
+      }
+     ]
+    },
+    "paths_spanning_budget_day": 5,
+    "diff_without_budget_day_paths": -0.04,
+    "label": "post hoc; the Budget session stays in every primary result"
+   },
+   {
+    "source": "rahul",
+    "horizon": 3,
+    "option_type": "PE",
+    "comparison": "SD(15min) - SD(30min) gross",
+    "n": 805,
+    "full_sample_diff": 1.456,
+    "leave_one_entry_date_out": {
+     "range": [
+      0.408,
+      1.62
+     ],
+     "most_influential": [
+      {
+       "date": "2026-02-01",
+       "diff_without": 0.408,
+       "change": -1.048
+      },
+      {
+       "date": "2026-01-29",
+       "diff_without": 1.141,
+       "change": -0.315
+      },
+      {
+       "date": "2026-01-30",
+       "diff_without": 1.244,
+       "change": -0.212
+      },
+      {
+       "date": "2025-05-15",
+       "diff_without": 1.62,
+       "change": 0.164
+      },
+      {
+       "date": "2025-05-14",
+       "diff_without": 1.563,
+       "change": 0.108
+      }
+     ]
+    },
+    "leave_one_market_day_out": {
+     "range": [
+      -0.193,
+      1.741
+     ],
+     "most_influential": [
+      {
+       "date": "2026-02-01",
+       "diff_without": -0.193,
+       "change": -1.649
+      },
+      {
+       "date": "2026-02-02",
+       "diff_without": 0.168,
+       "change": -1.288
+      },
+      {
+       "date": "2026-02-03",
+       "diff_without": 0.427,
+       "change": -1.028
+      },
+      {
+       "date": "2026-01-30",
+       "diff_without": 0.926,
+       "change": -0.53
+      },
+      {
+       "date": "2026-01-29",
+       "diff_without": 1.154,
+       "change": -0.302
+      }
+     ]
+    },
+    "paths_spanning_budget_day": 5,
+    "diff_without_budget_day_paths": -0.193,
+    "label": "post hoc; the Budget session stays in every primary result"
+   },
+   {
+    "source": "rahul",
+    "horizon": 5,
+    "option_type": "CE",
+    "comparison": "SD(15min) - SD(30min) gross",
+    "n": 753,
+    "full_sample_diff": 3.92,
+    "leave_one_entry_date_out": {
+     "range": [
+      2.464,
+      4.137
+     ],
+     "most_influential": [
+      {
+       "date": "2026-01-29",
+       "diff_without": 2.464,
+       "change": -1.456
+      },
+      {
+       "date": "2026-01-30",
+       "diff_without": 2.49,
+       "change": -1.43
+      },
+      {
+       "date": "2026-02-01",
+       "diff_without": 3.207,
+       "change": -0.713
+      },
+      {
+       "date": "2026-03-12",
+       "diff_without": 4.137,
+       "change": 0.217
+      },
+      {
+       "date": "2025-05-15",
+       "diff_without": 4.121,
+       "change": 0.201
+      }
+     ]
+    },
+    "leave_one_market_day_out": {
+     "range": [
+      -0.246,
+      4.367
+     ],
+     "most_influential": [
+      {
+       "date": "2026-02-01",
+       "diff_without": -0.246,
+       "change": -4.166
+      },
+      {
+       "date": "2026-02-02",
+       "diff_without": -0.166,
+       "change": -4.086
+      },
+      {
+       "date": "2026-02-03",
+       "diff_without": -0.094,
+       "change": -4.014
+      },
+      {
+       "date": "2026-01-30",
+       "diff_without": 0.752,
+       "change": -3.168
+      },
+      {
+       "date": "2026-01-29",
+       "diff_without": 2.362,
+       "change": -1.558
+      }
+     ]
+    },
+    "paths_spanning_budget_day": 6,
+    "diff_without_budget_day_paths": -0.246,
+    "label": "post hoc; the Budget session stays in every primary result"
+   },
+   {
+    "source": "rahul",
+    "horizon": 5,
+    "option_type": "PE",
+    "comparison": "SD(15min) - SD(30min) gross",
+    "n": 750,
+    "full_sample_diff": 4.568,
+    "leave_one_entry_date_out": {
+     "range": [
+      3.026,
+      4.79
+     ],
+     "most_influential": [
+      {
+       "date": "2026-01-30",
+       "diff_without": 3.026,
+       "change": -1.541
+      },
+      {
+       "date": "2026-01-29",
+       "diff_without": 3.096,
+       "change": -1.472
+      },
+      {
+       "date": "2026-02-01",
+       "diff_without": 3.813,
+       "change": -0.755
+      },
+      {
+       "date": "2026-01-27",
+       "diff_without": 4.242,
+       "change": -0.326
+      },
+      {
+       "date": "2026-03-12",
+       "diff_without": 4.79,
+       "change": 0.223
+      }
+     ]
+    },
+    "leave_one_market_day_out": {
+     "range": [
+      -0.305,
+      4.9
+     ],
+     "most_influential": [
+      {
+       "date": "2026-02-01",
+       "diff_without": -0.305,
+       "change": -4.872
+      },
+      {
+       "date": "2026-02-02",
+       "diff_without": 0.101,
+       "change": -4.467
+      },
+      {
+       "date": "2026-02-03",
+       "diff_without": 0.296,
+       "change": -4.272
+      },
+      {
+       "date": "2026-01-30",
+       "diff_without": 0.836,
+       "change": -3.732
+      },
+      {
+       "date": "2026-01-29",
+       "diff_without": 2.632,
+       "change": -1.936
+      }
+     ]
+    },
+    "paths_spanning_budget_day": 7,
+    "diff_without_budget_day_paths": -0.305,
+    "label": "post hoc; the Budget session stays in every primary result"
+   },
+   {
+    "source": "senthil",
+    "horizon": 5,
+    "option_type": "CE",
+    "comparison": "SD(15min) - SD(30min) gross",
+    "n": 629,
+    "full_sample_diff": -0.598,
+    "leave_one_entry_date_out": {
+     "range": [
+      -1.255,
+      -0.148
+     ],
+     "most_influential": [
+      {
+       "date": "2024-05-29",
+       "diff_without": -1.255,
+       "change": -0.657
+      },
+      {
+       "date": "2024-04-18",
+       "diff_without": -0.148,
+       "change": 0.45
+      },
+      {
+       "date": "2024-07-22",
+       "diff_without": -0.35,
+       "change": 0.249
+      },
+      {
+       "date": "2024-06-03",
+       "diff_without": -0.833,
+       "change": -0.235
+      },
+      {
+       "date": "2024-05-31",
+       "diff_without": -0.786,
+       "change": -0.188
+      }
+     ]
+    },
+    "leave_one_market_day_out": {
+     "range": [
+      -1.719,
+      -0.06
+     ],
+     "most_influential": [
+      {
+       "date": "2024-06-03",
+       "diff_without": -1.719,
+       "change": -1.121
+      },
+      {
+       "date": "2024-06-04",
+       "diff_without": -1.713,
+       "change": -1.114
+      },
+      {
+       "date": "2024-05-31",
+       "diff_without": -1.467,
+       "change": -0.869
+      },
+      {
+       "date": "2024-05-30",
+       "diff_without": -1.27,
+       "change": -0.672
+      },
+      {
+       "date": "2024-05-29",
+       "diff_without": -1.266,
+       "change": -0.668
+      }
+     ]
+    },
+    "paths_spanning_budget_day": 0,
+    "diff_without_budget_day_paths": null,
+    "label": "post hoc; the Budget session stays in every primary result"
+   },
+   {
+    "source": "senthil",
+    "horizon": 5,
+    "option_type": "PE",
+    "comparison": "SD(15min) - SD(30min) gross",
+    "n": 607,
+    "full_sample_diff": -0.601,
+    "leave_one_entry_date_out": {
+     "range": [
+      -1.116,
+      -0.346
+     ],
+     "most_influential": [
+      {
+       "date": "2024-06-03",
+       "diff_without": -1.116,
+       "change": -0.514
+      },
+      {
+       "date": "2024-05-31",
+       "diff_without": -0.891,
+       "change": -0.29
+      },
+      {
+       "date": "2024-07-22",
+       "diff_without": -0.346,
+       "change": 0.255
+      },
+      {
+       "date": "2024-05-29",
+       "diff_without": -0.775,
+       "change": -0.174
+      },
+      {
+       "date": "2024-07-23",
+       "diff_without": -0.435,
+       "change": 0.166
+      }
+     ]
+    },
+    "leave_one_market_day_out": {
+     "range": [
+      -1.726,
+      -0.041
+     ],
+     "most_influential": [
+      {
+       "date": "2024-06-03",
+       "diff_without": -1.726,
+       "change": -1.125
+      },
+      {
+       "date": "2024-06-04",
+       "diff_without": -1.72,
+       "change": -1.119
+      },
+      {
+       "date": "2024-06-05",
+       "diff_without": -1.542,
+       "change": -0.94
+      },
+      {
+       "date": "2024-06-06",
+       "diff_without": -1.464,
+       "change": -0.863
+      },
+      {
+       "date": "2024-05-31",
+       "diff_without": -1.164,
+       "change": -0.563
+      }
+     ]
+    },
+    "paths_spanning_budget_day": 0,
+    "diff_without_budget_day_paths": null,
+    "label": "post hoc; the Budget session stays in every primary result"
+   }
+  ],
+  "ce_pe_dependence": {
+   "rahul_H1_ATM": {
+    "n_matched_same_strike": 841,
+    "unhedged": -0.738598,
+    "60min": 0.502476,
+    "15min": 0.464949
+   },
+   "rahul_H5_ATM": {
+    "n_matched_same_strike": 726,
+    "unhedged": -0.599249,
+    "60min": 0.820572,
+    "15min": 0.847393
+   },
+   "senthil_H1_ATM": {
+    "n_matched_same_strike": 619,
+    "unhedged": -0.751436,
+    "60min": 0.503558,
+    "15min": 0.403329
+   },
+   "senthil_H5_ATM": {
+    "n_matched_same_strike": 596,
+    "unhedged": -0.579957,
+    "60min": 0.756221,
+    "15min": 0.70389
+   }
+  },
+  "seconds": 32.3
+ },
+ "audit": {
+  "accounting": {
+   "n_ledgers": 42360,
+   "max_abs_diff_identity_vs_ledger": 1.0221867796644801e-10,
+   "max_abs_diff_identity_vs_stored_gross": 1.021618345475872e-10,
+   "max_abs_diff_identity_vs_stored_net5": 1.0221867796644801e-10,
+   "max_abs_diff_explicit_vs_linear_net5": 5.684341886080802e-14,
+   "features": {
+    "nonzero_financing": 18534,
+    "expiry_shortened": 3372,
+    "e2_early_exit": 1170,
+    "overnight_or_weekend_interest": 14676,
+    "negative_hedge_quantity": 9330,
+    "nonzero_carry": 2646,
+    "positive_hedge_quantity": 8320,
+    "missed_rebalance": 1681
+   },
+   "cost_interest": {
+    "n": 17650,
+    "max_abs_disc_minus_exit_disc": 0.03472078075952112,
+    "mean_rel_excess_pct": 0.01757927052698673,
+    "max_rel_excess_pct": 0.10006867944194475
+   },
+   "labels": {
+    "expiry_truncated": 17,
+    "e2_early_exit": 20,
+    "missed_rebalance": 24,
+    "random": 800,
+    "delayed_entry_execution": 23
+   },
+   "n_paths": 884,
+   "by_source": {
+    "rahul": 440,
+    "senthil": 444
+   },
+   "by_horizon": {
+    "1": 217,
+    "2": 224,
+    "3": 221,
+    "5": 222
+   },
+   "by_exit_rule": {
+    "E2": 443,
+    "baseline": 441
+   }
+  },
+  "timing": {
+   "decisions": 44199,
+   "violations": {},
+   "exec_lag": {
+    "1": 43315
+   },
+   "entry_lag": {
+    "1": 845,
+    "2": 20,
+    "3": 14,
+    "4": 3,
+    "5": 2
+   },
+   "exit_lag": {
+    "1": 846,
+    "2": 28,
+    "3": 5,
+    "4": 3,
+    "5": 2
+   },
+   "iv_source": {
+    "otm_opposite": 22717,
+    "otm_own": 21375,
+    "own_fallback": 107
+   },
+   "iv_age": {
+    "0": 42091,
+    "1": 890,
+    "2": 364,
+    "3": 203,
+    "4": 128,
+    "5": 101,
+    "6": 81,
+    "7": 54,
+    "8": 59,
+    "9": 49,
+    "10": 53,
+    "11": 24,
+    "12": 30,
+    "13": 24,
+    "14": 23,
+    "15": 25
+   },
+   "async_exposure_entry": {
+    "n_paths": 884,
+    "n_delayed_beyond_first_bar": 35,
+    "mean_points": 0.31760354531362767,
+    "p99_points": 7.889045926758143,
+    "max_points": 29.396568347363605
+   },
+   "async_exposure_exit": {
+    "n_paths": 884,
+    "n_delayed_beyond_first_bar": 37,
+    "mean_points": 0.2761742320346218,
+    "p99_points": 3.5432421775071203,
+    "max_points": 90.49430089687573
+   },
+   "sign_violations": 0,
+   "fallback_decisions": 536,
+   "delta_variant_abs_diff": {
+    "updated_tt_vs_updated": {
+     "n": 44199,
+     "mean": 1.6993012942560394e-06,
+     "p99": 3.6472626104797225e-05,
+     "max": 0.0014037228035816973
+    },
+    "updated_vs_primary": {
+     "n": 44199,
+     "mean": 0.00017963820354073614,
+     "p99": 0.004819353167696772,
+     "max": 0.20494763493171209
+    },
+    "additive_vs_primary": {
+     "n": 44199,
+     "mean": 0.0008948817108657738,
+     "p99": 0.0030980323606049696,
+     "max": 0.006485296827888454
+    },
+    "age0_updated_tt_vs_primary": {
+     "n": 42091,
+     "mean": 8.658038210437979e-16,
+     "p99": 7.882583474838611e-15,
+     "max": 1.0114131754335176e-13
+    }
+   }
+  },
+  "seconds": 40.1,
+  "per_stratum": 25,
+  "seed": 20261217,
+  "cost_bp_checked": [
+   0.0,
+   5.0
+  ]
+ },
+ "decomposition": {
+  "definition": "Mark points are the path's 15-minute decision instants (entry decision ... exit decision).  At\neach mark j the option is valued with the frozen IV information (the row ``select_iv_row``\nreturns; if none, the previous mark's sigma, flagged) at the decision-bar spot ``S_j`` and the\ndecision instant's maturity: ``V_j`` = BSM(S_j, K, T_j, r, q, sigma) with the row's rate and\ncarry.  The **exact** identity (undiscounted, terminal; financing as in the ledger)::",
+  "label": "post hoc diagnostic",
+  "cells": [
+   {
+    "source": "rahul",
+    "horizon": 5,
+    "option_type": "CE",
+    "moneyness": "ATM",
+    "n": 753,
+    "max_abs_identity_error": 9.85522774499259e-12,
+    "stale_mark_share": 0.03251176548822984,
+    "30min": {
+     "sd_gross": 42.72467715406653,
+     "variance_share": {
+      "entry": -0.02421618304546838,
+      "exit": 0.005073007347569033,
+      "gamma": 0.35557278624404864,
+      "theta": 0.14666964265201354,
+      "vega": 0.3654418240068874,
+      "resid": 0.18370786093192262,
+      "mismatch": -0.018275793043496257,
+      "financing": -0.013973145093475732
+     },
+     "component_sd": {
+      "entry": 10.218170717430715,
+      "exit": 3.966689412258308,
+      "gamma": 40.52455943919306,
+      "theta": 33.89903386647947,
+      "vega": 42.55188194434753,
+      "resid": 31.79405218670535,
+      "mismatch": 22.987080541585925,
+      "financing": 5.34976172744611
+     },
+     "component_mean": {
+      "entry": 1.343278410647256,
+      "exit": -0.2696548111570241,
+      "gamma": 47.692468519987294,
+      "theta": -75.82659735662004,
+      "vega": 18.610577897329428,
+      "resid": -19.4085741607807,
+      "mismatch": -4.598550329388456,
+      "financing": 9.626260419188398
+     },
+     "overnight_vs_intraday_variance_share": {
+      "overnight": 0.39368688717769296,
+      "intraday": 0.6394294336136829
+     },
+     "resid_by_category_mean_abs": {
+      "budget_session_intraday": 46.77927965465856,
+      "other_intraday": 22.053633201233318,
+      "other_overnight": 30.116020810061503,
+      "post_budget_overnight": 38.37246283850101
+     },
+     "gamma_by_category_mean_abs": {
+      "budget_session_intraday": 119.18739616790204,
+      "other_intraday": 33.83677098664157,
+      "other_overnight": 12.702381014234938,
+      "post_budget_overnight": 206.56754961602695
+     }
+    },
+    "15min": {
+     "sd_gross": 46.64455107750048,
+     "variance_share": {
+      "entry": -0.022377726562289802,
+      "exit": 0.0012701141828838026,
+      "gamma": 0.427273921207084,
+      "theta": 0.096031264666121,
+      "vega": 0.33293680134004416,
+      "resid": 0.1403432395884541,
+      "mismatch": 0.036611687096483735,
+      "financing": -0.012089301518785938
+     },
+     "component_sd": {
+      "entry": 10.218170717219115,
+      "exit": 3.9942450649799346,
+      "gamma": 40.52455943724932,
+      "theta": 33.89903386521718,
+      "vega": 42.55188194477605,
+      "resid": 31.79405218632636,
+      "mismatch": 20.059880656945964,
+      "financing": 5.353572676303352
+     },
+     "component_mean": {
+      "entry": 1.34327841066226,
+      "exit": -0.2513479598703687,
+      "gamma": 47.692468518444805,
+      "theta": -75.82659735550588,
+      "vega": 18.610577896564052,
+      "resid": -19.40857416087312,
+      "mismatch": -2.776750482122936,
+      "financing": 9.624881623815709
+     },
+     "overnight_vs_intraday_variance_share": {
+      "overnight": 0.4078648609699394,
+      "intraday": 0.625332052928248
+     },
+     "resid_by_category_mean_abs": {
+      "budget_session_intraday": 46.77927965465856,
+      "other_intraday": 22.053633201233318,
+      "other_overnight": 30.116020810061503,
+      "post_budget_overnight": 38.37246283850101
+     },
+     "gamma_by_category_mean_abs": {
+      "budget_session_intraday": 119.18739616790204,
+      "other_intraday": 33.83677098664157,
+      "other_overnight": 12.702381014234938,
+      "post_budget_overnight": 206.56754961602695
+     }
+    },
+    "var15_minus_var30": 350.3161073023364,
+    "attribution_var15_minus_var30": {
+     "budget_session_intraday": 230.5556575927942,
+     "other_intraday": 127.7154687013562,
+     "other_overnight": -6.806098294493257,
+     "post_budget_overnight": 1.6700956181051596,
+     "entry": -9.00839156010948e-09,
+     "exit": -2.8978831840550443,
+     "financing": 0.07886687761646037
+    },
+    "attribution_check": -2.1032064978498966e-11,
+    "paths_spanning_budget": 6,
+    "attribution_by_path_type": {
+     "budget_spanning_paths": 372.11652759937886,
+     "other_paths": -21.800420297063635,
+     "detail": {
+      "budget_paths:budget_session_intraday": 230.5556575927942,
+      "budget_paths:other_intraday": 140.21930293357218,
+      "other_paths:other_intraday": -12.503834232216114,
+      "budget_paths:other_overnight": -0.4968627961447676,
+      "other_paths:other_overnight": -6.309235498348486,
+      "budget_paths:post_budget_overnight": 1.6700956181051596,
+      "other_paths:entry": -9.00839156010948e-09,
+      "budget_paths:exit": 0.09612010419169913,
+      "other_paths:exit": -2.994003288246744,
+      "budget_paths:financing": 0.0722141468603578,
+      "other_paths:financing": 0.006652730756102679
+     }
+    },
+    "sd_without_budget_paths": {
+     "15min": 37.798720661444214,
+     "30min": 38.044723432035994
+    },
+    "mean_D_budget_paths": {
+     "budget_session_intraday": 63.52306815682575,
+     "other_intraday": 29.96148871740267,
+     "other_overnight": -1.020630943589394,
+     "post_budget_overnight": 6.869119756943317,
+     "entry": 0.0,
+     "exit": 0.05409188873249915,
+     "financing": -0.0894763967683007
+    },
+    "budget_paths_D_total": [
+     110.77,
+     74.42,
+     142.5,
+     141.73,
+     79.3,
+     47.05
+    ],
+    "seconds": 30.7
+   },
+   {
+    "source": "rahul",
+    "horizon": 5,
+    "option_type": "PE",
+    "moneyness": "ATM",
+    "n": 750,
+    "max_abs_identity_error": 1.0508927061891882e-11,
+    "stale_mark_share": 0.032812737281365564,
+    "30min": {
+     "sd_gross": 41.47170436049427,
+     "variance_share": {
+      "entry": 0.016381202591782613,
+      "exit": 0.009416718317401082,
+      "gamma": 0.41044882009140715,
+      "theta": 0.15012648146558924,
+      "vega": 0.38299100737341746,
+      "resid": 0.10227548184100886,
+      "mismatch": -0.07259697385715445,
+      "financing": 0.0009572621765493247
+     },
+     "component_sd": {
+      "entry": 10.218537733282835,
+      "exit": 3.9342928643056574,
+      "gamma": 41.665876622214924,
+      "theta": 35.460742185727234,
+      "vega": 42.544198336519,
+      "resid": 33.05873087928703,
+      "mismatch": 23.197754337814843,
+      "financing": 5.18077065282353
+     },
+     "component_mean": {
+      "entry": -0.45839998628706524,
+      "exit": 0.09269230294865137,
+      "gamma": 48.075716236915575,
+      "theta": -49.374912977211565,
+      "vega": 18.505801719552895,
+      "resid": -22.886046822233165,
+      "mismatch": -3.739738804804531,
+      "financing": -8.804695142281453
+     },
+     "overnight_vs_intraday_variance_share": {
+      "overnight": 0.3988408736267111,
+      "intraday": 0.5744039432875572
+     },
+     "resid_by_category_mean_abs": {
+      "budget_session_intraday": 10.226691782020565,
+      "other_intraday": 20.067038806317232,
+      "other_overnight": 26.243005360857047,
+      "post_budget_overnight": 23.42354484504422
+     },
+     "gamma_by_category_mean_abs": {
+      "budget_session_intraday": 115.54615485649084,
+      "other_intraday": 33.81882767381582,
+      "other_overnight": 12.723876848305597,
+      "post_budget_overnight": 201.54889708378298
+     }
+    },
+    "15min": {
+     "sd_gross": 46.039382182140415,
+     "variance_share": {
+      "entry": 0.01041555756107568,
+      "exit": 0.005239883773331699,
+      "gamma": 0.47148602747731116,
+      "theta": 0.08393926379534687,
+      "vega": 0.33742440440317734,
+      "resid": 0.087190561366433,
+      "mismatch": 0.005202586491782944,
+      "financing": -0.000898284868457468
+     },
+     "component_sd": {
+      "entry": 10.218537732056847,
+      "exit": 3.964833616849382,
+      "gamma": 41.66587662237122,
+      "theta": 35.460742185803106,
+      "vega": 42.54419833641031,
+      "resid": 33.058730879051375,
+      "mismatch": 20.136253351496954,
+      "financing": 5.184030407762542
+     },
+     "component_mean": {
+      "entry": -0.4583999861529414,
+      "exit": 0.11303717653956623,
+      "gamma": 48.075716235674065,
+      "theta": -49.37491297616791,
+      "vega": 18.50580171984845,
+      "resid": -22.886046822111425,
+      "mismatch": -1.8413599294399765,
+      "financing": -8.805944667314785
+     },
+     "overnight_vs_intraday_variance_share": {
+      "overnight": 0.41021505773537137,
+      "intraday": 0.5750277857986802
+     },
+     "resid_by_category_mean_abs": {
+      "budget_session_intraday": 10.226691782020565,
+      "other_intraday": 20.067038806317232,
+      "other_overnight": 26.243005360857047,
+      "post_budget_overnight": 23.42354484504422
+     },
+     "gamma_by_category_mean_abs": {
+      "budget_session_intraday": 115.54615485649084,
+      "other_intraday": 33.81882767381582,
+      "other_overnight": 12.723876848305597,
+      "post_budget_overnight": 201.54889708378298
+     }
+    },
+    "var15_minus_var30": 399.72244914894895,
+    "attribution_var15_minus_var30": {
+     "budget_session_intraday": 276.2239218860912,
+     "other_intraday": 131.00244964395907,
+     "other_overnight": -7.76760224347907,
+     "post_budget_overnight": 3.984184695357526,
+     "entry": -6.109788860638281e-08,
+     "exit": -3.7517761785940174,
+     "financing": 0.03127140671150525
+    },
+    "attribution_check": -6.252776074688882e-13,
+    "paths_spanning_budget": 7,
+    "attribution_by_path_type": {
+     "budget_spanning_paths": 425.638260086875,
+     "other_paths": -25.9158109379268,
+     "detail": {
+      "budget_paths:budget_session_intraday": 276.2239218860912,
+      "budget_paths:other_intraday": 146.12981174773043,
+      "other_paths:other_intraday": -15.127362103771517,
+      "budget_paths:other_overnight": -0.9185851034636083,
+      "other_paths:other_overnight": -6.849017140015462,
+      "budget_paths:post_budget_overnight": 3.984184695357526,
+      "other_paths:entry": -6.109788860638281e-08,
+      "budget_paths:exit": 0.17851300095735784,
+      "other_paths:exit": -3.9302891795513735,
+      "budget_paths:financing": 0.04041386020206321,
+      "other_paths:financing": -0.009142453490557974
+     }
+    },
+    "sd_without_budget_paths": {
+     "15min": 35.72620120228962,
+     "30min": 36.031006465977605
+    },
+    "mean_D_budget_paths": {
+     "budget_session_intraday": 59.69765223023286,
+     "other_intraday": 25.61764481413894,
+     "other_overnight": -0.8674336983407852,
+     "post_budget_overnight": 5.762843764310376,
+     "entry": 0.0,
+     "exit": 0.044064108443591495,
+     "financing": -0.07377305044106601
+    },
+    "budget_paths_D_total": [
+     111.17,
+     74.68,
+     142.66,
+     141.89,
+     35.54,
+     79.1,
+     46.21
+    ],
+    "seconds": 28.7
+   },
+   {
+    "source": "senthil",
+    "horizon": 5,
+    "option_type": "CE",
+    "moneyness": "ATM",
+    "n": 629,
+    "max_abs_identity_error": 1.2349232747510541e-11,
+    "stale_mark_share": 0.00997456279809221,
+    "30min": {
+     "sd_gross": 42.97690267848046,
+     "variance_share": {
+      "entry": -0.005258200055856441,
+      "exit": 0.0014794071708289067,
+      "gamma": 0.24312690689463595,
+      "theta": 0.1278746259704701,
+      "vega": 0.4426617106510777,
+      "resid": 0.11040980145056223,
+      "mismatch": 0.09847216765710932,
+      "financing": -0.01876641973882882
+     },
+     "component_sd": {
+      "entry": 9.746484903309051,
+      "exit": 3.8697733415463897,
+      "gamma": 32.63053377184194,
+      "theta": 38.106986844511255,
+      "vega": 48.10485844767249,
+      "resid": 35.419254069117194,
+      "mismatch": 15.5505268134648,
+      "financing": 6.705801632716003
+     },
+     "component_mean": {
+      "entry": -1.1991941523021683,
+      "exit": -0.3628123303884449,
+      "gamma": 50.31890226877657,
+      "theta": -78.92081429446365,
+      "vega": 28.582018742578807,
+      "resid": -24.303363470108838,
+      "mismatch": 0.5669994395165349,
+      "financing": 11.003557272964303
+     },
+     "overnight_vs_intraday_variance_share": {
+      "overnight": 0.1918909030499724,
+      "intraday": 0.8306543095738824
+     },
+     "resid_by_category_mean_abs": {
+      "other_intraday": 23.75150437763349,
+      "other_overnight": 34.18823712149066
+     },
+     "gamma_by_category_mean_abs": {
+      "other_intraday": 39.548166736329286,
+      "other_overnight": 11.791827274655875
+     }
+    },
+    "15min": {
+     "sd_gross": 42.378590337227116,
+     "variance_share": {
+      "entry": -0.009134305651610983,
+      "exit": 0.005530789077498512,
+      "gamma": 0.30141393327638827,
+      "theta": 0.09718522807080873,
+      "vega": 0.44320345637398456,
+      "resid": 0.11927784033019063,
+      "mismatch": 0.062024424364784364,
+      "financing": -0.01950136584204513
+     },
+     "component_sd": {
+      "entry": 9.746484902434762,
+      "exit": 3.6488145571927117,
+      "gamma": 32.630533778861995,
+      "theta": 38.10698683213892,
+      "vega": 48.10485845034671,
+      "resid": 35.41925406861557,
+      "mismatch": 12.45636924279425,
+      "financing": 6.708964245182971
+     },
+     "component_mean": {
+      "entry": -1.1991941532562287,
+      "exit": -0.2890412241790387,
+      "gamma": 50.31890227003447,
+      "theta": -78.92081428898479,
+      "vega": 28.582018744506,
+      "resid": -24.303363468956057,
+      "mismatch": 1.4708705965738162,
+      "financing": 11.000875331440826
+     },
+     "overnight_vs_intraday_variance_share": {
+      "overnight": 0.17809661022539944,
+      "intraday": 0.845008272190757
+     },
+     "resid_by_category_mean_abs": {
+      "other_intraday": 23.75150437763349,
+      "other_overnight": 34.18823712149066
+     },
+     "gamma_by_category_mean_abs": {
+      "other_intraday": 39.548166736329286,
+      "other_overnight": 11.791827274655875
+     }
+    },
+    "var15_minus_var30": -51.06924486506114,
+    "attribution_var15_minus_var30": {
+     "other_intraday": -59.09506821479252,
+     "other_overnight": -0.36137287221213255,
+     "entry": -5.3960532193124815e-09,
+     "exit": 8.6934787450631,
+     "financing": -0.3062825177221243
+    },
+    "attribution_check": 1.4068746168049984e-12,
+    "paths_spanning_budget": 0,
+    "attribution_by_path_type": {
+     "budget_spanning_paths": 0.0,
+     "other_paths": -51.06924486505973,
+     "detail": {
+      "other_paths:other_intraday": -59.09506821479252,
+      "other_paths:other_overnight": -0.36137287221213255,
+      "other_paths:entry": -5.3960532193124815e-09,
+      "other_paths:exit": 8.6934787450631,
+      "other_paths:financing": -0.3062825177221243
+     }
+    },
+    "seconds": 41.6
+   },
+   {
+    "source": "senthil",
+    "horizon": 5,
+    "option_type": "PE",
+    "moneyness": "ATM",
+    "n": 607,
+    "max_abs_identity_error": 1.0622613899613498e-11,
+    "stale_mark_share": 0.008574409665019222,
+    "30min": {
+     "sd_gross": 43.771899459253845,
+     "variance_share": {
+      "entry": -0.013823482232173289,
+      "exit": 0.007065560719820596,
+      "gamma": 0.2913442174974509,
+      "theta": -0.029177517539974097,
+      "vega": 0.5482215799018736,
+      "resid": 0.11721222568829519,
+      "mismatch": 0.08955497866079709,
+      "financing": -0.010397562696087267
+     },
+     "component_sd": {
+      "entry": 8.000564943323889,
+      "exit": 4.354106667340851,
+      "gamma": 32.40194354137309,
+      "theta": 39.423249551957234,
+      "vega": 48.33976192846256,
+      "resid": 29.17979218726461,
+      "mismatch": 14.037331887596302,
+      "financing": 5.806645002762958
+     },
+     "component_mean": {
+      "entry": 1.0895262844723554,
+      "exit": 0.2757486837168144,
+      "gamma": 50.32329625354242,
+      "theta": -60.34778616895587,
+      "vega": 28.98695924216248,
+      "resid": -25.151146349531384,
+      "mismatch": -1.1863469050269064,
+      "financing": -9.41802383412676
+     },
+     "overnight_vs_intraday_variance_share": {
+      "overnight": 0.17728278053945593,
+      "intraday": 0.8398727036689865
+     },
+     "resid_by_category_mean_abs": {
+      "other_intraday": 19.341655858403666,
+      "other_overnight": 26.443187060577596
+     },
+     "gamma_by_category_mean_abs": {
+      "other_intraday": 39.76261164933218,
+      "other_overnight": 11.57937277566935
+     }
+    },
+    "15min": {
+     "sd_gross": 43.17056872063761,
+     "variance_share": {
+      "entry": -0.010863253838365722,
+      "exit": 0.007211043773176519,
+      "gamma": 0.34633582765641413,
+      "theta": -0.05672069285332893,
+      "vega": 0.5440843354573235,
+      "resid": 0.12690173906821692,
+      "mismatch": 0.05388133499840237,
+      "financing": -0.010830334261838876
+     },
+     "component_sd": {
+      "entry": 8.000564943833576,
+      "exit": 4.298311124004633,
+      "gamma": 32.401943540065275,
+      "theta": 39.42324954939815,
+      "vega": 48.33976193142425,
+      "resid": 29.17979218666265,
+      "mismatch": 10.477247172807086,
+      "financing": 5.808222284505008
+     },
+     "component_mean": {
+      "entry": 1.08952628510775,
+      "exit": 0.3218230667201444,
+      "gamma": 50.323296259801346,
+      "theta": -60.34778617801109,
+      "vega": 28.986959246855754,
+      "resid": -25.151146350973285,
+      "mismatch": -0.09230759750486166,
+      "financing": -9.418763509880172
+     },
+     "overnight_vs_intraday_variance_share": {
+      "overnight": 0.16661922857107467,
+      "intraday": 0.8478633157559534
+     },
+     "resid_by_category_mean_abs": {
+      "other_intraday": 19.341655858403666,
+      "other_overnight": 26.443187060577596
+     },
+     "gamma_by_category_mean_abs": {
+      "other_intraday": 39.76261164933218,
+      "other_overnight": 11.57937277566935
+     }
+    },
+    "var15_minus_var30": -52.281178607732954,
+    "attribution_var15_minus_var30": {
+     "other_intraday": -66.0289093434023,
+     "other_overnight": 9.63366761190771,
+     "entry": -2.3777245383207083e-08,
+     "exit": 4.215470386585785,
+     "financing": -0.10140723905923718
+    },
+    "attribution_check": -1.233502189279534e-11,
+    "paths_spanning_budget": 0,
+    "attribution_by_path_type": {
+     "budget_spanning_paths": 0.0,
+     "other_paths": -52.28117860774529,
+     "detail": {
+      "other_paths:other_intraday": -66.0289093434023,
+      "other_paths:other_overnight": 9.63366761190771,
+      "other_paths:entry": -2.3777245383207083e-08,
+      "other_paths:exit": 4.215470386585785,
+      "other_paths:financing": -0.10140723905923718
+     }
+    },
+    "seconds": 39.7
+   },
+   {
+    "source": "rahul",
+    "horizon": 1,
+    "option_type": "CE",
+    "moneyness": "ATM",
+    "n": 873,
+    "max_abs_identity_error": 8.15703060652595e-12,
+    "stale_mark_share": 0.002016036655211913,
+    "30min": {
+     "sd_gross": 22.210660270741776,
+     "variance_share": {
+      "entry": -0.07802471434013471,
+      "exit": 0.020356813525598354,
+      "gamma": 0.06842167444002972,
+      "theta": 0.028798810582953287,
+      "vega": 0.5968267860031627,
+      "resid": 0.26404796516080964,
+      "mismatch": 0.09964484918629589,
+      "financing": -7.218455871439476e-05
+     },
+     "component_sd": {
+      "entry": 10.32046361656429,
+      "exit": 2.647831126174301,
+      "gamma": 10.058069008571701,
+      "theta": 9.254595639954749,
+      "vega": 17.52885038631515,
+      "resid": 13.460498898551887,
+      "mismatch": 11.291204064842598,
+      "financing": 0.09560198922660827
+     },
+     "component_mean": {
+      "entry": 1.211944702659948,
+      "exit": -0.12774052454425747,
+      "gamma": 9.308648268193668,
+      "theta": -6.201025712662363,
+      "vega": -5.793443877334928,
+      "resid": -0.3321654854634808,
+      "mismatch": -0.80754541505779,
+      "financing": 0.5065345578373612
+     },
+     "overnight_vs_intraday_variance_share": {
+      "overnight": 0.0,
+      "intraday": 1.0577400853732515
+     },
+     "resid_by_category_mean_abs": {
+      "budget_session_intraday": 59.08109362814295,
+      "other_intraday": 9.733359051176011
+     },
+     "gamma_by_category_mean_abs": {
+      "budget_session_intraday": 121.83650049216037,
+      "other_intraday": 9.179965916358935
+     }
+    },
+    "15min": {
+     "sd_gross": 22.092577952397104,
+     "variance_share": {
+      "entry": -0.08032137987432653,
+      "exit": 0.020707156260741735,
+      "gamma": 0.09810162285833834,
+      "theta": 0.028029326854156576,
+      "vega": 0.5937356578555706,
+      "resid": 0.2675472489567123,
+      "mismatch": 0.07230573446189269,
+      "financing": -0.0001053673730863426
+     },
+     "component_sd": {
+      "entry": 10.32046361656429,
+      "exit": 2.628074660958878,
+      "gamma": 10.058069008571701,
+      "theta": 9.254595639954749,
+      "vega": 17.52885038631515,
+      "resid": 13.460498898551887,
+      "mismatch": 10.267329325393746,
+      "financing": 0.09868313538978896
+     },
+     "component_mean": {
+      "entry": 1.211944702659948,
+      "exit": -0.11856967522430792,
+      "gamma": 9.308648268193668,
+      "theta": -6.201025712662363,
+      "vega": -5.793443877334928,
+      "resid": -0.3321654854634808,
+      "mismatch": -0.5023668735686474,
+      "financing": 0.5062411457960697
+     },
+     "overnight_vs_intraday_variance_share": {
+      "overnight": 0.0,
+      "intraday": 1.0597195909866706
+     },
+     "resid_by_category_mean_abs": {
+      "budget_session_intraday": 59.08109362814295,
+      "other_intraday": 9.733359051176011
+     },
+     "gamma_by_category_mean_abs": {
+      "budget_session_intraday": 121.83650049216037,
+      "other_intraday": 9.179965916358935
+     }
+    },
+    "var15_minus_var30": -5.231429079564464,
+    "attribution_var15_minus_var30": {
+     "budget_session_intraday": 5.300001838876616,
+     "other_intraday": -11.022135462648565,
+     "entry": 0.0,
+     "exit": 0.47751505104756253,
+     "financing": 0.013189493158580862
+    },
+    "attribution_check": -1.3420375921668892e-12,
+    "paths_spanning_budget": 1,
+    "attribution_by_path_type": {
+     "budget_spanning_paths": 5.338096797782178,
+     "other_paths": -10.569525877347985,
+     "detail": {
+      "budget_paths:budget_session_intraday": 5.300001838876616,
+      "other_paths:other_intraday": -11.022135462648565,
+      "budget_paths:exit": 0.03912338036776847,
+      "other_paths:exit": 0.4383916706797938,
+      "budget_paths:financing": -0.0010284214622064685,
+      "other_paths:financing": 0.014217914620787322
+     }
+    },
+    "sd_without_budget_paths": {
+     "15min": 21.984276812272732,
+     "30min": 22.223243096439788
+    },
+    "mean_D_budget_paths": {
+     "budget_session_intraday": 70.44451141828033,
+     "other_intraday": 0.0,
+     "entry": 0.0,
+     "exit": 0.5200049922290508,
+     "financing": -0.013669174019110109
+    },
+    "budget_paths_D_total": [
+     70.95
+    ],
+    "seconds": 15.5
+   },
+   {
+    "source": "senthil",
+    "horizon": 1,
+    "option_type": "CE",
+    "moneyness": "ATM",
+    "n": 655,
+    "max_abs_identity_error": 6.332712132461893e-12,
+    "stale_mark_share": 0.005068702290076337,
+    "30min": {
+     "sd_gross": 23.59757520883162,
+     "variance_share": {
+      "entry": -0.03326006209154016,
+      "exit": 0.003301936455152211,
+      "gamma": 0.15958838744484788,
+      "theta": 0.0050779775473711415,
+      "vega": 0.49217836657538105,
+      "resid": 0.2660401742247589,
+      "mismatch": 0.10757221541356556,
+      "financing": -0.0004989955695378309
+     },
+     "component_sd": {
+      "entry": 9.852129684525446,
+      "exit": 3.315561936775486,
+      "gamma": 13.122407696711216,
+      "theta": 10.226648591768145,
+      "vega": 17.87674015068691,
+      "resid": 15.720120634419946,
+      "mismatch": 10.885038962526384,
+      "financing": 0.11259076190601673
+     },
+     "component_mean": {
+      "entry": -1.1616766604750801,
+      "exit": -0.1706752191238051,
+      "gamma": 10.609412769970175,
+      "theta": -6.513603895846695,
+      "vega": -6.7169765996077695,
+      "resid": 0.4885709566151584,
+      "mismatch": 0.5188938225664037,
+      "financing": 0.5553158723168523
+     },
+     "overnight_vs_intraday_variance_share": {
+      "overnight": 0.0,
+      "intraday": 1.0304571212059244
+     },
+     "resid_by_category_mean_abs": {
+      "other_intraday": 12.115851247323002
+     },
+     "gamma_by_category_mean_abs": {
+      "other_intraday": 10.609898318198956
+     }
+    },
+    "15min": {
+     "sd_gross": 22.899553124309776,
+     "variance_share": {
+      "entry": -0.043848077271595516,
+      "exit": 0.015687695117833987,
+      "gamma": 0.20642961342972568,
+      "theta": -0.01878729304589118,
+      "vega": 0.5194815647635753,
+      "resid": 0.2802629604910538,
+      "mismatch": 0.04127225559533385,
+      "financing": -0.0004987190800348886
+     },
+     "component_sd": {
+      "entry": 9.852129684525446,
+      "exit": 3.0053360592122855,
+      "gamma": 13.122407696711216,
+      "theta": 10.226648591768145,
+      "vega": 17.87674015068691,
+      "resid": 15.720120634419946,
+      "mismatch": 8.913595133119106,
+      "financing": 0.11604597589035687
+     },
+     "component_mean": {
+      "entry": -1.1616766604750801,
+      "exit": -0.08641399253083387,
+      "gamma": 10.609412769970175,
+      "theta": -6.513603895846695,
+      "vega": -6.7169765996077695,
+      "resid": 0.4885709566151584,
+      "mismatch": 0.8039562136531908,
+      "financing": 0.5546055330572643
+     },
+     "overnight_vs_intraday_variance_share": {
+      "overnight": 0.0,
+      "intraday": 1.0286591012337978
+     },
+     "resid_by_category_mean_abs": {
+      "other_intraday": 12.115851247323002
+     },
+     "gamma_by_category_mean_abs": {
+      "other_intraday": 10.609898318198956
+     }
+    },
+    "var15_minus_var30": -32.4560224433792,
+    "attribution_var15_minus_var30": {
+     "other_intraday": -42.77020487047521,
+     "entry": 0.0,
+     "exit": 10.363556517383493,
+     "financing": -0.04937409028462408
+    },
+    "attribution_check": 2.8563817977556027e-12,
+    "paths_spanning_budget": 0,
+    "attribution_by_path_type": {
+     "budget_spanning_paths": 0.0,
+     "other_paths": -32.45602244337634,
+     "detail": {
+      "other_paths:other_intraday": -42.77020487047521,
+      "other_paths:exit": 10.363556517383493,
+      "other_paths:financing": -0.04937409028462408
+     }
+    },
+    "seconds": 28.6
+   }
+  ]
+ }
+}

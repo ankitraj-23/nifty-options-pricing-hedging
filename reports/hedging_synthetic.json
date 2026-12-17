@@ -1,0 +1,228 @@
+{
+ "seed": 20261217,
+ "n_paths": 400,
+ "assumptions": "constant sigma=15%, r=6.5%, q=0, GBM in calendar time (overnight variance included), ATM call, 7 calendar-weekday DTE, exact BSM closes and exact IV rows, decision at bar end, execution one bar later, zero costs",
+ "H1": {
+  "strategies": {
+   "unhedged": {
+    "mean": -0.7248819604958092,
+    "sd": 49.41372159743139,
+    "se_mean": 2.4706860798715695,
+    "mean_trades": 0.0
+   },
+   "static": {
+    "mean": -0.10534269460749575,
+    "sd": 3.9595866701289912,
+    "se_mean": 0.19797933350644956,
+    "mean_trades": 2.0
+   },
+   "daily": {
+    "mean": -0.10534269460749575,
+    "sd": 3.9595866701289912,
+    "se_mean": 0.19797933350644956,
+    "mean_trades": 2.0
+   },
+   "60min": {
+    "mean": 0.009064436320648487,
+    "sd": 1.7739485396229,
+    "se_mean": 0.088697426981145,
+    "mean_trades": 7.0
+   },
+   "30min": {
+    "mean": 0.04546396628357227,
+    "sd": 1.2647169236002718,
+    "se_mean": 0.06323584618001359,
+    "mean_trades": 13.0
+   },
+   "15min": {
+    "mean": 0.058630688942416166,
+    "sd": 0.9251772887904259,
+    "se_mean": 0.0462588644395213,
+    "mean_trades": 25.0
+   }
+  },
+  "seconds": 2.0,
+  "sd_ratio_15_over_60": 0.521535584672088,
+  "superseded_theory_ratio_sqrt_trades": {
+   "value": 0.4662524041201569,
+   "defect": "Phase 5A compared with sqrt(rebalances_60 / rebalances_15) = sqrt(5/23); the variance scales with the hedging interval length (6 vs 24 intervals of 60 / 15 minutes) and the one-bar execution delay adds delta x dt; see 'theory' (review correction)"
+  }
+ },
+ "H5": {
+  "strategies": {
+   "unhedged": {
+    "mean": -16.438834594189775,
+    "sd": 200.74675276724219,
+    "se_mean": 10.037337638362109,
+    "mean_trades": 0.0
+   },
+   "static": {
+    "mean": -7.107313795532132,
+    "sd": 67.7423811762062,
+    "se_mean": 3.3871190588103097,
+    "mean_trades": 2.0
+   },
+   "daily": {
+    "mean": -1.0817505340926217,
+    "sd": 34.88808240991253,
+    "se_mean": 1.7444041204956264,
+    "mean_trades": 6.0
+   },
+   "60min": {
+    "mean": 0.04160180229104313,
+    "sd": 27.585688798746,
+    "se_mean": 1.3792844399372999,
+    "mean_trades": 35.0
+   },
+   "30min": {
+    "mean": 0.07548122992271182,
+    "sd": 27.32125520711134,
+    "se_mean": 1.3660627603555668,
+    "mean_trades": 65.0
+   },
+   "15min": {
+    "mean": 0.17908831638156505,
+    "sd": 27.30034822245552,
+    "se_mean": 1.365017411122776,
+    "mean_trades": 125.0
+   }
+  },
+  "seconds": 5.1
+ },
+ "theory": {
+  "sd": {
+   "H1": {
+    "static": 4.365987233559135,
+    "daily": 4.365987233559135,
+    "60min": 1.8067649065915203,
+    "30min": 1.298011547706774,
+    "15min": 0.9460779372928074
+   },
+   "H5": {
+    "static": 75.92758812669642,
+    "daily": 35.8318030855421,
+    "60min": 26.84541905300373,
+    "30min": 26.691191592790823,
+    "15min": 26.613754945751968
+   },
+   "H1_no_delay": {
+    "60min": 1.7773181442087873,
+    "15min": 0.8886521953690493
+   }
+  },
+  "ratio_15_over_60": {
+   "H1": 0.5236309017522334,
+   "H1_no_delay": 0.4999961308360201,
+   "closed_form_equal_spacing_with_delay": 0.5236349380886428,
+   "closed_form_no_delay": 0.5,
+   "H5": 0.9913704417578894
+  },
+  "definition": "Leading-order variance of the discrete delta-hedging error for the engine's actual schedule."
+ },
+ "convergence": {
+  "H1": [
+   {
+    "seed": 20261217,
+    "n_paths": 1500,
+    "sd": {
+     "static": 3.86050805062868,
+     "daily": 3.86050805062868,
+     "60min": 1.8145758133114358,
+     "30min": 1.346143121984509,
+     "15min": 0.9515436826528512
+    },
+    "ratio_15_over_60": 0.5243890476619825,
+    "ratio_ci95_paths": [
+     0.5001025461366045,
+     0.5506120947215782
+    ],
+    "mean_15min": 0.019989343662985787,
+    "se_mean_15min": 0.02456875224068912
+   },
+   {
+    "seed": 20261228,
+    "n_paths": 1500,
+    "sd": {
+     "static": 4.743348109837826,
+     "daily": 4.743348109837826,
+     "60min": 1.7831436070808546,
+     "30min": 1.2925592321424177,
+     "15min": 0.9448449906592082
+    },
+    "ratio_15_over_60": 0.5298759936705228,
+    "ratio_ci95_paths": [
+     0.5057220483826822,
+     0.5551024105488732
+    ],
+    "mean_15min": -0.0074593283419626365,
+    "se_mean_15min": 0.02439579275713744
+   },
+   {
+    "seed": 20261239,
+    "n_paths": 1500,
+    "sd": {
+     "static": 4.405140228952126,
+     "daily": 4.405140228952126,
+     "60min": 1.8169432674894574,
+     "30min": 1.3234438641813138,
+     "15min": 0.9423015364351809
+    },
+    "ratio_15_over_60": 0.5186191298846641,
+    "ratio_ci95_paths": [
+     0.49121317296225125,
+     0.547675654511474
+    ],
+    "mean_15min": 0.021305442637368208,
+    "se_mean_15min": 0.02433012105146078
+   }
+  ],
+  "H5": [
+   {
+    "seed": 20261217,
+    "n_paths": 750,
+    "sd": {
+     "static": 75.6790277916376,
+     "daily": 36.36476823194378,
+     "60min": 27.143231934488615,
+     "30min": 27.044252099507872,
+     "15min": 26.944293755658762
+    },
+    "ratio_15_over_60": 0.9926707998771113,
+    "ratio_ci95_paths": [
+     0.9837061194416356,
+     1.0015383877486834
+    ],
+    "mean_15min": 0.46277590503291693,
+    "se_mean_15min": 0.983866499067993
+   },
+   {
+    "seed": 20261228,
+    "n_paths": 750,
+    "sd": {
+     "static": 79.66185408762425,
+     "daily": 37.14624433648154,
+     "60min": 28.07843160891015,
+     "30min": 27.778136724704815,
+     "15min": 27.667451802436634
+    },
+    "ratio_15_over_60": 0.9853631494736658,
+    "ratio_ci95_paths": [
+     0.9757177687592443,
+     0.9952370205082103
+    ],
+    "mean_15min": -0.04994596146614352,
+    "se_mean_15min": 1.0102724973921007
+   }
+  ]
+ },
+ "carry_check_H1_q3pct": {
+  "static": {
+   "implied_carry_mean": 0.13618801906653066,
+   "baseline_no_dividend_mean": 0.3921974577158816
+  },
+  "15min": {
+   "implied_carry_mean": 0.0013417195464931874,
+   "baseline_no_dividend_mean": 0.2596225813936373
+  }
+ }
+}

@@ -10,13 +10,20 @@ Single source of truth for future sessions. Read this instead of relying on chat
   and numerical validation`, not pushed), Phase 4 (historical rates, put-call parity forwards,
   IV solver, historical IV partitions, smile/skew/term-structure/surface analysis, pre-commit
   methodological review; committed as `feat: estimate historical implied volatility and analyse NIFTY
-  volatility surfaces`, not pushed).
-- **Reports:** `reports/implied_volatility_analysis.{json,md}`, `reports/implied_volatility_review.md` +
+  volatility surfaces`, not pushed), **Phase 5A** (historical dynamic delta hedging on development
+  data only; implemented, validated and executed 2026-12-17, then independently reviewed, corrected
+  and re-run the same day; committed locally as `feat: implement and validate dynamic delta hedging
+  experiments`, not pushed; holdout **not** evaluated).
+- **Reports:** `reports/hedging_development.{json,md}` + `reports/figures/hedging/`,
+  `reports/hedging_reconciliation.json`, `reports/hedging_synthetic.json`, `reports/hedging_review.json`,
+  `reports/hedging_development_freeze_candidate.json` (Phase 5A + review, §14), `reports/implied_volatility_analysis.{json,md}`, `reports/implied_volatility_review.md` +
   `reports/iv_review.json` (pre-commit review), `reports/phase5_protocol.md` (frozen), `reports/iv_solver_validation.json`
   + `reports/figures/iv/` (Phase 4, §12), `reports/pricing_model_validation.{json,md}` + `reports/figures/pricing/` (Phase 3,
   §10), `reports/phase2b_dataset_profile.{json,md}` (all Phase-2b numbers below),
   `reports/expiry_calendar_audit.{json,md}`, `reports/data_foundation_audit.{json,md}`.
-- **Next phase:** Phase 5 (dynamic delta hedging), defined at the bottom of this file (§13).
+- **Next phase:** an independent reviewer checks the Phase 5A report and the candidate freeze manifest
+  and, if satisfied, writes `reports/hedging_development_final.json`; then the single holdout
+  evaluation (§14.9). The review did **not** create that authorisation file.
 
 ---
 
@@ -24,8 +31,8 @@ Single source of truth for future sessions. Read this instead of relying on chat
 
 NIFTY options pricing, implied volatility and dynamic delta hedging (15 / 30 / 60-minute and
 daily rebalancing) on 1-minute historical data. Pricing models and Greeks exist (Phase 3); the IV
-solver, historical IV partitions and surface analysis exist (Phase 4); no hedging exists yet. Every phase leaves the repo resumable from this
-file.
+solver, historical IV partitions and surface analysis exist (Phase 4); development-sample hedging
+exists (Phase 5A, §14). Every phase leaves the repo resumable from this file.
 
 ## 2. Data sources
 
@@ -254,6 +261,24 @@ src/iv/query.py                one contract's minute IV history
 src/iv/delta.py                forward -> spot delta (D x (F/S) x delta_fwd), implied yield
 src/iv/review.py               pre-commit review -> reports/iv_review.json
 src/iv/review_report.py        reports/implied_volatility_review.md
+src/hedging/guard.py           development-period guard (holdout >= 2026-04-01 refused)
+src/hedging/market.py          per-day minute arrays from canonical store + IV partitions; official calendar
+src/hedging/engine.py          entries, IV sourcing, delta, decisions/executions, strategies, exits
+src/hedging/ledger.py          self-financing ledger + exact decomposition (vectorised and loop reference)
+src/hedging/experiment.py      development run -> data/derived/hedging/<source>/{paths,results}.parquet
+src/hedging/stats.py           matched metrics, break-even, paired block bootstrap -> reports/hedging_development.json
+src/hedging/report.py          figures + reports/hedging_development.md
+src/hedging/synthetic.py       Black-Scholes synthetic market (model check)
+src/hedging/inspect_path.py    one path's ledger + independent recomputation
+src/hedging/reconcile.py       selected/random path reconciliation -> reports/hedging_reconciliation.json
+src/hedging/holdout.py         protected single holdout evaluation (not run; needs an authorised, hash-matching manifest)
+src/hedging/inference.py       multiplicity: null-centred block bootstrap, Holm, Romano-Wolf, BH (review)
+src/hedging/identity.py        discounted-gains P&L identity, independent of the ledger (review)
+src/hedging/audit.py           accounting + timing audit of engine event records (review)
+src/hedging/review.py          sample waterfall, horizons, survivorship, influence (review)
+src/hedging/decompose.py       exact P&L decomposition by 15-min segment; Budget attribution (review)
+src/hedging/freeze.py          candidate freeze manifest + hash verification (review)
+src/hedging/report_review.py   review sections and figures of the report
 ```
 
 ## 9. Reproduce
@@ -293,6 +318,18 @@ PYTHONPATH=src .venv/bin/python -m iv.analysis                 # empirical analy
 PYTHONPATH=src .venv/bin/python -m iv.review                   # pre-commit review (~40 s)
 PYTHONPATH=src .venv/bin/python -m iv.report                   # figures + markdown
 PYTHONPATH=src .venv/bin/python -m iv.query rahul 2025-09-30 24800 CE --from 2025-09-22 --to 2025-09-30
+# Phase 5A (development data only)
+PYTHONPATH=src .venv/bin/python -m hedging.synthetic                  # BS model check (~5 s)
+PYTHONPATH=src .venv/bin/python -m hedging.experiment rahul senthil   # ~2 min wall, 4 workers
+PYTHONPATH=src .venv/bin/python -m hedging.stats                      # ~1.5 min (incl. multiplicity, B = 10,000)
+PYTHONPATH=src .venv/bin/python -m hedging.reconcile                  # ~3 min (128 paths)
+PYTHONPATH=src .venv/bin/python -m hedging.review                     # ~1 min
+PYTHONPATH=src .venv/bin/python -m hedging.audit                      # ~2 min
+PYTHONPATH=src .venv/bin/python -m hedging.decompose                  # ~3 min
+PYTHONPATH=src .venv/bin/python -m hedging.report
+PYTHONPATH=src .venv/bin/python -m hedging.freeze                     # candidate manifest (last; hashes results)
+PYTHONPATH=src .venv/bin/python -m hedging.inspect_path rahul 2025-03-04 1 CE ATM --horizon 1 --strategy 15min
+# NOT run: python -m hedging.holdout --confirm-single-holdout-evaluation (protected, §14.9)
 ```
 
 Environment: project `.venv`, Python 3.14.10, pytest 9.2.0, pyarrow 26.0.1, numpy 2.5.5, scipy
@@ -416,9 +453,141 @@ Open issues: no futures/OIS to validate carry; sub-91-day rates flat; calendar v
 closes are not quotes; Rahul ATM±10 only; vendor methodology undocumented; holdout partially exposed;
 forward-uncertainty proxy is conservative and ad hoc.
 
-## 13. Phase 5 (dynamic delta hedging)
+## 13. Phase 5 (dynamic delta hedging) - original brief
 
 Follow the frozen `reports/phase5_protocol.md`: reliable rows only, `available_at_utc <= t`, OTM-leg
 IV at the strike (age <= 15 min) else the contract's own, else skip; spot hedge ratio
 `D·(F/S)·delta_fwd`; index hedge; Phase-2b grids and prospective entries; broken paths reported;
 holdout evaluated once after development results are final.
+
+## 14. Phase 5A results (`reports/hedging_development.md`; development data only)
+
+### 14.1 Design (frozen protocol §1-5 + §6, recorded before any hedging statistic)
+
+* Long one option per index unit; hedge = -delta in a **theoretical fractional price-index
+  position** (no futures; not executable). Self-financing cash at the RBI 91-day T-bill rate
+  (ACT/365F, overnight/weekend included); no dividends in the baseline; sensitivities: zero
+  financing, implied carry `q = r - ln(F/S)/T`, additive-basis delta, delta updated to the decision
+  instant.
+* Decision at the end of grid bar g (IV rows <= 15 min old, OTM leg by its own forward, else own,
+  else `stale_iv_skip`); held-type delta recomputed, `D (F/S) delta_fwd`; execution at the close of
+  the first bar g+1..g+5 with a valid spot (options: traded, non-stale bar). Entry at the first
+  15-min point (ATM / +-1% OTM / ITM, expiry rank 1-3, CE/PE), exit decision 15:15 of day H
+  (H = 1, 2, 3, 5; cut at expiry), liquidation at market; E2 prospective exit at |K/S - 1| > 1.5%.
+* Strategies unhedged, static, daily, 60/30/15 min on identical paths; costs 0/0.5/1/2/5/10 bp
+  one way on index notional (hypothetical), option 0 (sensitivity 0.25% / 1% of premium).
+* Metrics: SD of discounted terminal P&L (primary), mean, median, RMSE, MAE, p5/p95, ES5, HE,
+  trades, missed, turnover, cost; exact break-even costs; paired moving-block bootstrap over entry
+  dates (block max(5, 2H), 2,000 reps, seed 20261217).
+
+### 14.2 Samples (baseline exit; all cells; review waterfall)
+
+| | Rahul | Senthil |
+| --- | --- | --- |
+| potential configurations (official days x 72) | 22,248 (309 x 72) | 17,928 (249 x 72) |
+| no contract selected | 144 (2026-03-27 no entry-bar spot 72; 2026-02-03 opening gaps 24; OTM/ITM strike missing 48) | 288 (4 official days missing from the data) |
+| selected / boundary-excluded (holdout crossing / sample end) | 22,104 / 47 (47 / 0) | 17,640 / 120 (0 / 120) |
+| not initiated (no IV at entry / no entry execution) | 684 (454 / 230) | 2,665 (2,520 / 145) |
+| initiated / completed / broken | 21,373 / 18,288 / 3,085 | 14,855 / 14,498 / 357 |
+| completed: full horizon / shortened by expiry / clean | 15,767 / 2,521 / 15,327 | 12,345 / 2,153 / 12,635 |
+| distinct entry positions (date x contract) / strikes / dates | 5,343 / 2,996 / 308 | 3,738 / 1,955 / 245 |
+
+### 14.3 Headline (ATM, gross SD in index points: unhedged / static / daily / 60 / 30 / 15 min)
+
+| cell | n | SD | HE 15 min | net RMSE at 5 bp: static / 60 / 30 / 15 |
+| --- | --- | --- | --- | --- |
+| Rahul H1 CE | 873 | 76.4 / 29.4 / = static / 23.0 / 22.2 / 22.1 | 0.916 | 33.3 / 29.1 / 29.5 / 30.6 |
+| Rahul H1 PE | 873 | 66.8 / 27.3 / = static / 21.4 / 21.0 / 20.8 | 0.903 | 31.1 / 27.8 / 28.5 / 29.5 |
+| Senthil H1 CE | 655 | 82.3 / 30.6 / = static / 25.4 / 23.6 / 22.9 | 0.923 | 33.3 / 30.5 / 30.0 / 30.4 |
+| Senthil H5 CE | 629 | 188.9 / 99.7 / 68.2 / 46.2 / 43.0 / 42.4 | 0.950 | 101.1 / 59.8 / 61.6 / 65.2 |
+| Senthil H5 PE | 607 | 210.5 / 95.4 / 69.7 / 47.4 / 43.8 / 43.2 | 0.958 | 97.1 / 59.9 / 61.5 / 65.2 |
+| Rahul H5 CE | 753 | 147.4 / 64.4 / 59.2 / 43.4 / 42.7 / 46.6 | 0.900 | 80.5 / 65.0 / 68.1 / 74.1 |
+| Rahul H5 PE | 750 | 130.0 / 60.7 / 56.9 / 42.0 / 41.5 / 46.0 | 0.875 | 73.8 / 60.1 / 63.1 / 69.5 |
+
+Multiplicity-adjusted (review; 48-cell families, null-centred paired block bootstrap with common
+date draws, block 10, B = 10,000; Holm / Romano-Wolf):
+
+| comparison | finer lower (point) | percentile CI excludes 0 | Holm | Romano-Wolf |
+| --- | --- | --- | --- | --- |
+| static -> 60 min, gross SD | 48 | 47 | 46 | 46 |
+| 60 -> 30 min, gross SD | 42 | 19 | **0** (block 20: 1) | 0 |
+| 30 -> 15 min, gross SD | 20 | 0 | 0 | 0 |
+| 15 vs 30 min net RMSE, 5 bp (15 worse) | - | 35 | 26 | 28 |
+| 15 vs 30 min net RMSE, 10 bp (15 worse) | - | 48 | 48 | 48 |
+
+* Revised: the 60 -> 30 minute reduction (Phase 5A: "significant in 20 of 48") is not
+  distinguishable from zero after multiplicity control. Static/daily -> hourly is robust.
+  30 -> 15 minutes shows no benefit (absence of evidence, not equivalence).
+* Exact break-even (RMSE, ATM headline cells; one-way bp on hedge notional): 15 vs 30 min
+  1.4-4.0 bp (Rahul H5: 15 min worse even at 0 bp), bootstrap intervals touch 0 in all 8 cells
+  (poorly identified); 30 vs 60 min 1.3-6.3 bp. Dense-grid validation: 1,728 comparisons match.
+* Horizon comparability: restricting to paths that can reach their full horizon (expiry known at
+  entry) changes SDs by at most 8%; 4 Senthil cells flip the sign of a < 0.6-point 15-vs-30
+  difference (intervals include 0). Rank-1 entries reach a 5-day horizon in only 15% of cases.
+* Budget session (exact decomposition, post hoc): in Rahul H5 the 6-7 positions held through
+  2026-02-01 account for 106% of Var(15) - Var(30) (Budget-day intraday segments +231 / +276
+  points^2, their other intraday sessions +140 / +146, overnight gaps +2 / +4; all other paths
+  -22 / -26). The earlier attribution to the 2026-02-03 gap was not supported and was corrected.
+* Multi-day risk composition: overnight segments carry 17-41% of hedged variance in 5-day cells;
+  IV changes (vega term) 33-55%. The synthetic "overnight floor" is only partly supported.
+* Survivorship: the Phase 5A move-tercile reweighting used the realised future move
+  (retrospective only; up to 10% SD change); prospective entry-time IPW changes SD(15) by <= 1%.
+  Rahul H5 ATM CE completion 84% (E2: 96%). Broken paths' P&L is unidentified.
+* Sensitivities (delta variants incl. trading clock, financing, implied carry, IV fallback) change
+  headline gross SDs by a few points at most; zero financing shifts means (Senthil H5 CE 15 min
+  -13.3 -> -24.4). Negative HE: none.
+
+### 14.4 Validation
+
+* Accounting audit: the discounted-gains identity (independent formula) equals the ledger and the
+  stored results to <= 1.0e-10 points over 42,360 strategy x scenario x cost ledgers of 884
+  stratified/targeted paths (negative and positive hedges, financing, carry, missed rebalances,
+  expiry-shortened, delayed executions, E2 exits, 0 and 5 bp). Costs are discounted from their own
+  dates (interest on early costs included; mean excess over exit-discounted sum 0.018%, max 0.10%).
+* Independent raw-row reconciliation: 128 paths (127 completed), 4,572 scenario x cost x strategy
+  comparisons, max |difference| 1.3e-10 points, prices and trade counts identical.
+* Timing audit: 0 violations; IV rows never after the decision; all rebalances execute one bar after
+  the decision; option and hedge legs on the same bar at entry and exit (asynchronous exposure would
+  have been mean 0.3 / p99 7.9 points at entry).
+* Synthetic BS: corrected leading-order theory for the engine schedule gives SD(15)/SD(60) = 0.524
+  (0.5 without the 1-bar delay); simulations 0.524 / 0.530 / 0.519 (3 seeds x 1,500 paths, CIs
+  cover 0.524 and exclude the old benchmark 0.47); 5-day theory 26.6-26.8 vs simulated 26.9-28.1.
+* Tests: see §14.8.
+
+### 14.5 Defects found (development, and in the review)
+
+During development (before performance results were inspected): paths planned over the
+development-only day list (fixed), 2030 synthetic dates (moved to 2020), vendor closes in the
+reconciliation JSON (removed). In the review (development results known; no holdout result
+exists): holdout command unable to compute statistics and blind to configuration changes (fixed;
+hash-verified manifest), boundary exclusions classified after initiation (classification only),
+incomplete break-even analysis, wrong synthetic benchmark, unsupported Budget/overnight
+explanations, missing multiplicity control, reconciliation sharing the engine module's ledger.
+Every previous ledger value is bit-identical after the re-run (1.19 M result rows compared).
+
+### 14.6 Runtime and storage
+
+Experiment 77 s (Rahul) + 65 s (Senthil) wall, 4 workers, peak worker RSS 0.38 / 0.73 GB (7
+scenarios); local outputs 22 MB + 18 MB (`data/derived/hedging/`, git-ignored); stats incl.
+multiplicity ~1.5 min; review ~0.5-1 min; audit ~2 min; decomposition ~3 min; reconciliation ~3 min.
+
+### 14.7 Candidate freeze
+
+`reports/hedging_development_freeze_candidate.json`: protocol version + SHA-256, SHA-256 of 21
+material code / protocol / reference files, frozen configuration and its hash, IV digest, data
+boundaries, rules, costs, metrics, statistical method, seeds, development result hashes, holdout
+plan, limitations. Status CANDIDATE, `authorised: false`.
+
+### 14.8 Tests
+
+Full suite after the review: **1,064 passed, 0 failed, 0 skipped** (916 pre-Phase-5A + 115 Phase 5A
++ 33 review regression tests in `tests/test_hedging_review.py`).
+
+### 14.9 Holdout status and next steps
+
+No holdout row was read and no holdout hedging statistic exists (guarded and tested; max exit date
+2026-03-30). `python -m hedging.holdout` refuses unless `--confirm-single-holdout-evaluation` is
+given, `reports/hedging_development_final.json` exists with `authorised: true`, every material
+hash in it equals the repository, and no holdout output exists. The pre-specified holdout
+procedure, primary comparisons and interpretation criteria are in protocol §7.4. Next: independent
+reviewer authorisation, then the single holdout run.
