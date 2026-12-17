@@ -1,40 +1,51 @@
 # PROJECT STATUS
 
-Single source of truth for future sessions. Read this instead of relying on chat history.
+Project record: current state, methodological decisions, provenance and validation history. The
+current status is summarised first; sections 1–14 are the dated records of each research stage and
+are kept as historical documentation. Sections 15 and 16 record the holdout evaluation and the
+publication stage.
 
-- **Phases completed:** Phase 1 (data foundation), Phase 2a (authoritative NSE expiry calendar,
-  commit `44a86b5`, pushed), Phase 2b (canonical Parquet stores, quality flags, profiling,
-  hedging-feasibility study; committed as `feat: build and validate canonical NIFTY options
-  datasets`, not pushed), Phase 3 (European pricing models, analytical Greeks, numerical
-  validation, independent review; committed as `feat: implement European option pricing, Greeks
-  and numerical validation`, not pushed), Phase 4 (historical rates, put-call parity forwards,
-  IV solver, historical IV partitions, smile/skew/term-structure/surface analysis, pre-commit
-  methodological review; committed as `feat: estimate historical implied volatility and analyse NIFTY
-  volatility surfaces`, not pushed), **Phase 5A** (historical dynamic delta hedging on development
-  data only; implemented, validated and executed 2026-12-17, then independently reviewed, corrected
-  and re-run the same day; committed locally as `feat: implement and validate dynamic delta hedging
-  experiments` (96b20af, pushed); a corrective review of the holdout machinery followed
-  (`fix: enforce holdout protocol and robust statistical inference`, local, not pushed); holdout
-  **not** evaluated).
-- **Reports:** `reports/hedging_development.{json,md}` + `reports/figures/hedging/`,
-  `reports/hedging_reconciliation.json`, `reports/hedging_synthetic.json`, `reports/hedging_review.json`,
-  `reports/hedging_development_freeze_candidate.json` (Phase 5A + review, §14), `reports/implied_volatility_analysis.{json,md}`, `reports/implied_volatility_review.md` +
-  `reports/iv_review.json` (pre-commit review), `reports/phase5_protocol.md` (frozen), `reports/iv_solver_validation.json`
-  + `reports/figures/iv/` (Phase 4, §12), `reports/pricing_model_validation.{json,md}` + `reports/figures/pricing/` (Phase 3,
-  §10), `reports/phase2b_dataset_profile.{json,md}` (all Phase-2b numbers below),
+## Current status (2026-12-17)
+
+- **Stage:** research complete. The single holdout evaluation (Phase 5B) was run once on 2026-12-17,
+  after reviewer authorisation of the hash-verified manifest, and its results were committed in
+  `aaed1e9`. Phase 6 adds the consolidated research report, publication figures, technical
+  documentation and automated consistency checks (§16). No research result, frozen file, protocol
+  or methodology was changed by Phase 6.
+- **Holdout result (§15):** 78 trading days; 5,064 initiated and 3,896 completed (76.9%) baseline
+  path configurations. Of five pre-specified primary families, 3 replicated (gross SD, 60 min −
+  static; net RMSE at 5 bp and 10 bp, 15 min − 30 min), 2 were inconclusive (gross SD, 30 − 60 min
+  and 15 − 30 min) and 0 were contradicted. Hourly versus static reduced the gross SD by 19.7–45.0%;
+  the 15- minus 30-minute net RMSE difference was +0.75 to +5.97 points at 5 bp and +3.17 to +13.59
+  points at 10 bp.
+- **Frozen evidence (must never change):** `reports/hedging_holdout.json` (SHA-256 `d5a364b6…68b76f308`),
+  `reports/hedging_development_final.json` (`716e73d8…a9ba30`), the candidate manifest, the
+  development results hashed in the manifest and the 42 material files it lists. The holdout command
+  refuses to run again because its outputs exist. `python -m publication.checks` verifies these digests.
+- **Phase commits:** data foundation `1855144`; expiry calendar `44a86b5`; canonical stores `fbfc757`;
+  pricing `cbe6059`; implied volatility `e3efadf`; development hedging `96b20af`; holdout-machinery
+  review and frozen code `d67dd5e`; authorisation `1b23872`; holdout evaluation `aaed1e9`.
+- **Public entry points:** [README.md](README.md), [reports/research_report.pdf](reports/research_report.pdf)
+  ([Markdown](reports/research_report.md)), [docs/methodology.md](docs/methodology.md),
+  [docs/reproducibility.md](docs/reproducibility.md).
+- **Stage reports:** `reports/hedging_holdout.{json,md}` + `reports/figures/hedging_holdout/` (§15),
+  `reports/hedging_development.{json,md}` + `reports/figures/hedging/`, `reports/hedging_reconciliation.json`,
+  `reports/hedging_synthetic.json`, `reports/hedging_review.json`, both hedging manifests (§14),
+  `reports/phase5_protocol.md` (frozen), `reports/implied_volatility_analysis.{json,md}`,
+  `reports/implied_volatility_review.md` + `reports/iv_review.json`, `reports/iv_solver_validation.json`
+  + `reports/figures/iv/` (§11–12), `reports/pricing_model_validation.{json,md}` +
+  `reports/figures/pricing/` (§10), `reports/phase2b_dataset_profile.{json,md}` (§5–6),
   `reports/expiry_calendar_audit.{json,md}`, `reports/data_foundation_audit.{json,md}`.
-- **Next phase:** an independent reviewer checks the Phase 5A report and the candidate freeze manifest
-  and, if satisfied, writes `reports/hedging_development_final.json`; then the single holdout
-  evaluation (§14.9). The review did **not** create that authorisation file.
+- **Next step:** external technical and presentation review. No further experiment is planned.
 
 ---
 
 ## 1. Objective and ground rules
 
 NIFTY options pricing, implied volatility and dynamic delta hedging (15 / 30 / 60-minute and
-daily rebalancing) on 1-minute historical data. Pricing models and Greeks exist (Phase 3); the IV
-solver, historical IV partitions and surface analysis exist (Phase 4); development-sample hedging
-exists (Phase 5A, §14). Every phase leaves the repo resumable from this file.
+daily rebalancing) on 1-minute historical data. Pricing models and Greeks (Phase 3), the IV solver,
+historical IV partitions and surface analysis (Phase 4), development-sample hedging (Phase 5A, §14),
+the single holdout evaluation (Phase 5B, §15) and the publication layer (Phase 6, §16) are complete.
 
 ## 2. Data sources
 
@@ -273,7 +284,9 @@ src/hedging/report.py          figures + reports/hedging_development.md
 src/hedging/synthetic.py       Black-Scholes synthetic market (model check)
 src/hedging/inspect_path.py    one path's ledger + independent recomputation
 src/hedging/reconcile.py       selected/random path reconciliation -> reports/hedging_reconciliation.json
-src/hedging/holdout.py         protected single holdout evaluation (not run; needs an authorised, hash-matching manifest)
+src/hedging/holdout.py         protected single holdout evaluation (run once 2026-12-17; refuses to run again)
+src/hedging/replication.py     per-cell replication scoring of the holdout primary families
+src/hedging/report_holdout.py  reports/hedging_holdout.md from saved JSON only
 src/hedging/inference.py       multiplicity: null-centred block bootstrap, Holm, Romano-Wolf, BH (review)
 src/hedging/identity.py        discounted-gains P&L identity, independent of the ledger (review)
 src/hedging/audit.py           accounting + timing audit of engine event records (review)
@@ -281,6 +294,10 @@ src/hedging/review.py          sample waterfall, horizons, survivorship, influen
 src/hedging/decompose.py       exact P&L decomposition by 15-min segment; Budget attribution (review)
 src/hedging/freeze.py          candidate freeze manifest + hash verification (review)
 src/hedging/report_review.py   review sections and figures of the report
+src/publication/values.py      headline values and tables from committed JSON (digest-checked)
+src/publication/figures.py     publication figures from aggregates -> reports/figures/publication/
+src/publication/build.py       reports/research_report.{md,pdf} from reports/paper/research_report.src.md
+src/publication/checks.py      links, headline consistency, hygiene, frozen-file integrity
 ```
 
 ## 9. Reproduce
@@ -331,7 +348,10 @@ PYTHONPATH=src .venv/bin/python -m hedging.decompose                  # ~3 min
 PYTHONPATH=src .venv/bin/python -m hedging.report
 PYTHONPATH=src .venv/bin/python -m hedging.freeze                     # candidate manifest (last; hashes results)
 PYTHONPATH=src .venv/bin/python -m hedging.inspect_path rahul 2025-03-04 1 CE ATM --horizon 1 --strategy 15min
-# NOT run: python -m hedging.holdout --confirm-single-holdout-evaluation (protected, §14.9)
+# Run once on 2026-12-17 (§15); now refuses to run: python -m hedging.holdout --confirm-single-holdout-evaluation
+# Report layer (committed JSON only, §16)
+PYTHONPATH=src .venv/bin/python -m publication.build
+PYTHONPATH=src .venv/bin/python -m publication.checks
 ```
 
 Environment: project `.venv`, Python 3.14.10, pytest 9.2.0, pyarrow 26.0.1, numpy 2.5.5, scipy
@@ -606,7 +626,7 @@ Full suite after the review: **1,064 passed, 0 failed, 0 skipped** (916 pre-Phas
 * `holdout.run_pipeline` / `summarise` produce every pre-specified output with a checklist; tested
   end to end on a synthetic market in temporary directories; repository-state tests isolated.
 
-### 14.9 Holdout status and next steps
+### 14.9 Holdout status and next steps (historical record, before the holdout evaluation)
 
 No holdout row was read and no holdout hedging statistic exists (guarded and tested; max exit date
 2026-03-30). `python -m hedging.holdout` refuses unless `--confirm-single-holdout-evaluation` is
@@ -614,3 +634,93 @@ given, `reports/hedging_development_final.json` exists with `authorised: true`, 
 hash in it equals the repository, and no holdout output exists. The pre-specified holdout
 procedure, primary comparisons and interpretation criteria are in protocol §7.4. Next: independent
 reviewer authorisation, then the single holdout run.
+
+## 15. Phase 5B: single holdout evaluation (`reports/hedging_holdout.md`; run once 2026-12-17)
+
+* **Procedure.** The reviewer copied the candidate manifest to `reports/hedging_development_final.json`
+  with `authorised: true` (reviewer declaration: "ChatGPT (AI code and statistical review)",
+  2026-12-17) in commit `1b23872`. `python -m hedging.holdout --confirm-single-holdout-evaluation`
+  verified every material, configuration, protocol, boundary and development-result hash, ran the
+  frozen engine once on Rahul trade dates 2026-04-01 .. 2026-07-24 and wrote
+  `data/derived/hedging_holdout/rahul/` (local) and `reports/hedging_holdout.json` (SHA-256
+  `d5a364b6d90d01fe7ce473a1f270e13ffcbb7e6aa2439c11e8c497f68b76f308`). Simulation 51.8 s, statistics
+  2.8 s. The report `reports/hedging_holdout.md` is generated from saved JSON only
+  (`python -m hedging.report_holdout`; 28 of 28 output checks pass). No method, parameter, filter or
+  boundary was changed after any holdout statistic was seen.
+* **Sample.** 78 official trading days; 5,064 initiated and 3,896 completed baseline configurations
+  (76.9%; development Rahul 85.6%), 1,168 broken. Primary ATM cells: 1,732 initiated, 1,408 completed,
+  161–202 completed paths per cell from at most 77 entry dates. Missed 15-minute rebalances 7.24%
+  (development 3.24%), almost all `stale_iv_skip`.
+* **Primary families** (8 Rahul ATM cells each, block 10, B = 10,000, Holm):
+
+| family | holdout differences | development sign | Holm, development direction | classification |
+| --- | --- | --- | --- | --- |
+| gross SD, 60 min − static | −26.39 to −5.05 | 8/8 | 8/8 | replicated |
+| gross SD, 30 min − 60 min | −1.28 to −0.31 | 8/8 | 0/8 | inconclusive |
+| gross SD, 15 min − 30 min | −1.01 to +0.05 | 3/8 | 0/8 | inconclusive |
+| net RMSE 5 bp, 15 min − 30 min | +0.75 to +5.97 | 8/8 | 8/8 | replicated |
+| net RMSE 10 bp, 15 min − 30 min | +3.17 to +13.59 | 8/8 | 8/8 | replicated |
+
+* Hourly versus static: gross SD reduction 5.05–26.39 index points (19.7–45.0% of the static SD).
+  HE 0.902–0.943 at hourly or finer frequency (static 0.752–0.863). Break-even RMSE costs: hourly vs
+  static 8.77–15.37 bp (identified in 8/8 cells); 30 vs 60 and 15 vs 30 minutes poorly identified in
+  8/8 cells. No primary family contradicted; no frequency selected.
+* Not identified from the saved aggregates: the causes of the lower completion, the doubled
+  missed-rebalance rate, the more negative mean P&L of hedged puts and the larger implied-carry
+  sensitivity (up to 17.3% of hedged SD versus 3.4% in development).
+
+## 16. Phase 6: research publication and repository integration (2026-12-17)
+
+* **Consolidated paper:** `reports/research_report.pdf` (A4, pandoc + pdfLaTeX) and
+  `reports/research_report.md` (GitHub Markdown), both generated from the single source
+  `reports/paper/research_report.src.md` with `reports/paper/references.bib` (every journal entry
+  checked against its Crossref record) and `reports/paper/preamble.tex`.
+* **Single source of numbers:** `src/publication/values.py` reads committed JSON only, verifies the
+  SHA-256 of the holdout result, both manifests, the development result and the protocol before
+  reading, and supplies every headline value and table to the paper. README, this file and
+  `docs/` quote the same values; `src/publication/checks.py` verifies them.
+* **Figures:** `reports/figures/publication/` (vector PDF for the paper, PNG for GitHub) drawn from
+  saved aggregates only, including vector redraws of the binomial-convergence, variance-reduction and
+  skew figures from the same JSON series; the stage-report figures are unchanged.
+* **Documentation:** `README.md` rewritten as the public landing page; `docs/methodology.md`
+  (implementation conventions) and `docs/reproducibility.md` (A: report from aggregates; B: rebuild
+  from archives; C: holdout provenance) added; `pyproject.toml` description, version and the `report`
+  extra updated (no dependency of the research code changed).
+* **Integrity:** no file in `src/data`, `src/pricing`, `src/iv`, `src/hedging`, `data/`, the protocol,
+  either manifest or any `reports/*.json` was modified; the 42 material hashes, the development
+  result hashes and the holdout digest still match (`python -m publication.checks`).
+* **Bibliography note:** the Liu and Singh (1992) moving-block chapter could not be verified at page
+  level and was not cited; Merton (1973) and Hall and Wilson (1991) are cited without page ranges
+  because their Crossref records give the first page only.
+* **Editorial and technical revision (2026-12-17, after external review of the first Phase 6
+  package).** The paper, README and docs were rewritten for an external readership (abstract 211
+  words; main text about 15% shorter including tables). Corrections: the residual-delta sign in the
+  discretisation-variance derivation (now `Δ_t + h_t = Δ_t − Δ_decision` with `h = −Δ`); the
+  bootstrap tests are described as null-centred percentile tests with a common bootstrap scale (the
+  protocol's word "studentised" is retained only as a quotation); the holdout's prior data-quality
+  exposure is stated wherever design freezing is mentioned; the residual-risk decomposition is
+  labelled as development-only; execution timing distinguishes bar label, availability, decision and
+  the one-to-five-bar fill window; the risk-reversal finding states its source-specific maturity
+  coverage (Senthil 2–90 days, Rahul 2–30 days). The README figure's panel A now plots absolute
+  SD reductions with the saved interval endpoints reversed and negated (the previous version divided
+  the interval by the observed static SD, which treated the denominator as fixed). Pricing, IV,
+  data and development-diagnostic numbers in the paper are now filled from JSON; the remaining
+  literal facts are tested against their stage reports. The build checks pandoc's version, the TeX
+  format file and the LaTeX packages before compiling and preserves pdflatex's own output when no log
+  is written.
+* **Control-variate bias estimates (reconciliation with §10).** §10's "<= 4.2% at n >= 1,000" is
+  the paired estimate of the pricing validation: |mean(in-sample − exact-coefficient estimate on the
+  same draws)| divided by the SD of one exact-coefficient run, maximum 4.16% (call K/S = 1.00,
+  n = 1,000; 4.15% with the in-sample SD as denominator) and 13.4% at n = 100. The direct estimate,
+  |mean error of the in-sample estimator against the closed form| / its SD, gives 4.47% (call K/S =
+  1.05, n = 1,000) and 13.0% at n = 100. The two differ because the direct estimate also contains the
+  exact-coefficient estimator's own realised mean error (−0.71% of SD, standard error 0.32%, at K/S =
+  1.05, n = 1,000), which the paired difference cancels. The paper reports the paired estimate as the
+  principal figure and the direct estimate as a cross-check. (An earlier draft of this section
+  described §10's 4.2% as incorrect; that was a misreading and has been withdrawn.)
+* **Validation state (2026-12-17, Phase 6 final correction pass):** full suite 1,166 passed, 0 failed, 0 skipped
+  (1,109 existing + 57 in `tests/test_publication.py`), with the local archives and stores present.
+  `python -m publication.checks`: 8 of 8 checks pass. A clean-directory build with no `data/` tree
+  reproduces the committed Markdown and PDF byte for byte on the reference toolchain (pandoc 3.11,
+  pdfTeX 1.40.29); tests also cover a missing pandoc, pandoc without LaTeX and an incomplete LaTeX
+  installation.

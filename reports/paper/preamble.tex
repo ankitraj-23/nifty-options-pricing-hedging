@@ -1,0 +1,80 @@
+% Preamble for reports/research_report.pdf (included by pandoc's default LaTeX template).
+% Build: PYTHONPATH=src python -m publication.build   (see docs/reproducibility.md)
+\usepackage[T1]{fontenc}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\usepackage[charter]{mathdesign}
+\usepackage{XCharter}
+\usepackage[scaled=0.86]{beramono}
+\microtypesetup{protrusion=true,expansion=true}
+\pdfsuppressptexinfo=-1
+\linespread{1.06}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+% Headings: restrained, never stranded at the bottom of a page
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.12\textheight}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus 0.6ex minus 0.2ex}{0.6ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus 0.5ex minus 0.2ex}{0.4ex plus 0.2ex}
+\titlespacing*{\subsubsection}{0pt}{1.0ex plus 0.4ex}{0.3ex}
+
+% Header and footer
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{black!60}Dynamic Delta Hedging of NIFTY Index Options}
+\fancyhead[R]{\footnotesize\color{black!60}A. Raj}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% Captions, floats and tables
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\captionsetup[table]{position=above}
+\usepackage{float}
+\makeatletter
+\def\fps@figure{!htbp}
+\makeatother
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\footnotesize\setlength{\tabcolsep}{3.5pt}}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{4pt}
+\usepackage{placeins}
+
+% Title block (no separate cover page)
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  \begin{flushleft}
+    {\LARGE\bfseries\@title\par}
+    \vspace{0.9em}
+    {\normalsize\@author\par}
+    \vspace{0.2em}
+    {\small\color{black!70}\@date\par}
+  \end{flushleft}
+  \vspace{0.4em}}
+\makeatother
+\renewenvironment{abstract}{%
+  \small\noindent\rule{\linewidth}{0.4pt}\par\vspace{0.2em}
+  \noindent\textbf{Abstract.}\ }{\par\vspace{0.1em}\noindent\rule{\linewidth}{0.4pt}\par\vspace{0.6em}}
+
+% Bibliography: compact entries with a hanging indent (overrides pandoc's citeproc list spacing)
+\renewenvironment{CSLReferences}[2]
+ {\small\begin{list}{}{\setlength{\itemindent}{-1.5em}\setlength{\leftmargin}{1.5em}%
+  \setlength{\parsep}{0pt}\setlength{\itemsep}{0.3\baselineskip}}}
+ {\end{list}}
+\usepackage{needspace}

@@ -1,7 +1,7 @@
 [project]
 name = "nifty-options-hedging"
-version = "0.5.0"
-description = "NIFTY options pricing, implied volatility and dynamic delta hedging research stack (data foundation, NSE expiry calendar, European pricing models, historical implied volatility, development-sample dynamic delta hedging)"
+version = "0.6.0"
+description = "NIFTY index options: pricing, implied volatility and dynamic delta hedging. Empirical study of rebalancing frequency, transaction costs and hedging effectiveness on one-minute data, with a single pre-specified holdout evaluation."
 requires-python = ">=3.11"
 # The data foundation and expiry calendar use the standard library only.
 dependencies = []
@@ -15,9 +15,12 @@ store = ["pyarrow>=15", "numpy>=1.26"]
 # European pricing models (Phase 3; pyarrow for the canonical-store time helper).
 # Tested with numpy 2.5.5, scipy 1.18.1.
 pricing = ["numpy>=1.26", "scipy>=1.11", "pyarrow>=15"]
-# Phase 4 (src/iv) and Phase 5A (src/hedging) need only the pricing + store extras above.
+# Phase 4 (src/iv) and Phase 5 (src/hedging) need only the pricing + store extras above.
 # Report figures (python -m pricing.report, python -m iv.report). Tested with matplotlib 3.11.2.
 figures = ["matplotlib>=3.8"]
+# Consolidated research report from committed aggregates (python -m publication.build). Python side
+# needs matplotlib only; pandoc >= 3 and pdflatex are external tools (docs/reproducibility.md).
+report = ["matplotlib>=3.8"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
