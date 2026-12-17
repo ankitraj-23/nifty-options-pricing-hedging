@@ -26,6 +26,7 @@ from data.dataset_profile import special_sessions
 
 from .experiment import OUT
 from .inspect_path import engine_path, reconcile
+from .jsonio import write_json
 from .market import Market
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -105,7 +106,7 @@ def run() -> dict:
                    "expiry_shortened": sum(1 for r in comp if r.get("truncated")),
                    "delayed_entry_execution": sum(1 for r in comp if r.get("entry_lag", 1) > 1)}}
     res = {"summary": summary, "paths": out}
-    OUT_JSON.write_text(json.dumps(res, indent=1, default=str) + "\n")
+    write_json(OUT_JSON, res)
     return res
 
 

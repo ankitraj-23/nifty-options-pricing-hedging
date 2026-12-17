@@ -13,7 +13,9 @@ Single source of truth for future sessions. Read this instead of relying on chat
   volatility surfaces`, not pushed), **Phase 5A** (historical dynamic delta hedging on development
   data only; implemented, validated and executed 2026-12-17, then independently reviewed, corrected
   and re-run the same day; committed locally as `feat: implement and validate dynamic delta hedging
-  experiments`, not pushed; holdout **not** evaluated).
+  experiments` (96b20af, pushed); a corrective review of the holdout machinery followed
+  (`fix: enforce holdout protocol and robust statistical inference`, local, not pushed); holdout
+  **not** evaluated).
 - **Reports:** `reports/hedging_development.{json,md}` + `reports/figures/hedging/`,
   `reports/hedging_reconciliation.json`, `reports/hedging_synthetic.json`, `reports/hedging_review.json`,
   `reports/hedging_development_freeze_candidate.json` (Phase 5A + review, §14), `reports/implied_volatility_analysis.{json,md}`, `reports/implied_volatility_review.md` +
@@ -582,6 +584,27 @@ plan, limitations. Status CANDIDATE, `authorised: false`.
 
 Full suite after the review: **1,064 passed, 0 failed, 0 skipped** (916 pre-Phase-5A + 115 Phase 5A
 + 33 review regression tests in `tests/test_hedging_review.py`).
+
+### 14.8a Corrective review of 96b20af (holdout machinery; no holdout statistic exists)
+
+* Holdout inference now tests exactly the 8 planned Rahul ATM cells per primary family (it would
+  have used 24); OTM / ITM are separate secondary families with independent date draws
+  (`inference.analyse_holdout`; protocol §7.5). Development 48-cell families unchanged.
+* Zero / negligible bootstrap SE, non-finite estimates or replicates and sparse cells get explicit
+  non-testable statuses with p = 1 (identical strategies previously gave p = 1/(B+1)). No
+  development result changed: all 372 family cells testable, every p-value identical.
+* `replication.score`: deterministic per-cell replication classification against the matching
+  Rahul development cell (unrounded differences now stored), fixed denominator 8.
+* Explicit Arrow schemas for path/result Parquet (first-record schema inference could drop
+  columns; development outputs already complete); strict JSON everywhere (1,728 `Infinity` tokens
+  replaced by `null` + unbounded flags).
+* `freeze.verify` now checks material list (= holdout import closure: 13 modules and 3 reference
+  files were missing), protocol, configuration, statistical rules, plan, boundaries, development
+  results, local data manifests, replication reference, reviewer identity and date, and equality
+  with the reviewed candidate except the authorisation block; outdated "overnight floor"
+  limitation corrected.
+* `holdout.run_pipeline` / `summarise` produce every pre-specified output with a checklist; tested
+  end to end on a synthetic market in temporary directories; repository-state tests isolated.
 
 ### 14.9 Holdout status and next steps
 

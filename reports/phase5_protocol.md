@@ -277,3 +277,39 @@ Var(15 min) - Var(30 min); leave-one-entry-date-out and leave-one-market-day-out
   verifies every hash, runs once and writes `data/derived/hedging_holdout/rahul` and
   `reports/hedging_holdout.json`; (4) results are reported under these criteria; any deviation
   is reported with the fact that holdout results had been seen.
+
+### 7.5 Corrective review of the holdout implementation (recorded 2026-12-17, before any holdout statistic)
+
+An independent code review of commit 96b20af found implementation defects in the holdout
+machinery. They were corrected without changing the research design, the strategies, the cost
+grid, the metrics or any economic assumption; no holdout statistic exists.
+
+* **Holdout inference family (7.4).** Each primary family consists of exactly the 8 planned Rahul
+  ATM cells (H = 1, 2, 3, 5 x CE/PE, baseline exit, ranks pooled); before the fix the holdout
+  statistics would have used 24 cells (all moneyness). Date draws use only the primary cells'
+  dates (block 10; sensitivity 5 and 20; B = 10,000; seed 20261217 + 1000 x block). OTM and ITM are
+  separate secondary families of 8 cells with their own date universes and seeds, so they cannot
+  change any primary result. A planned cell with fewer than 30 completed paths or fewer than
+  2 x block distinct dates is *non-testable*: it keeps p = 1, stays in the family (m = 8 for Holm),
+  is excluded from the Romano-Wolf maximum and counts as neither agreeing nor significant in the
+  replication score. The development design (48 cells per family) is unchanged.
+* **Degenerate inference.** A bootstrap SE at or below 1e-12 x max(1, |coarser metric|) is never
+  studentised: zero difference -> `zero_difference_zero_se`, non-zero difference ->
+  `degenerate_nonzero_zero_se`, both p = 1. Non-finite estimates and replicates (e.g. a replicate
+  with fewer than 2 paths in the cell) are excluded; a cell with fewer than 50% valid replicates is
+  non-testable; invalid replicates count as exceeding every threshold in the max-T step. Before
+  the fix identical strategies produced p = 1/(B + 1). No development result changed (all 372
+  development family cells are testable; every p-value identical).
+* **Replication scoring (7.4), made deterministic.** Per cell the reference is the matching Rahul
+  development cell (unrounded difference, block 10); a zero development difference gives no
+  reference direction; a zero, missing or non-finite holdout difference cannot agree; missing or
+  non-testable cells stay in the denominator of 8; Holm significance is p_holm < 0.05 strictly.
+  Replicated: agrees >= 6 and significant in the development direction >= 4; contradicted:
+  significant in the opposite direction >= 4; otherwise inconclusive.
+* **Serialization.** Path and result tables are written with explicit Arrow schemas (missing
+  fields -> null, unknown fields refused); reports are strict JSON (unbounded break-even ends are
+  `null` with an explicit flag).
+* **Authorisation.** The final manifest must equal the committed candidate except the
+  authorisation block (authorised, reviewer, date) and the status line; every material code,
+  protocol, reference, configuration, statistical rule, data boundary, development result, local
+  data manifest and replication-reference hash is re-verified before the run.

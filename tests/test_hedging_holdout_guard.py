@@ -21,18 +21,32 @@ def test_experiment_chunk_uses_development_market_only():
     assert "Market(source)" in src
 
 
-def test_holdout_command_refuses_without_confirmation(capsys):
+@pytest.fixture
+def isolated_holdout_paths(tmp_path, monkeypatch):
+    """Point every holdout path at a temporary directory, so these tests neither depend on nor
+    touch the real repository state (they stay valid after a real authorisation or evaluation)."""
+    for name, rel in (("FINAL_MARKER", "final.json"), ("HOLDOUT_OUT", "holdout_out"),
+                      ("HOLDOUT_JSON", "holdout.json")):
+        monkeypatch.setattr(holdout, name, tmp_path / rel)
+    return tmp_path
+
+
+def test_holdout_command_refuses_without_confirmation(capsys, isolated_holdout_paths):
     assert holdout.main([]) == 2
     err = capsys.readouterr().err
     assert "--confirm-single-holdout-evaluation" in err
     assert not holdout.HOLDOUT_OUT.exists()
 
 
-def test_holdout_command_refuses_without_final_marker():
+def test_holdout_command_refuses_without_final_marker(isolated_holdout_paths):
     problems = holdout.preconditions(True)
-    if not holdout.FINAL_MARKER.exists():
-        assert any("not frozen" in p for p in problems)
+    assert any("not frozen" in p for p in problems)
     assert holdout.preconditions(False)
+
+
+def test_holdout_command_refuses_when_output_exists(isolated_holdout_paths):
+    holdout.HOLDOUT_OUT.mkdir()
+    assert any("evaluated once" in p for p in holdout.preconditions(True))
 
 
 def test_holdout_period_days_are_disjoint_and_guarded():

@@ -1,31 +1,96 @@
 {
- "manifest_version": "hedging-freeze-v1",
+ "manifest_version": "hedging-freeze-v2",
  "status": "CANDIDATE for independent review - NOT an authorisation to evaluate the holdout",
- "created_utc": "2026-12-17T05:05:06+00:00",
+ "created_utc": "2026-12-17T05:36:38+00:00",
  "protocol_version": "phase5_protocol.md \u00a71-5 (frozen 2026-12-16) + \u00a76 Phase 5A specification (2026-12-17)",
- "protocol_sha256": "4c80b99090fdd22b0539c65f43182b3817448cb982a5585ab97ab80a11537988",
+ "protocol_sha256": "8618f1881847b1158c7c42667e6d555eb79396d8c6c377a01b06db0b70a0dd0d",
+ "material_list": [
+  "src/hedging/__init__.py",
+  "src/hedging/guard.py",
+  "src/hedging/market.py",
+  "src/hedging/engine.py",
+  "src/hedging/ledger.py",
+  "src/hedging/experiment.py",
+  "src/hedging/stats.py",
+  "src/hedging/inference.py",
+  "src/hedging/replication.py",
+  "src/hedging/review.py",
+  "src/hedging/jsonio.py",
+  "src/hedging/holdout.py",
+  "src/hedging/freeze.py",
+  "src/data/__init__.py",
+  "src/data/hedging_feasibility.py",
+  "src/data/quality.py",
+  "src/data/canonical_store.py",
+  "src/data/dataset_profile.py",
+  "src/data/errors.py",
+  "src/data/expiry_calendar.py",
+  "src/data/schema.py",
+  "src/data/timeutils.py",
+  "src/iv/__init__.py",
+  "src/iv/rates.py",
+  "src/iv/build.py",
+  "src/iv/review.py",
+  "src/iv/analysis.py",
+  "src/iv/delta.py",
+  "src/iv/forwards.py",
+  "src/iv/solver.py",
+  "src/pricing/__init__.py",
+  "src/pricing/black_scholes.py",
+  "src/pricing/conventions.py",
+  "src/pricing/greeks.py",
+  "reports/phase5_protocol.md",
+  "data/reference/rbi_tbill_auctions.csv",
+  "data/reference/bis_policy_rate_in.csv",
+  "data/reference/nse_fo_trading_holidays.csv",
+  "data/reference/nse_udiff_provenance.csv",
+  "data/reference/nifty_expiries.csv",
+  "data/reference/nifty_expiry_coverage.csv",
+  "data/reference/nse_expiry_listings.csv"
+ ],
  "material_hashes": {
   "src/hedging/__init__.py": "c824394a1002166db292a48754f5c56ccf16557addf4e57389cdb290177f508e",
   "src/hedging/guard.py": "9ee7a0ae96d29499424e072fad29164d909fa9c9a026f517d62fc950ce8cbb31",
   "src/hedging/market.py": "c8ca5856679fb4c5082c6519b5982b50032b427c27950351e972a6acd0b0ce50",
   "src/hedging/engine.py": "fb7b3062e40dc3d098d0e51905e088dee5bdf8f990933c2d6f20e75e1461f779",
   "src/hedging/ledger.py": "069d42a62388057a0ec6bd12f4ddc6234bcd7c2b2d3b319ab6285dda2eae1d03",
-  "src/hedging/experiment.py": "009569f73ace2a6eb807e18e971044d5a5b880d189d3de63d614f7fc411f9f54",
-  "src/hedging/stats.py": "9117d05e7a6ecef3c829b238670f596569e118c83a779070e3dfb546d1ad417b",
-  "src/hedging/inference.py": "76ce665ff9c8778551e917738dde2a17a6e423f92bf333b3e926c417dd6d3caf",
-  "src/hedging/holdout.py": "84a3ef25c013d485b9429929557ee059129167f6ecb91dc19e4080f9a87632ad",
-  "src/hedging/freeze.py": "07be5429d29ab40ba7773281178b4207e5a54705422fd0ab2ee19416fdb835e8",
+  "src/hedging/experiment.py": "1b0a6318bb00f7c84da9fa702daec4918ad8af3071907de060d509969a57d082",
+  "src/hedging/stats.py": "16e75e0e6d2993c9379e49697ab70d2c1e83ab0e58cf9a7e2227e6d995c0d338",
+  "src/hedging/inference.py": "15e9078dd78d215ec2be2fc62cdb86e55f328774ccc6eb27350fc1ea5c55de13",
+  "src/hedging/replication.py": "7dc0e82912b8d99e6da63507703fd1bb0e7db04855f7a3f64786a85f48702f0a",
+  "src/hedging/review.py": "6f3c74182a1723b87f17230895b222b6da3807130039397d83b7b1a2230ecd67",
+  "src/hedging/jsonio.py": "8996ba3fcdec0253e8b346a37827ca3cf1fbfe5435165d46b99c1185ca43d157",
+  "src/hedging/holdout.py": "b9b8cddb7bfd9489d720e1d062735dd6dde0d6931f4075062159b8a3dff49f60",
+  "src/hedging/freeze.py": "2286c74e96db001c11708d73d04b3e1fa574d5ceb84685505afed61af1c57313",
+  "src/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "src/data/hedging_feasibility.py": "b10227acdb07ffb1a146349ff804bd1a4637da778a83b19c00a1e533de077580",
   "src/data/quality.py": "2cee6b9ab6ab94eb94776767ec0adf2d6f67333be823a26d60901949ba7b62cb",
   "src/data/canonical_store.py": "17f31376483ba750d605c90fcc9580ced73126564ddda3d159f9e914b663cee9",
   "src/data/dataset_profile.py": "c41e1ce1353ee458b58eabf46c56d59bfbe9300440f0165db3b3c3db894cc568",
+  "src/data/errors.py": "a91e968c9e3910de499d81f3e0928b98f382788fba3f34cb78b2fb7038c12110",
+  "src/data/expiry_calendar.py": "aa660e1f284f1abc8d113e0f703a7dd57d2ae6f0a9535699c46b4c78c59da66e",
+  "src/data/schema.py": "25d8ded77c65c28a6f7c2b16115f4910f71c003854f8d9f43939e3d02064e1af",
+  "src/data/timeutils.py": "98b3ac589f78cdb8c33565fa3f79c808892bc69bf5c9aa122d5d08359e51f691",
+  "src/iv/__init__.py": "ffeb82e7478177dba2eebe6b7f4e826d9771d8bca136db1f27b164296808fd46",
   "src/iv/rates.py": "e45f54ace08c2170c36b178032a06a3fe118882ec9a6b67209bae257e3f2c225",
   "src/iv/build.py": "0185776158489fba3bfc0007d179825bb29acbad67db69429eb3a3067abe604a",
   "src/iv/review.py": "f082bced4937e715e6d55e66311bb6bf378ec0308080e08e2160b8ad16e0c9b1",
-  "reports/phase5_protocol.md": "4c80b99090fdd22b0539c65f43182b3817448cb982a5585ab97ab80a11537988",
+  "src/iv/analysis.py": "dbb6ec5fa681b8a7010fa84e1460d496a85b23cf5525befb202bc5d58ecd32ff",
+  "src/iv/delta.py": "8d4f5f26d4369caae21005931649bb876edc603aa480a42541b4b3b83e57f237",
+  "src/iv/forwards.py": "e1c1fe3863adffeb2841c0b8c1e4521ae6e40194b6fd8d5019e611d159bbe9a2",
+  "src/iv/solver.py": "3091073def1775553c4834e49edefdb85de07eaa09fbd9cb32f950546508fd1a",
+  "src/pricing/__init__.py": "d7fdaba6d99568b840e486ffee3153ba33594baa06011cb5db8c175155da9087",
+  "src/pricing/black_scholes.py": "b1ccb35e968f7563fb937914f56cdfc9772baa21569513b18ec6beca95f19174",
+  "src/pricing/conventions.py": "091d9bdf4de9e8863d458d25d359f8c93a75104ad338ff4c6a22cac320a680ca",
+  "src/pricing/greeks.py": "f73909af7e405135dd4f088ea218dc921cc0b74544707b13efd0944b598969ac",
+  "reports/phase5_protocol.md": "8618f1881847b1158c7c42667e6d555eb79396d8c6c377a01b06db0b70a0dd0d",
   "data/reference/rbi_tbill_auctions.csv": "64de8b6611476202951bf68ac9b71cfb70ad0a6a53cca3584a2bed73ec150e97",
+  "data/reference/bis_policy_rate_in.csv": "ca06691178decfefc2b89cc895ca27ab395cb792f61efdb59e068e22b422996e",
   "data/reference/nse_fo_trading_holidays.csv": "384d23af4ecf8d50df94b8029542ef2c358f40203f9a6a4931a8e7541cc0d2a2",
-  "data/reference/nse_udiff_provenance.csv": "3003b5fcdabc9e8307ef5da12d294752203603221e200eb8586badaf7e640b70"
+  "data/reference/nse_udiff_provenance.csv": "3003b5fcdabc9e8307ef5da12d294752203603221e200eb8586badaf7e640b70",
+  "data/reference/nifty_expiries.csv": "1d6748fed6c9aa1db11ffc20ecdd4bc5643cff10aebd0d8d2c92aeacee0c421e",
+  "data/reference/nifty_expiry_coverage.csv": "b86b0fde02155f31e48f0e76e920c255d82abe5fe1d2f0edf5cd4c461382c9b5",
+  "data/reference/nse_expiry_listings.csv": "4c01dace43f6a5d427d73d17e3cf251987c94a1147184d988fb5ab1fdffa4d26"
  },
  "config": {
   "experiment": {
@@ -200,9 +265,71 @@
     ]
    ]
   },
-  "iv_config_digest": "25ddfcd745ff1d52"
+  "iv_config_digest": "25ddfcd745ff1d52",
+  "holdout_inference": {
+   "source": "rahul",
+   "primary_families": [
+    "sd_gross:60min-static",
+    "sd_gross:30min-60min",
+    "sd_gross:15min-30min",
+    "rmse_net_5bp:15min-30min",
+    "rmse_net_10bp:15min-30min"
+   ],
+   "planned_cells": [
+    [
+     1,
+     "CE"
+    ],
+    [
+     1,
+     "PE"
+    ],
+    [
+     2,
+     "CE"
+    ],
+    [
+     2,
+     "PE"
+    ],
+    [
+     3,
+     "CE"
+    ],
+    [
+     3,
+     "PE"
+    ],
+    [
+     5,
+     "CE"
+    ],
+    [
+     5,
+     "PE"
+    ]
+   ],
+   "min_paths": 30,
+   "min_valid_share": 0.5,
+   "se_tol": 1e-12,
+   "seed_offsets": {
+    "ATM": 0,
+    "OTM": 500,
+    "ITM": 600
+   }
+  },
+  "replication": {
+   "min_agree": 6,
+   "min_significant": 4,
+   "planned_cells": 8,
+   "alpha": 0.05
+  },
+  "parquet_schemas": {
+   "paths": "source: string\nentry_date: date32[day]\nrank: int64\noption_type: string\nmoneyness: string\nstrike: double\ncontract_expiry: int64\npit_expiry: int64\ndte_days: int64\nentry_bar_decision: int64\nspot_entry_decision: double\nlog_moneyness_entry: double\nentry_exec_bar: int64\nS0: double\nP0: double\nT_entry_years: double\nentry_iv_source: string\nentry_iv_age: int64\nentry_delta: double\nhorizon: int64\nexit_rule: string\nplanned_exit_date: date32[day]\nn_days: int64\ntruncated_by_expiry: bool\nabs_log_move_planned: double\ne2_triggered: bool\noutcome: string\nreason: string\nexit_date: date32[day]\nexit_exec_bar: int64\nS1: double\nP1: double\nearly_exit: bool\nn_missed_15: int64\nclean: bool\nentry_id: string\nlagged_rv: double\nregime: string",
+   "results": "entry_id: string\nhorizon: int64\nexit_rule: string\nstrategy: string\nscenario: string\ngross: double\nnet: double\ndiscount: double\noption: double\nhedge: double\ncarry: double\nfinancing: double\nturnover_units: double\nturnover_notional: double\nturnover_fv: double\nn_trades: int64\nscheduled: int64\nmissed: int64\nmissed_stale_iv_skip: int64\nmissed_no_spot_at_decision: int64\nmissed_no_execution: int64\nmissed_missing_session: int64"
+  }
  },
- "config_hash": "f66e880a3b958c3e8f5a7751bf7a5ae8bd8b23b437d569dbb856ce05418e0b9a",
+ "config_hash": "7c2fd3eab2ddc699b2a848665c30add5c8fc75c03dac4671cb02183176f183ae",
  "iv_config_digest": "25ddfcd745ff1d52",
  "data_boundaries": {
   "holdout_start": "2026-04-01",
@@ -274,7 +401,7 @@
   "synthetic": 20261217
  },
  "development_result_hashes": {
-  "reports/hedging_development.json": "c5f9e7a3283c318ee14273a20c3b25da046af02990a87c20a10d60fad7029f89",
+  "reports/hedging_development.json": "4303392530caa6cf5e45d7d2c117b1be0f2675d612cceb27b48f4785acd31c35",
   "reports/hedging_review.json": "d6e5b0553271e40f1e4de726fe18fac9853fdc75f197016a1516d0def631bbd7",
   "reports/hedging_reconciliation.json": "76d2eacb68563873bad160fe0471278759d05284dbc73231e9674dc1cbdb28e6",
   "reports/hedging_synthetic.json": "b48978f6116c60c066736cbbc12b2ce21c602a716adf744bb7e6201ced0bf557",
@@ -283,7 +410,223 @@
   "data/derived/hedging/rahul/run.json (local, git-ignored)": "9b143429d7daf93206d1d727782a238c25a79d0425d0b425975a5a3a6c5dc364",
   "data/derived/hedging/senthil/paths.parquet (local, git-ignored)": "e92317274e4f109b987f393aa1f760f57180b66361572f9247bc7a130abd69a3",
   "data/derived/hedging/senthil/results.parquet (local, git-ignored)": "2d54e536812782901ebda0a303405212fc2dd89e0dbc2049252aefa41b2b0d5e",
-  "data/derived/hedging/senthil/run.json (local, git-ignored)": "e5c54feea8be8dd6ea77d9e5af2469d93af10d5bbf3b700852b097f040bf2c73"
+  "data/derived/hedging/senthil/run.json (local, git-ignored)": "e5c54feea8be8dd6ea77d9e5af2469d93af10d5bbf3b700852b097f040bf2c73",
+  "data/processed/rahul/_manifest.json (local, git-ignored)": "0f07b94d2588e2ff4522980dbece528aa862108dde6425c58033b93176594d61",
+  "data/derived/iv/rahul/_manifest.json (local, git-ignored)": "e1e42d215260a4e0bf9e1ac77bdeb9e941d27a18f4df6c801f3044211b24f751",
+  "data/processed/senthil/_manifest.json (local, git-ignored)": "84e66ce93815ba46330033cee87082886ff32d6c18a48c3a92189e969e0b07c3",
+  "data/derived/iv/senthil/_manifest.json (local, git-ignored)": "c0dbf7ec488fad4dbfac635bd298b1c84085ce10eab4f5f82fe56e8022a34509"
+ },
+ "replication_reference": {
+  "sd_gross:60min-static": [
+   {
+    "horizon": 1,
+    "option_type": "CE",
+    "development_diff": -6.3915739172515025
+   },
+   {
+    "horizon": 1,
+    "option_type": "PE",
+    "development_diff": -5.899090666918873
+   },
+   {
+    "horizon": 2,
+    "option_type": "CE",
+    "development_diff": -12.657582199646221
+   },
+   {
+    "horizon": 2,
+    "option_type": "PE",
+    "development_diff": -11.929558091916991
+   },
+   {
+    "horizon": 3,
+    "option_type": "CE",
+    "development_diff": -17.677286737556102
+   },
+   {
+    "horizon": 3,
+    "option_type": "PE",
+    "development_diff": -15.915578734087603
+   },
+   {
+    "horizon": 5,
+    "option_type": "CE",
+    "development_diff": -20.993841964647714
+   },
+   {
+    "horizon": 5,
+    "option_type": "PE",
+    "development_diff": -18.68781017458533
+   }
+  ],
+  "sd_gross:30min-60min": [
+   {
+    "horizon": 1,
+    "option_type": "CE",
+    "development_diff": -0.7573336023394646
+   },
+   {
+    "horizon": 1,
+    "option_type": "PE",
+    "development_diff": -0.4643148918187343
+   },
+   {
+    "horizon": 2,
+    "option_type": "CE",
+    "development_diff": -0.14720509794835124
+   },
+   {
+    "horizon": 2,
+    "option_type": "PE",
+    "development_diff": -0.13805165555733367
+   },
+   {
+    "horizon": 3,
+    "option_type": "CE",
+    "development_diff": -0.06687902764002018
+   },
+   {
+    "horizon": 3,
+    "option_type": "PE",
+    "development_diff": -0.06900784280750116
+   },
+   {
+    "horizon": 5,
+    "option_type": "CE",
+    "development_diff": -0.6674901763521959
+   },
+   {
+    "horizon": 5,
+    "option_type": "PE",
+    "development_diff": -0.5710620699249347
+   }
+  ],
+  "sd_gross:15min-30min": [
+   {
+    "horizon": 1,
+    "option_type": "CE",
+    "development_diff": -0.11808231834467264
+   },
+   {
+    "horizon": 1,
+    "option_type": "PE",
+    "development_diff": -0.18704059690556107
+   },
+   {
+    "horizon": 2,
+    "option_type": "CE",
+    "development_diff": 0.06823494909923511
+   },
+   {
+    "horizon": 2,
+    "option_type": "PE",
+    "development_diff": 0.3066239125883925
+   },
+   {
+    "horizon": 3,
+    "option_type": "CE",
+    "development_diff": 1.2087054485246895
+   },
+   {
+    "horizon": 3,
+    "option_type": "PE",
+    "development_diff": 1.4558723507603517
+   },
+   {
+    "horizon": 5,
+    "option_type": "CE",
+    "development_diff": 3.919873923433947
+   },
+   {
+    "horizon": 5,
+    "option_type": "PE",
+    "development_diff": 4.567677821646143
+   }
+  ],
+  "rmse_net_5bp:15min-30min": [
+   {
+    "horizon": 1,
+    "option_type": "CE",
+    "development_diff": 1.140278947345962
+   },
+   {
+    "horizon": 1,
+    "option_type": "PE",
+    "development_diff": 1.0696087196822965
+   },
+   {
+    "horizon": 2,
+    "option_type": "CE",
+    "development_diff": 2.296627545582048
+   },
+   {
+    "horizon": 2,
+    "option_type": "PE",
+    "development_diff": 2.297311630136619
+   },
+   {
+    "horizon": 3,
+    "option_type": "CE",
+    "development_diff": 3.5795090279981068
+   },
+   {
+    "horizon": 3,
+    "option_type": "PE",
+    "development_diff": 3.611163011063887
+   },
+   {
+    "horizon": 5,
+    "option_type": "CE",
+    "development_diff": 6.06662411602322
+   },
+   {
+    "horizon": 5,
+    "option_type": "PE",
+    "development_diff": 6.411617651483013
+   }
+  ],
+  "rmse_net_10bp:15min-30min": [
+   {
+    "horizon": 1,
+    "option_type": "CE",
+    "development_diff": 3.2360283158612546
+   },
+   {
+    "horizon": 1,
+    "option_type": "PE",
+    "development_diff": 3.197455119719173
+   },
+   {
+    "horizon": 2,
+    "option_type": "CE",
+    "development_diff": 5.8006634482061585
+   },
+   {
+    "horizon": 2,
+    "option_type": "PE",
+    "development_diff": 5.779047143307132
+   },
+   {
+    "horizon": 3,
+    "option_type": "CE",
+    "development_diff": 7.990773322816139
+   },
+   {
+    "horizon": 3,
+    "option_type": "PE",
+    "development_diff": 7.987158245157929
+   },
+   {
+    "horizon": 5,
+    "option_type": "CE",
+    "development_diff": 11.89727032853456
+   },
+   {
+    "horizon": 5,
+    "option_type": "PE",
+    "development_diff": 12.138373257277166
+   }
+  ]
  },
  "holdout_plan": {
   "sample": "Rahul trade dates 2026-04-01 .. 2026-07-24 (official NSE days); entries on every holdout day with the frozen selection rule; paths planned on the holdout calendar; paths whose planned exit is after 2026-07-24 are excluded (sample end); development days are never re-entered",
@@ -321,13 +664,13 @@
   "Completed paths only: broken paths (Rahul 14% of initiated) have unidentified P&L; completion depends on the realised move, so completed-path statistics are conditional on survival.",
   "Cells are strongly dependent (CE and PE at one strike are near replicas once hedged; horizons overlap); 48 cells are not 48 independent tests.",
   "Senthil 2024 and Rahul 2025-26 differ in period and vendor; source and period effects are confounded.",
-  "Intraday hedging benefits beyond 30 minutes are not distinguishable from zero on development data; multi-day results are dominated by overnight gaps that intraday rebalancing cannot hedge.",
+  "Beyond hourly rebalancing, gains are not distinguishable from zero on development data after multiplicity control (60 -> 30 min: 0 of 48 cells Holm-significant; 30 -> 15 min: none). Multi-day hedged variance is mostly implied-volatility changes (vega term 33-55%) and intraday gamma/theta; overnight segments carry 17-41% (the synthetic model's overnight floor is only partly supported).",
   "Holdout: 78 days, partially exposed for data-quality checks before Phase 5 (protocol section 1)."
  ],
  "authorisation": {
   "authorised": false,
   "reviewer": null,
   "date": null,
-  "instructions": "A reviewer who approves this candidate copies it to reports/hedging_development_final.json, sets authorised = true, reviewer and date, and commits it. Any later change to a material file or the configuration invalidates the authorisation."
+  "instructions": "A reviewer who approves this candidate copies it unchanged to reports/hedging_development_final.json and edits ONLY this block (authorised = true, reviewer = name, date = YYYY-MM-DD) and the status line, then commits it. Any other difference from the candidate, or any later change to a material file, result, configuration or data boundary, is refused by hedging.holdout."
  }
 }

@@ -130,6 +130,25 @@ CHANGES = [
     ("Example-path figure (fig07)", "plotted the index and the option's raw minute closes of one contract",
      "detailed vendor observations must stay local", "yes", "figure shows derived quantities only (hedge "
      "positions, cumulative hedged P&L)"),
+    ("Holdout primary family (corrective review of 96b20af)", "holdout statistics would have run the "
+     "development design: 24 cells (ATM, OTM, ITM) per family", "protocol 7.4 fixes 8 ATM cells", "no holdout result "
+     "exists", "inference.analyse_holdout: 8 primary ATM cells, OTM / ITM secondary families with separate draws; "
+     "development 48-cell families unchanged"),
+    ("Zero-SE studentisation (corrective review)", "T = D / se with se = 0 gave NaN comparisons and p = 1/(B+1) for "
+     "identical strategies", "division by zero", "yes", "explicit degenerate statuses with p = 1; no development "
+     "result changed (all 372 family cells testable, p-values identical)"),
+    ("Replication scoring (corrective review)", "rule stated in prose only", "needs a deterministic, per-cell "
+     "implementation (mixed development signs)", "no holdout result exists", "hedging.replication.score with full "
+     "per-cell evidence"),
+    ("Parquet schema (corrective review)", "pa.Table.from_pylist inferred the schema from the first record",
+     "an incomplete first path would drop later columns", "yes", "explicit schemas; development outputs already "
+     "had the full schema (verified), so no result changed"),
+    ("Freeze verification (corrective review)", "checked material hashes, config hash and IV digest only; material "
+     "list missed 13 imported modules and 3 reference files", "development results, protocol, plan, boundaries, "
+     "reviewer and candidate equality were not verified", "no holdout result exists", "full verification; "
+     "material list = holdout import closure (tested)"),
+    ("Strict JSON (corrective review)", "1,728 Infinity tokens in hedging_development.json", "not strict JSON",
+     "yes", "null + explicit unbounded flags; strict writer for every report"),
     ("Sensitivities added", "trading-time clock declared identical and not run; missing-IV handling only via the "
      "clean sample", "identical only under the frozen rule", "yes", "scenarios delta_updated_trading_clock "
      "and iv_fallback (exploratory) added; primary unchanged"),
@@ -229,14 +248,14 @@ def multiplicity_lines(agg: dict) -> list[str]:
     out = [f"B = {m['reps']:,} replicates, seed {m['seed']}, common date draws within each source, block lengths "
            f"{', '.join(map(str, m['blocks']))} (primary {m['primary_block']}); two-sided alpha = {m['alpha']}. "
            "Columns give counts of cells with the finer frequency significantly lower (-) / higher (+).", "",
-           "| family | role | m | finer lower (point) | percentile CI excl. 0 (- / +) | marginal p < 0.05 | Holm | "
+           "| family | role | m (testable) | finer lower (point) | percentile CI excl. 0 (- / +) | marginal p < 0.05 | Holm | "
            "Romano-Wolf max-T | BH (exploratory) | Holm at block 5 | Holm at block 20 | min p |", "|" + " --- |" * 12]
     for name, fam in m["families"].items():
         b = fam["by_block"][str(m["primary_block"])]["summary"]
         h5 = fam["by_block"]["5"]["summary"]["holm"]
         h20 = fam["by_block"]["20"]["summary"]["holm"]
         pm = lambda d: f"{d['negative']} / {d['positive']}"
-        out.append(f"| {name} | {fam['role']} | {b['m']} | {b['finer_lower_point']} | "
+        out.append(f"| {name} | {fam['role']} | {b['m']} ({b.get('testable', b['m'])}) | {b['finer_lower_point']} | "
                    f"{b['percentile_ci_excludes_zero_negative']} / {b['percentile_ci_excludes_zero_positive']} | "
                    f"{pm(b['marginal_p_lt_alpha'])} | {pm(b['holm'])} | {pm(b['romano_wolf_maxT'])} | "
                    f"{pm(b['bh_fdr_exploratory'])} | {pm(h5)} | {pm(h20)} | {b['min_marginal_p']:.4f} |")
@@ -301,8 +320,10 @@ def break_even_lines(D, headline) -> list[str]:
                     r = c["break_even"][pair][crit]
                     b = by[crit]
                     iv = "; ".join(_iv(x, pair) for x in r["intervals"])
+                    med = "inf" if b.get("median_unbounded") else f(b["median"], 2)
+                    ci = [b["ci95"][0], "inf" if b.get("ci95_upper_unbounded") else b["ci95"][1]]
                     out.append(f"| {src} H{h} {ot} | {pair} | {crit} | {f(r['break_even_bp'], 2)} | {iv} | "
-                               f"{f(b['median'], 2)} {ci_s(b['ci95'])} | {f(b['share_not_better_at_zero'], 3)} / "
+                               f"{med} {ci_s(ci)} | {f(b['share_not_better_at_zero'], 3)} / "
                                f"{f(b['share_better_at_every_cost'], 3)} | {'yes' if b['poorly_identified'] else 'no'} |")
     return out
 
@@ -310,7 +331,7 @@ def break_even_lines(D, headline) -> list[str]:
 def _iv(x, pair) -> str:
     a_name, b_name = pair.split("-")
     to = x["to_bp"]
-    to_s = "inf" if to is None or isinstance(to, str) or not math.isfinite(to) else f"{to:.1f}"
+    to_s = "inf" if x.get("to_unbounded") or to is None or not math.isfinite(to) else f"{to:.1f}"
     who = {"a": a_name, "b": b_name}.get(x["better"], x["better"])
     return f"{x['from_bp']:.1f}-{to_s}: {who}"
 

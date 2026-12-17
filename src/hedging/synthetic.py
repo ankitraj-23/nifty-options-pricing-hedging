@@ -28,6 +28,7 @@ import numpy as np
 from pricing.black_scholes import price as bsm_price
 
 from .engine import (MIN_PER_YEAR, STRATEGIES, bar_end_minutes, expiry_minutes, simulate_entry)
+from .jsonio import write_json
 from .market import EPOCH, SESSION_MINUTES, ContractDay, DayData, IVDay
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -243,7 +244,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=REPO_ROOT / "reports/hedging_synthetic.json")
     args = parser.parse_args(argv)
     res = run_validation(args.paths)
-    args.out.write_text(json.dumps(res, indent=1) + "\n")
+    write_json(args.out, res)
     print(json.dumps(res, indent=1))
     return 0
 

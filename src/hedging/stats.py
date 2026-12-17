@@ -27,6 +27,7 @@ import numpy as np
 import pyarrow.parquet as pq
 
 from . import engine, inference
+from .jsonio import CONVENTIONS, write_json
 from .experiment import OUT, config
 from .guard import HOLDOUT_START, assert_development
 
@@ -162,6 +163,11 @@ def cost_crossings(g_a, a_a, g_b, a_b, criterion: str) -> dict:
     out["crossings_bp"] = [r6(c) for c in out["crossings_bp"]]
     for k in ("A", "B", "C", "f0"):
         out[k] = r6(out[k])
+    # strict JSON: an unbounded interval end is null + flag (jsonio.CONVENTIONS), never Infinity
+    out["intervals"] = [{"from_bp": iv["from_bp"],
+                         "to_bp": iv["to_bp"] if math.isfinite(iv["to_bp"]) else None,
+                         "to_unbounded": not math.isfinite(iv["to_bp"]), "better": iv["better"]}
+                        for iv in out["intervals"]]
     return out
 
 
@@ -225,9 +231,11 @@ def bootstrap_break_even(W, g_a, a_a, g_b, a_b, criterion: str) -> dict:
     fin = be[np.isfinite(be) & (be > 0)]
     pct = lambda q: float(np.percentile(be, q))
     lo, hi = pct(2.5), pct(97.5)
-    return {"reps": int(s0.size), "ci95": [r6(lo) if math.isfinite(lo) else "inf",
-                                           r6(hi) if math.isfinite(hi) else "inf"],
-            "median": r6(pct(50)) if math.isfinite(pct(50)) else "inf",
+    med = pct(50)
+    return {"reps": int(s0.size), "ci95": [r6(lo) if math.isfinite(lo) else None,
+                                           r6(hi) if math.isfinite(hi) else None],
+            "ci95_upper_unbounded": not math.isfinite(hi),
+            "median": r6(med) if math.isfinite(med) else None, "median_unbounded": not math.isfinite(med),
             "share_not_better_at_zero": r6(kinds["not_better_at_zero"] / s0.size),
             "share_better_at_every_cost": r6(kinds["better_at_every_cost"] / s0.size),
             "share_two_crossings": r6(kinds["two_crossings"] / s0.size),
@@ -496,7 +504,7 @@ def run(root: Path = OUT, sources=("rahul", "senthil"), *, allow_holdout: bool =
            "cost_units": "basis points, one way, of the index hedge's traded notional |dh| S on every "
                          "hedge trade (initial hedge, rebalances, final unwind); financed to the exit",
            "option_costs_per_side": OPTION_COSTS, "holdout_start": HOLDOUT_START.isoformat(),
-           "holdout_evaluated": False, "sources": {}}
+           "holdout_evaluated": False, "json_conventions": CONVENTIONS, "sources": {}}
     inf_cells = {}
     for source in sources:
         paths, res = load(source, root, allow_holdout)
@@ -526,7 +534,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=REPORT_JSON)
     a = ap.parse_args(argv)
     res = run(a.root)
-    a.out.write_text(json.dumps(res, indent=1, default=str) + "\n")
+    write_json(a.out, res)
     print(f"wrote {a.out} ({a.out.stat().st_size / 1e6:.1f} MB) in {res['seconds']} s")
     return 0
 

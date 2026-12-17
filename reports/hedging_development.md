@@ -85,6 +85,12 @@ The frozen `reports/phase5_protocol.md` sections 1-5 were followed. Its open ite
 | Holdout command | stats.load refused holdout dates; no run.json; no configuration check | the frozen statistics could not have been computed on the holdout; later changes undetectable | no holdout result exists | stats.run(allow_holdout=True) only from hedging.holdout; manifest hash verification; never executed |
 | Independent reconciliation | loop ledger from the same module, baseline at 0 bp, 35 paths | shared accounting assumptions | yes | discounted-gains identity (separate formula), 3 scenarios x 2 costs, 128 paths: all agree within 1.3e-10 points |
 | Example-path figure (fig07) | plotted the index and the option's raw minute closes of one contract | detailed vendor observations must stay local | yes | figure shows derived quantities only (hedge positions, cumulative hedged P&L) |
+| Holdout primary family (corrective review of 96b20af) | holdout statistics would have run the development design: 24 cells (ATM, OTM, ITM) per family | protocol 7.4 fixes 8 ATM cells | no holdout result exists | inference.analyse_holdout: 8 primary ATM cells, OTM / ITM secondary families with separate draws; development 48-cell families unchanged |
+| Zero-SE studentisation (corrective review) | T = D / se with se = 0 gave NaN comparisons and p = 1/(B+1) for identical strategies | division by zero | yes | explicit degenerate statuses with p = 1; no development result changed (all 372 family cells testable, p-values identical) |
+| Replication scoring (corrective review) | rule stated in prose only | needs a deterministic, per-cell implementation (mixed development signs) | no holdout result exists | hedging.replication.score with full per-cell evidence |
+| Parquet schema (corrective review) | pa.Table.from_pylist inferred the schema from the first record | an incomplete first path would drop later columns | yes | explicit schemas; development outputs already had the full schema (verified), so no result changed |
+| Freeze verification (corrective review) | checked material hashes, config hash and IV digest only; material list missed 13 imported modules and 3 reference files | development results, protocol, plan, boundaries, reviewer and candidate equality were not verified | no holdout result exists | full verification; material list = holdout import closure (tested) |
+| Strict JSON (corrective review) | 1,728 Infinity tokens in hedging_development.json | not strict JSON | yes | null + explicit unbounded flags; strict writer for every report |
 | Sensitivities added | trading-time clock declared identical and not run; missing-IV handling only via the clean sample | identical only under the frozen rule | yes | scenarios delta_updated_trading_clock and iv_fallback (exploratory) added; primary unchanged |
 
 ## 4. Hedging instrument and economic assumptions
@@ -659,16 +665,16 @@ The percentile intervals above are retained. The review adds hypothesis families
 
 B = 10,000 replicates, seed 20261217, common date draws within each source, block lengths 5, 10, 20 (primary 10); two-sided alpha = 0.05. Columns give counts of cells with the finer frequency significantly lower (-) / higher (+).
 
-| family | role | m | finer lower (point) | percentile CI excl. 0 (- / +) | marginal p < 0.05 | Holm | Romano-Wolf max-T | BH (exploratory) | Holm at block 5 | Holm at block 20 | min p |
+| family | role | m (testable) | finer lower (point) | percentile CI excl. 0 (- / +) | marginal p < 0.05 | Holm | Romano-Wolf max-T | BH (exploratory) | Holm at block 5 | Holm at block 20 | min p |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sd_gross:60min-static | primary | 48 | 48 | 47 / 0 | 47 / 0 | 46 / 0 | 46 / 0 | 47 / 0 | 46 / 0 | 47 / 0 | 0.0001 |
-| sd_gross:30min-60min | primary | 48 | 42 | 19 / 0 | 14 / 0 | 0 / 0 | 0 / 0 | 3 / 0 | 0 / 0 | 1 / 0 | 0.0016 |
-| sd_gross:15min-30min | primary | 48 | 20 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0.0747 |
-| rmse_net_5bp:15min-30min | primary | 48 | 0 | 0 / 35 | 0 / 35 | 0 / 26 | 0 / 28 | 0 / 35 | 0 / 28 | 0 / 26 | 0.0001 |
-| rmse_net_10bp:15min-30min | primary | 48 | 0 | 0 / 48 | 0 / 48 | 0 / 48 | 0 / 48 | 0 / 48 | 0 / 48 | 0 / 48 | 0.0001 |
-| sd_gross:60min-daily | secondary | 36 | 36 | 36 / 0 | 36 / 0 | 36 / 0 | 36 / 0 | 36 / 0 | 36 / 0 | 36 / 0 | 0.0001 |
-| rmse_net_5bp:30min-60min | secondary | 48 | 8 | 0 / 21 | 0 / 22 | 0 / 18 | 0 / 18 | 0 / 21 | 0 / 18 | 0 / 18 | 0.0001 |
-| rmse_net_10bp:30min-60min | secondary | 48 | 0 | 0 / 47 | 0 / 47 | 0 / 47 | 0 / 47 | 0 / 47 | 0 / 47 | 0 / 47 | 0.0001 |
+| sd_gross:60min-static | primary | 48 (48) | 48 | 47 / 0 | 47 / 0 | 46 / 0 | 46 / 0 | 47 / 0 | 46 / 0 | 47 / 0 | 0.0001 |
+| sd_gross:30min-60min | primary | 48 (48) | 42 | 19 / 0 | 14 / 0 | 0 / 0 | 0 / 0 | 3 / 0 | 0 / 0 | 1 / 0 | 0.0016 |
+| sd_gross:15min-30min | primary | 48 (48) | 20 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0.0747 |
+| rmse_net_5bp:15min-30min | primary | 48 (48) | 0 | 0 / 35 | 0 / 35 | 0 / 26 | 0 / 28 | 0 / 35 | 0 / 28 | 0 / 26 | 0.0001 |
+| rmse_net_10bp:15min-30min | primary | 48 (48) | 0 | 0 / 48 | 0 / 48 | 0 / 48 | 0 / 48 | 0 / 48 | 0 / 48 | 0 / 48 | 0.0001 |
+| sd_gross:60min-daily | secondary | 36 (36) | 36 | 36 / 0 | 36 / 0 | 36 / 0 | 36 / 0 | 36 / 0 | 36 / 0 | 36 / 0 | 0.0001 |
+| rmse_net_5bp:30min-60min | secondary | 48 (48) | 8 | 0 / 21 | 0 / 22 | 0 / 18 | 0 / 18 | 0 / 21 | 0 / 18 | 0 / 18 | 0.0001 |
+| rmse_net_10bp:30min-60min | secondary | 48 (48) | 0 | 0 / 47 | 0 / 47 | 0 / 47 | 0 / 47 | 0 / 47 | 0 / 47 | 0 / 47 | 0.0001 |
 
 ATM cells of the 60-vs-30, 30-vs-15 (gross SD) and 15-vs-30 (net RMSE at 5 bp) families (block 10):
 
@@ -680,14 +686,14 @@ ATM cells of the 60-vs-30, 30-vs-15 (gross SD) and 15-vs-30 (net RMSE at 5 bp) f
 | sd_gross:30min-60min | rahul | 2 | PE | 817 | 297 | -0.14 | -0.5% | [-1.20, 1.04] | 0.8132 | 1.0000 | 0.9989 |
 | sd_gross:30min-60min | rahul | 3 | CE | 801 | 295 | -0.07 | -0.2% | [-1.04, 1.06] | 0.9029 | 1.0000 | 0.9989 |
 | sd_gross:30min-60min | rahul | 3 | PE | 805 | 295 | -0.07 | -0.2% | [-0.99, 0.88] | 0.8868 | 1.0000 | 0.9989 |
-| sd_gross:30min-60min | rahul | 5 | CE | 753 | 290 | -0.67 | -1.5% | [-1.71, 0.74] | 0.2822 | 1.0000 | 0.8942 |
+| sd_gross:30min-60min | rahul | 5 | CE | 753 | 290 | -0.67 | -1.5% | [-1.71, 0.75] | 0.2822 | 1.0000 | 0.8942 |
 | sd_gross:30min-60min | rahul | 5 | PE | 750 | 290 | -0.57 | -1.4% | [-1.49, 0.62] | 0.2893 | 1.0000 | 0.8942 |
 | sd_gross:30min-60min | senthil | 1 | CE | 655 | 245 | -1.85 | -7.3% | [-3.48, -0.73] | 0.0143 | 0.6291 | 0.1974 |
 | sd_gross:30min-60min | senthil | 1 | PE | 626 | 245 | -2.01 | -7.3% | [-3.77, -0.62] | 0.0139 | 0.6254 | 0.2382 |
 | sd_gross:30min-60min | senthil | 2 | CE | 635 | 240 | -2.15 | -6.2% | [-5.05, -0.22] | 0.0764 | 1.0000 | 0.6620 |
 | sd_gross:30min-60min | senthil | 2 | PE | 612 | 241 | -2.20 | -5.7% | [-5.32, -0.18] | 0.0843 | 1.0000 | 0.6702 |
 | sd_gross:30min-60min | senthil | 3 | CE | 628 | 242 | -3.03 | -7.6% | [-7.18, -0.18] | 0.0828 | 1.0000 | 0.6807 |
-| sd_gross:30min-60min | senthil | 3 | PE | 609 | 243 | -3.05 | -7.2% | [-7.21, -0.20] | 0.0820 | 1.0000 | 0.6706 |
+| sd_gross:30min-60min | senthil | 3 | PE | 609 | 243 | -3.05 | -7.1% | [-7.21, -0.20] | 0.0820 | 1.0000 | 0.6706 |
 | sd_gross:30min-60min | senthil | 5 | CE | 629 | 242 | -3.24 | -7.0% | [-7.11, -0.26] | 0.0625 | 1.0000 | 0.5658 |
 | sd_gross:30min-60min | senthil | 5 | PE | 607 | 241 | -3.59 | -7.6% | [-7.60, -0.45] | 0.0481 | 1.0000 | 0.4897 |
 | sd_gross:15min-30min | rahul | 1 | CE | 873 | 307 | -0.12 | -0.5% | [-0.81, 0.61] | 0.7423 | 1.0000 | 0.9999 |
@@ -704,7 +710,7 @@ ATM cells of the 60-vs-30, 30-vs-15 (gross SD) and 15-vs-30 (net RMSE at 5 bp) f
 | sd_gross:15min-30min | senthil | 2 | PE | 612 | 241 | +0.61 | +1.7% | [-1.90, 2.98] | 0.6582 | 1.0000 | 0.9999 |
 | sd_gross:15min-30min | senthil | 3 | CE | 628 | 242 | -0.37 | -1.0% | [-2.91, 2.38] | 0.7868 | 1.0000 | 1.0000 |
 | sd_gross:15min-30min | senthil | 3 | PE | 609 | 243 | +0.87 | +2.2% | [-2.54, 4.41] | 0.6576 | 1.0000 | 0.9999 |
-| sd_gross:15min-30min | senthil | 5 | CE | 629 | 242 | -0.60 | -1.4% | [-2.87, 2.00] | 0.6353 | 1.0000 | 0.9999 |
+| sd_gross:15min-30min | senthil | 5 | CE | 629 | 242 | -0.60 | -1.4% | [-2.87, 1.99] | 0.6353 | 1.0000 | 0.9999 |
 | sd_gross:15min-30min | senthil | 5 | PE | 607 | 241 | -0.60 | -1.4% | [-3.03, 1.89] | 0.6382 | 1.0000 | 0.9999 |
 | rmse_net_5bp:15min-30min | rahul | 1 | CE | 873 | 307 | +1.14 | +3.9% | [0.57, 1.62] | 0.0002 | 0.0060 | 0.0026 |
 | rmse_net_5bp:15min-30min | rahul | 1 | PE | 873 | 307 | +1.07 | +3.8% | [0.45, 1.53] | 0.0003 | 0.0087 | 0.0045 |
@@ -1066,13 +1072,14 @@ Unit tests (`tests/test_hedging_*.py`) cover the 20 required cases: constant / r
   * A development finding is called replicated if the point estimate has the development sign in at least 6 of the 8 primary cells and at least 4 of the 8 are Holm-significant in that direction; contradicted if at least 4 are Holm-significant in the opposite direction; otherwise inconclusive.
   * No single 'winning' frequency or cost rate is selected; results are reported for every cost scenario. The holdout has 78 trading days (about 8 independent 10-day blocks): low power is expected and stated.
   * The holdout is evaluated once; no method, parameter, filter or exclusion is changed after any holdout statistic is seen; any deviation is reported with the fact that holdout results were seen.
-* Procedure: (1) an independent reviewer checks this report and the candidate manifest; (2) the reviewer copies the approved candidate to `reports/hedging_development_final.json` with `authorised: true`, name and date, and commits it; (3) `PYTHONPATH=src python -m hedging.holdout --confirm-single-holdout-evaluation` verifies all hashes, runs the frozen engine once on the holdout dates and writes `data/derived/hedging_holdout/rahul` and `reports/hedging_holdout.json`; (4) the holdout report states the results under the criteria above, without changing any method.
+* Implementation (corrective review of 96b20af): `inference.analyse_holdout` tests exactly the 8 planned ATM cells per primary family (date draws from the primary cells only; Holm primary, Romano-Wolf sensitivity); OTM and ITM are separate secondary families; a planned cell with < 30 paths or too few dates is non-testable (p = 1, kept in m = 8); `replication.score` classifies each family against the matching Rahul development cell (unrounded) with p_holm < 0.05 strictly and a fixed denominator of 8; `holdout.run_pipeline` writes explicit-schema Parquet and a strict-JSON report and checks a required-output list (exercised end to end on a synthetic market in temporary directories).
+* Procedure: (1) an independent reviewer checks this report and the candidate manifest; (2) the reviewer copies the approved candidate unchanged to `reports/hedging_development_final.json`, edits only the authorisation block (`authorised: true`, name, date) and status, and commits it; (3) `PYTHONPATH=src python -m hedging.holdout --confirm-single-holdout-evaluation` verifies all hashes, runs the frozen engine once on the holdout dates and writes `data/derived/hedging_holdout/rahul` and `reports/hedging_holdout.json`; (4) the holdout report states the results under the criteria above, without changing any method.
 
 ## 23. Runtime and storage
 
 * Experiment: Rahul 76.6 s wall (293.6 s worker time, 4 workers, peak worker RSS 377 MB); Senthil 64.8 s (249.4 s, peak 725 MB).
 * Local outputs (git-ignored, `data/derived/hedging/`): Rahul 44,496 path rows / 889,752 result rows (22.2 MB); Senthil 35,856 / 697,314 (17.6 MB).
-* Statistics 60.9 s; IV inputs: config digest 25ddfcd745ff1d52 (checked).
+* Statistics 123.5 s; IV inputs: config digest 25ddfcd745ff1d52 (checked).
 
 ## 24. Limitations
 

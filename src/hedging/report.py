@@ -671,9 +671,16 @@ def holdout_plan_lines() -> list[str]:
             "* Primary comparisons: " + "; ".join(P["primary_comparisons"]) + ".",
             "* Secondary: " + "; ".join(P["secondary"]) + ".", f"* Statistics: {P['statistics']}.",
             "* Interpretation:"] + [f"  * {x}" for x in P["interpretation"]] + [
+            "* Implementation (corrective review of 96b20af): `inference.analyse_holdout` tests exactly the 8 planned "
+            "ATM cells per primary family (date draws from the primary cells only; Holm primary, Romano-Wolf "
+            "sensitivity); OTM and ITM are separate secondary families; a planned cell with < 30 paths or too few "
+            "dates is non-testable (p = 1, kept in m = 8); `replication.score` classifies each family against the "
+            "matching Rahul development cell (unrounded) with p_holm < 0.05 strictly and a fixed denominator of 8; "
+            "`holdout.run_pipeline` writes explicit-schema Parquet and a strict-JSON report and checks a "
+            "required-output list (exercised end to end on a synthetic market in temporary directories).",
             "* Procedure: (1) an independent reviewer checks this report and the candidate manifest; (2) the reviewer "
-            "copies the approved candidate to `reports/hedging_development_final.json` with `authorised: true`, "
-            "name and date, and commits it; (3) `PYTHONPATH=src python -m hedging.holdout "
+            "copies the approved candidate unchanged to `reports/hedging_development_final.json`, edits only the "
+            "authorisation block (`authorised: true`, name, date) and status, and commits it; (3) `PYTHONPATH=src python -m hedging.holdout "
             "--confirm-single-holdout-evaluation` verifies all hashes, runs the frozen engine once on the holdout "
             "dates and writes `data/derived/hedging_holdout/rahul` and `reports/hedging_holdout.json`; (4) the "
             "holdout report states the results under the criteria above, without changing any method.", ""]

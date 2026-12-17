@@ -23,6 +23,7 @@ from typing import Any
 import numpy as np
 
 from . import engine, stats
+from .jsonio import write_json
 from .experiment import OUT
 from .market import official_calendar, official_trading_days
 
@@ -412,7 +413,7 @@ def run() -> dict:
 def merge(section: str, payload) -> None:
     data = json.loads(REVIEW_JSON.read_text()) if REVIEW_JSON.exists() else {}
     data[section] = payload
-    REVIEW_JSON.write_text(json.dumps(data, indent=1, default=str) + "\n")
+    write_json(REVIEW_JSON, data)
 
 
 def main() -> int:

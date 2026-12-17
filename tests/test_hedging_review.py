@@ -236,21 +236,23 @@ def test_freeze_manifest_verifies_and_detects_changes(monkeypatch):
 
 
 def test_holdout_requires_authorised_matching_manifest(tmp_path, monkeypatch):
-    marker = tmp_path / "final.json"
-    monkeypatch.setattr(holdout, "FINAL_MARKER", marker)
-    monkeypatch.setattr(holdout, "HOLDOUT_OUT", tmp_path / "none")
-    monkeypatch.setattr(holdout, "HOLDOUT_JSON", tmp_path / "none.json")
+    marker, cand = tmp_path / "final.json", tmp_path / "candidate.json"
+    for name, path in (("FINAL_MARKER", marker), ("CANDIDATE", cand), ("HOLDOUT_OUT", tmp_path / "none"),
+                       ("HOLDOUT_JSON", tmp_path / "none.json")):
+        monkeypatch.setattr(holdout, name, path)
     m = freeze.build()
+    cand.write_text(json.dumps(m))
     marker.write_text(json.dumps(m))
-    assert any("authorisation" in p for p in holdout.preconditions(True))
-    m["authorisation"]["authorised"] = True
+    assert any("authorised" in p for p in holdout.preconditions(True))
+    m["authorisation"].update(authorised=True, reviewer="Independent Reviewer", date=m["created_utc"][:10])
     m["material_hashes"]["src/hedging/stats.py"] = "f" * 64
     marker.write_text(json.dumps(m))
     assert any("stats.py" in p for p in holdout.preconditions(True))
     m["material_hashes"] = freeze.material_hashes()
     marker.write_text(json.dumps(m))
-    if holdout.DEV_JSON.exists():
-        assert holdout.preconditions(True) == []                # would run: main() is never called here
+    # only local-data availability may remain (environment dependent); never authorisation / candidate
+    rest = holdout.preconditions(True)                          # main() is never called here
+    assert all("local" in p or "missing" in p for p in rest), rest
     assert holdout.preconditions(False)
 
 
@@ -262,10 +264,9 @@ def _calls_with_allow_holdout_true(src: str) -> int:
 
 
 def test_no_review_module_enables_holdout_and_stats_needs_explicit_flag():
+    from hedging import jsonio, replication
     for mod in (review, audit, decompose, inference, freeze, reconcile, inspect_path, report, report_review,
-                experiment, stats, engine, market):
+                experiment, stats, engine, market, replication, jsonio):
         assert _calls_with_allow_holdout_true(inspect.getsource(mod)) == 0, mod.__name__
-    assert _calls_with_allow_holdout_true(inspect.getsource(holdout)) == 2      # Market(...) and stats.run(...)
+    assert _calls_with_allow_holdout_true(inspect.getsource(holdout)) == 2   # Market(...), run_pipeline(...)
     assert inspect.signature(stats.load).parameters["allow_holdout"].default is False
-    assert not holdout.HOLDOUT_JSON.exists() and not holdout.HOLDOUT_OUT.exists()
-    assert not holdout.FINAL_MARKER.exists()                    # reviewer authorisation not created

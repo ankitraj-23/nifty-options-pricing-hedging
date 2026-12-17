@@ -49,6 +49,44 @@ RESULT_FIELDS = ("gross", "net", "discount", "option", "hedge", "carry", "financ
                  *(f"missed_{r}" for r in engine.MISS_REASONS))
 
 
+# Explicit, deterministic Parquet schemas (review fix: pa.Table.from_pylist infers the schema from
+# the FIRST record, so a run whose first path is incomplete would silently drop later columns).
+_D, _I, _F, _S, _B = pa.date32(), pa.int64(), pa.float64(), pa.string(), pa.bool_()
+PATH_SCHEMA = pa.schema([
+    ("source", _S), ("entry_date", _D), ("rank", _I), ("option_type", _S), ("moneyness", _S), ("strike", _F),
+    ("contract_expiry", _I), ("pit_expiry", _I), ("dte_days", _I), ("entry_bar_decision", _I),
+    ("spot_entry_decision", _F), ("log_moneyness_entry", _F), ("entry_exec_bar", _I), ("S0", _F), ("P0", _F),
+    ("T_entry_years", _F), ("entry_iv_source", _S), ("entry_iv_age", _I), ("entry_delta", _F), ("horizon", _I),
+    ("exit_rule", _S), ("planned_exit_date", _D), ("n_days", _I), ("truncated_by_expiry", _B),
+    ("abs_log_move_planned", _F), ("e2_triggered", _B), ("outcome", _S), ("reason", _S), ("exit_date", _D),
+    ("exit_exec_bar", _I), ("S1", _F), ("P1", _F), ("early_exit", _B), ("n_missed_15", _I), ("clean", _B),
+    ("entry_id", _S), ("lagged_rv", _F), ("regime", _S)])
+RESULT_KEYS = ("entry_id", "horizon", "exit_rule", "strategy", "scenario")
+RESULT_INT = {"n_trades", "scheduled", "missed", *(f"missed_{r}" for r in engine.MISS_REASONS)}
+RESULT_SCHEMA = pa.schema([("entry_id", _S), ("horizon", _I), ("exit_rule", _S), ("strategy", _S), ("scenario", _S)]
+                          + [(f, _I if f in RESULT_INT else _F) for f in RESULT_FIELDS])
+
+
+def to_table(records: list[dict], schema: pa.Schema) -> pa.Table:
+    """Records -> table with an explicit schema: every schema field is present (missing -> null),
+    an unknown key raises (no silent loss), types are fixed regardless of record order."""
+    names = set(schema.names)
+    for r in records:
+        extra = set(r) - names
+        if extra:
+            raise ValueError(f"record has fields outside the schema: {sorted(extra)}")
+    cols = {f.name: [r.get(f.name) for r in records] for f in schema}
+    return pa.Table.from_pydict(cols, schema=schema)
+
+
+def write_outputs(target: Path, paths: list[dict], results: list[dict]) -> tuple[pa.Table, pa.Table]:
+    target.mkdir(parents=True, exist_ok=True)
+    pt, rt = to_table(paths, PATH_SCHEMA), to_table(results, RESULT_SCHEMA)
+    pq.write_table(pt, target / "paths.parquet", compression="zstd")
+    pq.write_table(rt, target / "results.parquet", compression="zstd")
+    return pt, rt
+
+
 def config() -> dict:
     return {"protocol": PROTOCOL_VERSION, "holdout_start": HOLDOUT_START.isoformat(),
             "exec_window_min": engine.EXEC_WINDOW, "iv_max_age_min": engine.IV_MAX_AGE,
@@ -161,13 +199,9 @@ def run_source(source: str, out_root: Path, *, workers: int = 4, days: int | Non
         p["lagged_rv"] = reg.get("lagged_rv", float("nan"))
         p["regime"] = reg.get("regime")
     target = out_root / source
-    target.mkdir(parents=True, exist_ok=True)
-    pt = pa.Table.from_pylist(paths)
-    rt = pa.Table.from_pylist(results)
-    exit_dates = [d for d in pt.column("exit_date").to_pylist() if d is not None] if "exit_date" in pt.column_names else []
-    assert_development([d for d in pt.column("entry_date").to_pylist()] + exit_dates)
-    pq.write_table(pt, target / "paths.parquet", compression="zstd")
-    pq.write_table(rt, target / "results.parquet", compression="zstd")
+    exit_dates = [p["exit_date"] for p in paths if p.get("exit_date") is not None]
+    assert_development([p["entry_date"] for p in paths] + exit_dates)
+    pt, rt = write_outputs(target, paths, results)
     run = {"source": source, "config": config(), "iv_config_digest": digest, "entry_days": len(idx),
            "first_entry_day": trading[idx[0]].isoformat(), "last_entry_day": trading[idx[-1]].isoformat(),
            "path_rows": pt.num_rows, "result_rows": rt.num_rows, "simulation_seconds": round(sim_s, 1),

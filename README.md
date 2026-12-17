@@ -236,7 +236,10 @@ in **0** of 48 (19 unadjusted intervals excluded zero; the Phase 5A "20 of 48" d
 gap). Multi-day hedged risk is mostly IV changes and intraday gamma/theta (overnight segments
 17-41% of variance). Rahul multi-day paths are a survivor subsample (5-day ATM call completion
 84%); broken paths' P&L is unidentified. No holdout hedging result exists; the pre-specified
-holdout procedure is in `reports/phase5_protocol.md` §7.4.
+holdout procedure is in `reports/phase5_protocol.md` §7.4; a corrective review of the holdout
+machinery (8-cell primary families, degenerate-inference handling, replication scoring, explicit
+Parquet schemas, strict JSON, full freeze verification) is recorded in §7.5 and left every
+development result unchanged.
 
 ## Expiry calendar (Phase 2a)
 

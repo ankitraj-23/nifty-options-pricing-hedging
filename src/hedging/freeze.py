@@ -22,25 +22,43 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import engine, inference, stats
-from .experiment import IV_DIGEST, OUT, PROTOCOL_VERSION, RV_LOOKBACK_DAYS, RV_STEP_MIN, config
+from datetime import date
+
+from . import engine, inference, replication, stats
+from .experiment import (IV_DIGEST, OUT, PATH_SCHEMA, PROTOCOL_VERSION, RESULT_SCHEMA, RV_LOOKBACK_DAYS,
+                         RV_STEP_MIN, config)
+from .jsonio import loads_strict, write_json
 from .guard import HOLDOUT_START
 from .market import MAX_RANK_LOADED, official_trading_days
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CANDIDATE = REPO_ROOT / "reports/hedging_development_freeze_candidate.json"
-MANIFEST_VERSION = "hedging-freeze-v1"
-#: files whose content defines the holdout computation (code, protocol, reference inputs)
+MANIFEST_VERSION = "hedging-freeze-v2"
+#: files whose content defines the holdout computation: the full import closure of
+#: ``hedging.holdout`` (checked by a test in a fresh interpreter), the protocol and every reference
+#: input those modules read.
 MATERIAL = (
     "src/hedging/__init__.py", "src/hedging/guard.py", "src/hedging/market.py", "src/hedging/engine.py",
     "src/hedging/ledger.py", "src/hedging/experiment.py", "src/hedging/stats.py", "src/hedging/inference.py",
+    "src/hedging/replication.py", "src/hedging/review.py", "src/hedging/jsonio.py",
     "src/hedging/holdout.py", "src/hedging/freeze.py",
-    "src/data/hedging_feasibility.py", "src/data/quality.py", "src/data/canonical_store.py",
-    "src/data/dataset_profile.py", "src/iv/rates.py", "src/iv/build.py", "src/iv/review.py",
+    "src/data/__init__.py", "src/data/hedging_feasibility.py", "src/data/quality.py", "src/data/canonical_store.py",
+    "src/data/dataset_profile.py", "src/data/errors.py", "src/data/expiry_calendar.py", "src/data/schema.py",
+    "src/data/timeutils.py",
+    "src/iv/__init__.py", "src/iv/rates.py", "src/iv/build.py", "src/iv/review.py", "src/iv/analysis.py",
+    "src/iv/delta.py", "src/iv/forwards.py", "src/iv/solver.py",
+    "src/pricing/__init__.py", "src/pricing/black_scholes.py", "src/pricing/conventions.py", "src/pricing/greeks.py",
     "reports/phase5_protocol.md",
-    "data/reference/rbi_tbill_auctions.csv", "data/reference/nse_fo_trading_holidays.csv",
-    "data/reference/nse_udiff_provenance.csv",
+    "data/reference/rbi_tbill_auctions.csv", "data/reference/bis_policy_rate_in.csv",
+    "data/reference/nse_fo_trading_holidays.csv", "data/reference/nse_udiff_provenance.csv",
+    "data/reference/nifty_expiries.csv", "data/reference/nifty_expiry_coverage.csv",
+    "data/reference/nse_expiry_listings.csv",
 )
+#: local (git-ignored) data manifests the holdout run depends on; required when ``require_local``
+LOCAL_DATA_MANIFESTS = ("data/processed/rahul/_manifest.json", "data/derived/iv/rahul/_manifest.json",
+                        "data/processed/senthil/_manifest.json", "data/derived/iv/senthil/_manifest.json")
+#: fields an authorised final manifest may differ in from the reviewed candidate
+PERMITTED_FINAL_CHANGES = ("authorisation", "status")
 DEV_RESULTS = ("reports/hedging_development.json", "reports/hedging_review.json",
                "reports/hedging_reconciliation.json", "reports/hedging_synthetic.json")
 
@@ -64,7 +82,15 @@ def frozen_config() -> dict:
             "multiplicity": {"reps": inference.B, "blocks": list(inference.BLOCKS),
                              "primary_block": inference.PRIMARY_BLOCK, "seed": inference.SEED,
                              "alpha": inference.ALPHA, "families": [list(f) for f in inference.FAMILIES]},
-            "iv_config_digest": IV_DIGEST}
+            "iv_config_digest": IV_DIGEST,
+            "holdout_inference": {"source": inference.HOLDOUT_SOURCE,
+                                  "primary_families": list(inference.HOLDOUT_PRIMARY_FAMILIES),
+                                  "planned_cells": [list(c) for c in inference.HOLDOUT_CELLS],
+                                  "min_paths": inference.MIN_PATHS, "min_valid_share": inference.MIN_VALID_SHARE,
+                                  "se_tol": inference.SE_TOL, "seed_offsets": inference.HOLDOUT_SEED_OFFSET},
+            "replication": {"min_agree": replication.MIN_AGREE, "min_significant": replication.MIN_SIGNIFICANT,
+                            "planned_cells": replication.PLANNED_CELLS, "alpha": inference.ALPHA},
+            "parquet_schemas": {"paths": str(PATH_SCHEMA), "results": str(RESULT_SCHEMA)}}
 
 
 def config_hash(cfg: dict | None = None) -> str:
@@ -72,8 +98,13 @@ def config_hash(cfg: dict | None = None) -> str:
     return hashlib.sha256(blob).hexdigest()
 
 
-def material_hashes() -> dict[str, str]:
-    return {f: sha256(REPO_ROOT / f) for f in MATERIAL}
+def _canon(obj):
+    """JSON-normalised form (tuples -> lists, dates -> str) for comparisons with a loaded manifest."""
+    return json.loads(json.dumps(obj, default=str))
+
+
+def material_hashes(root: Path = REPO_ROOT) -> dict[str, str]:
+    return {f: sha256(root / f) for f in MATERIAL if (root / f).exists()}
 
 
 HOLDOUT_PLAN = {
@@ -122,39 +153,64 @@ LIMITATIONS = [
     "Cells are strongly dependent (CE and PE at one strike are near replicas once hedged; horizons overlap); "
     "48 cells are not 48 independent tests.",
     "Senthil 2024 and Rahul 2025-26 differ in period and vendor; source and period effects are confounded.",
-    "Intraday hedging benefits beyond 30 minutes are not distinguishable from zero on development data; "
-    "multi-day results are dominated by overnight gaps that intraday rebalancing cannot hedge.",
+    "Beyond hourly rebalancing, gains are not distinguishable from zero on development data after multiplicity "
+    "control (60 -> 30 min: 0 of 48 cells Holm-significant; 30 -> 15 min: none). Multi-day hedged variance is "
+    "mostly implied-volatility changes (vega term 33-55%) and intraday gamma/theta; overnight segments carry "
+    "17-41% (the synthetic model's overnight floor is only partly supported).",
     "Holdout: 78 days, partially exposed for data-quality checks before Phase 5 (protocol section 1).",
 ]
 
 
-def build() -> dict:
+LOCAL_TAG = " (local, git-ignored)"
+
+
+def data_boundaries(root: Path = REPO_ROOT) -> dict:
     dev_days = {s: official_trading_days(s) for s in ("rahul", "senthil")}
     hold_days = official_trading_days("rahul", period="holdout")          # calendar dates only
-    cfg = frozen_config()
-    res_hashes = {f: sha256(REPO_ROOT / f) for f in DEV_RESULTS if (REPO_ROOT / f).exists()}
+    return {"holdout_start": HOLDOUT_START.isoformat(),
+            "development": {s: {"first": d[0].isoformat(), "last": d[-1].isoformat(), "official_days": len(d)}
+                            for s, d in dev_days.items()},
+            "holdout": {"source": "rahul", "first": hold_days[0].isoformat(), "last": hold_days[-1].isoformat(),
+                        "official_days": len(hold_days)},
+            "max_development_exit_date": _max_exit(root)}
+
+
+def replication_reference(root: Path = REPO_ROOT) -> dict:
+    """Unrounded Rahul ATM development differences used to score holdout replication."""
+    dev = loads_strict((root / "reports/hedging_development.json").read_text())
+    return {fam: [{"horizon": h, "option_type": ot, "development_diff": d}
+                  for (h, ot), d in replication.development_reference(dev, fam).items()]
+            for fam in inference.HOLDOUT_PRIMARY_FAMILIES}
+
+
+def result_hashes(root: Path = REPO_ROOT) -> dict:
+    out = {f: sha256(root / f) for f in DEV_RESULTS if (root / f).exists()}
     for s in ("rahul", "senthil"):
         for f in ("paths.parquet", "results.parquet", "run.json"):
-            p = OUT / s / f
+            p = root / "data/derived/hedging" / s / f
             if p.exists():
-                res_hashes[f"data/derived/hedging/{s}/{f} (local, git-ignored)"] = sha256(p)
-    return {
+                out[f"data/derived/hedging/{s}/{f}{LOCAL_TAG}"] = sha256(p)
+    for f in LOCAL_DATA_MANIFESTS:
+        if (root / f).exists():
+            out[f + LOCAL_TAG] = sha256(root / f)
+    return out
+
+
+def build() -> dict:
+    """The candidate manifest in its JSON-canonical form (identical to the manifest read back from disk)."""
+    cfg = frozen_config()
+    return _canon({
         "manifest_version": MANIFEST_VERSION,
         "status": "CANDIDATE for independent review - NOT an authorisation to evaluate the holdout",
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "protocol_version": PROTOCOL_VERSION,
         "protocol_sha256": sha256(REPO_ROOT / "reports/phase5_protocol.md"),
+        "material_list": list(MATERIAL),
         "material_hashes": material_hashes(),
         "config": cfg,
         "config_hash": config_hash(cfg),
         "iv_config_digest": IV_DIGEST,
-        "data_boundaries": {
-            "holdout_start": HOLDOUT_START.isoformat(),
-            "development": {s: {"first": d[0].isoformat(), "last": d[-1].isoformat(), "official_days": len(d)}
-                            for s, d in dev_days.items()},
-            "holdout": {"source": "rahul", "first": hold_days[0].isoformat(), "last": hold_days[-1].isoformat(),
-                        "official_days": len(hold_days)},
-            "max_development_exit_date": _max_exit()},
+        "data_boundaries": data_boundaries(),
         "selection_rules": {
             "entry": "first in-session 15-minute grid point (09:15 bar; decision at its end); expiry ranks 1-3 "
                      "by point-in-time expiry among contracts observed at that bar; ATM = strike nearest the "
@@ -176,40 +232,114 @@ def build() -> dict:
         "statistical_methodology": HOLDOUT_PLAN["statistics"],
         "random_seeds": {"bootstrap": stats.SEED, "multiplicity": inference.SEED, "reconciliation": 20261217,
                          "synthetic": 20261217},
-        "development_result_hashes": res_hashes,
+        "development_result_hashes": result_hashes(),
+        "replication_reference": replication_reference(),
         "holdout_plan": HOLDOUT_PLAN,
         "outstanding_limitations": LIMITATIONS,
         "authorisation": {"authorised": False, "reviewer": None, "date": None,
-                          "instructions": "A reviewer who approves this candidate copies it to "
-                                          "reports/hedging_development_final.json, sets authorised = true, "
-                                          "reviewer and date, and commits it. Any later change to a material "
-                                          "file or the configuration invalidates the authorisation."},
-    }
+                          "instructions": "A reviewer who approves this candidate copies it unchanged to "
+                                          "reports/hedging_development_final.json and edits ONLY this block "
+                                          "(authorised = true, reviewer = name, date = YYYY-MM-DD) and the "
+                                          "status line, then commits it. Any other difference from the "
+                                          "candidate, or any later change to a material file, result, "
+                                          "configuration or data boundary, is refused by hedging.holdout."},
+    })
 
 
-def _max_exit() -> str | None:
-    p = REPO_ROOT / "reports/hedging_development.json"
+def _max_exit(root: Path = REPO_ROOT) -> str | None:
+    p = root / "reports/hedging_development.json"
     if not p.exists():
         return None
-    d = json.loads(p.read_text())
+    d = loads_strict(p.read_text())
     return max(v.get("max_exit_date", "") for v in d.get("sources", {}).values()) or None
 
 
-def verify(manifest: dict) -> list[str]:
-    """Differences between a manifest and the current repository (empty list = unchanged)."""
+def verify(manifest: dict, *, root: Path = REPO_ROOT, candidate: dict | None = None,
+           require_authorisation: bool = False, require_local: bool = False, today: date | None = None) -> list[str]:
+    """Every difference between a manifest and the repository at ``root`` (empty list = verified).
+
+    Checks: manifest version; the material file list and every material hash; the protocol hash;
+    the recorded configuration against the code's frozen configuration and against its own hash;
+    the holdout plan and statistical rules; the data boundaries; the IV digest (and the local IV
+    manifest's digest when ``require_local``); every committed development result hash, every local
+    result hash whose file exists (local data manifests are required when ``require_local``); the
+    replication reference against the development results.  With ``candidate``: the manifest must
+    equal the reviewed candidate except :data:`PERMITTED_FINAL_CHANGES`.  With
+    ``require_authorisation``: ``authorised`` is true, a reviewer name is given and the date is a
+    valid ISO date between the candidate's creation date and today.
+    """
     problems = []
     if manifest.get("manifest_version") != MANIFEST_VERSION:
         problems.append(f"manifest version {manifest.get('manifest_version')} != {MANIFEST_VERSION}")
-    current = material_hashes()
-    for f, h in (manifest.get("material_hashes") or {}).items():
-        if current.get(f) != h:
+    if list(manifest.get("material_list") or []) != list(MATERIAL):
+        problems.append("material file list differs from the code's MATERIAL list")
+    recorded = manifest.get("material_hashes") or {}
+    for f in MATERIAL:
+        if not (root / f).exists():
+            problems.append(f"material file missing: {f}")
+        elif recorded.get(f) != sha256(root / f):
             problems.append(f"material file changed since the freeze: {f}")
-    for f in set(current) - set(manifest.get("material_hashes") or {}):
-        problems.append(f"material file not covered by the manifest: {f}")
-    if manifest.get("config_hash") != config_hash():
+    for f in set(recorded) - set(MATERIAL):
+        problems.append(f"manifest hashes a file outside MATERIAL: {f}")
+    proto = root / "reports/phase5_protocol.md"
+    if not proto.exists() or manifest.get("protocol_sha256") != sha256(proto):
+        problems.append("protocol hash differs")
+    cfg = manifest.get("config")
+    if cfg != _canon(frozen_config()):
+        problems.append("recorded configuration differs from the code's frozen configuration")
+    if manifest.get("config_hash") != config_hash(cfg or {}) or manifest.get("config_hash") != config_hash():
         problems.append("frozen configuration changed since the freeze (config_hash)")
+    if manifest.get("holdout_plan") != _canon(HOLDOUT_PLAN):
+        problems.append("holdout plan differs from the code")
+    if manifest.get("statistical_methodology") != HOLDOUT_PLAN["statistics"]:
+        problems.append("statistical rules differ from the holdout plan")
+    if manifest.get("data_boundaries") != _canon(data_boundaries(root)):
+        problems.append("data boundaries differ")
     if manifest.get("iv_config_digest") != IV_DIGEST:
         problems.append("IV configuration digest differs")
+    hashes = manifest.get("development_result_hashes") or {}
+    for f in DEV_RESULTS:
+        if f not in hashes:
+            problems.append(f"development result not recorded: {f}")
+    for key, h in hashes.items():
+        local = key.endswith(LOCAL_TAG)
+        rel = key[:-len(LOCAL_TAG)] if local else key
+        path = root / rel
+        if not path.exists():
+            if not local or (require_local and rel in LOCAL_DATA_MANIFESTS):
+                problems.append(f"development result / input missing: {rel}")
+        elif sha256(path) != h:
+            problems.append(f"development result / input changed: {rel}")
+    if require_local:
+        for f in LOCAL_DATA_MANIFESTS:
+            if f + LOCAL_TAG not in hashes:
+                problems.append(f"local data manifest not recorded: {f}")
+        ivm = root / "data/derived/iv/rahul/_manifest.json"
+        if not ivm.exists() or json.loads(ivm.read_text()).get("config_digest") != IV_DIGEST:
+            problems.append("local IV partitions do not carry the frozen digest")
+    try:
+        if manifest.get("replication_reference") != _canon(replication_reference(root)):
+            problems.append("replication reference differs from the development results")
+    except (OSError, KeyError, ValueError) as exc:
+        problems.append(f"replication reference cannot be recomputed: {exc}")
+    if candidate is not None:
+        keys = (set(candidate) | set(manifest)) - set(PERMITTED_FINAL_CHANGES)
+        for k in sorted(keys):
+            if candidate.get(k) != manifest.get(k):
+                problems.append(f"final manifest differs from the reviewed candidate in '{k}'")
+    if require_authorisation:
+        auth = manifest.get("authorisation") or {}
+        if auth.get("authorised") is not True:
+            problems.append("no reviewer authorisation (authorised != true)")
+        if not isinstance(auth.get("reviewer"), str) or not auth["reviewer"].strip():
+            problems.append("reviewer identity missing")
+        try:
+            d = date.fromisoformat(str(auth.get("date")))
+            created = date.fromisoformat(str(manifest.get("created_utc", ""))[:10])
+            if not created <= d <= (today or date.today()):
+                problems.append("authorisation date outside [candidate creation, today]")
+        except ValueError:
+            problems.append("authorisation date missing or not an ISO date (YYYY-MM-DD)")
     return problems
 
 
@@ -218,7 +348,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=CANDIDATE)
     a = ap.parse_args(argv)
     m = build()
-    a.out.write_text(json.dumps(m, indent=1, default=str) + "\n")
+    write_json(a.out, m)
     print(f"wrote {a.out}: config_hash {m['config_hash'][:16]}, {len(m['material_hashes'])} material files")
     return 0
 
